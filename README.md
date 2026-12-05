@@ -8,6 +8,7 @@
 [![built from testland/qa](https://img.shields.io/badge/built%20from-testland%2Fqa-555.svg)](https://github.com/testland/qa)
 [![testland.io](https://img.shields.io/badge/web-testland.io-5fbfff.svg)](https://testland.io/plugins)
 [![Cloudback backup status](https://app.cloudback.it/badge/testland/qa-skills)](https://cloudback.it)
+[![Skillland score](https://skillland.io/badge/testland/qa)](https://skillland.io/skills/testland/qa)
 
 Skills and agents for software testing and quality engineering, packaged as 11 Claude plugins. Each skill is in exactly one pack, so installing several packs never loads a skill twice.
 
