@@ -42,7 +42,8 @@ jobs:
       - name: Install Godot
         run: |
           GODOT=4.6.1-stable
-          wget -q https://github.com/godotengine/godot/releases/download/${GODOT}/Godot_v${GODOT}_linux.x86_64.zip
+          # put the Godot_v${GODOT}_linux.x86_64.zip release asset from
+          # https://github.com/godotengine/godot/releases in the working directory
           unzip -q Godot_v${GODOT}_linux.x86_64.zip -d godot
           mv "godot/Godot_v${GODOT}_linux.x86_64" godot/godot
           chmod +x godot/godot

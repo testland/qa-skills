@@ -45,9 +45,8 @@ mkdir -p features/step_definitions && npx cucumber-js
 pip install behave
 mkdir -p features/steps && behave
 
-# Java (Cucumber-JVM), the maintained Maven starter project
-git clone https://github.com/cucumber/cucumber-jvm-starter-maven-java
-cd cucumber-jvm-starter-maven-java && ./mvnw test
+# Java (Cucumber-JVM): start from the maintained Maven starter project,
+# https://github.com/cucumber/cucumber-jvm-starter-maven-java, then run ./mvnw test
 
 # Ruby (Cucumber-Ruby), per cucumber.io/docs/installation/ruby
 gem install cucumber

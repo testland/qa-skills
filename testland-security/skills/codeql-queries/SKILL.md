@@ -38,8 +38,8 @@ queries - install both:
 
 ```bash
 # Download CodeQL CLI (per platform)
-curl -L https://github.com/github/codeql-cli-binaries/releases/latest/download/codeql-linux64.zip -o codeql.zip
-unzip codeql.zip
+# Download the CodeQL CLI bundle for your platform from
+# https://github.com/github/codeql-cli-binaries/releases, unzip it, and add it to PATH:
 export PATH="$PATH:$PWD/codeql"
 
 # Verify

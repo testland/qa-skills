@@ -4,7 +4,7 @@
 
 [![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![packs](https://img.shields.io/badge/packs-18-5fbfff.svg)](#packs)
-[![skills](https://img.shields.io/badge/skills-329-5fbfff.svg)](#packs)
+[![skills](https://img.shields.io/badge/skills-328-5fbfff.svg)](#packs)
 [![built from testland/qa](https://img.shields.io/badge/built%20from-testland%2Fqa-555.svg)](https://github.com/testland/qa)
 [![testland.io](https://img.shields.io/badge/web-testland.io-5fbfff.svg)](https://testland.io/plugins)
 [![Cloudback backup status](https://app.cloudback.it/badge/testland/qa-skills)](https://cloudback.it)
@@ -34,7 +34,7 @@ This repository is generated from [testland/qa](https://github.com/testland/qa) 
 | [Testland Auth and Payments](testland-auth-payments/) | 14 | 3 | Testing sign-in, payments and notifications: OAuth and OIDC flows, Keycloak, Auth0 and Okta, MFA and sessions, payment gateway sandboxes, Stripe webhooks and billing, and email, SMS, push and webhook delivery. |
 | [Testland Security](testland-security/) | 18 | 2 | Security testing: SAST (CodeQL, Semgrep, SonarQube), DAST (ZAP, Nuclei), dependency, secret and container scanning, SBOMs and VEX, CVE reachability and triage, and coverage-guided fuzzing. |
 | [Testland Compliance and Privacy](testland-compliance/) | 16 | 2 | Compliance and data protection tests: GDPR, HIPAA, PCI DSS and SOC 2 controls, audit trails, PII detection and masking, synthetic healthcare data, multi-tenant isolation, and infrastructure-as-code policy checks. |
-| [Testland Web](testland-web/) | 21 | 5 | Testing web front ends: browser end-to-end tests (Playwright, Cypress, Selenium, WebdriverIO), cloud browser grids, visual regression, PDF and print output, and browser extensions. |
+| [Testland Web](testland-web/) | 20 | 5 | Testing web front ends: browser end-to-end tests (Playwright, Cypress, Selenium, WebdriverIO), cloud browser grids, visual regression, PDF and print output, and browser extensions. |
 | [Testland Accessibility, i18n and PWA](testland-accessibility/) | 16 | 2 | Accessibility, localization and progressive web app tests: WCAG audits with axe, keyboard and screen-reader tests, color contrast, ARIA patterns, string coverage, pseudo-localization and right-to-left layouts, and service worker, offline and web push tests. |
 | [Testland Unit Testing](testland-unit-testing/) | 28 | 4 | Unit and code-level testing: unit tests for JavaScript and TypeScript, Python, JVM, .NET, Go and Rust, mutation testing, property-based testing, BDD, and CLI tool tests. |
 | [Testland AI](testland-ai/) | 27 | 7 | Testing AI and data systems: LLM evaluation and red-teaming, ML model tests, search relevance, AI-assisted test generation and review, and data quality checks. |

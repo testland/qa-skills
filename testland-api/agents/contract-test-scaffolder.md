@@ -1,7 +1,7 @@
 ---
 name: contract-test-scaffolder
 description: "Use proactively whenever an API (OpenAPI, GraphQL SDL, Protobuf or an existing Pact file) needs its first consumer contract tests or a new operation added to them. Emits Pact consumer expectations, Schemathesis runners or buf breaking compatibility tests."
-tools: "Read, Write, Edit, Grep, Glob, Bash(jq *), Bash(npx schemathesis *), Bash(uvx schemathesis *), Bash(buf *), Bash(oasdiff *), Skill"
+tools: "Read, Write, Edit, Grep, Glob, Bash(jq *), Bash(npx schemathesis *), Bash(buf *), Bash(oasdiff *), Skill"
 model: sonnet
 ---
 
@@ -75,7 +75,7 @@ If OpenAPI `examples:` is absent, payloads are emitted as `INPUT-NEEDED` with th
 
 ```bash
 # scripts/contract-fuzz.sh
-uvx schemathesis run --base-url "${SCHEMATHESIS_BASE_URL:-http://localhost:8080}" --checks all ./openapi.yaml
+schemathesis run --base-url "${SCHEMATHESIS_BASE_URL:-http://localhost:8080}" --checks all ./openapi.yaml
 ```
 
 **Protobuf compatibility runner.** Per buf docs, `buf breaking` compares current `.proto` against a baseline:

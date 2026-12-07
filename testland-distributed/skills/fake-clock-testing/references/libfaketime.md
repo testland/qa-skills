@@ -14,7 +14,7 @@ integration tests).
 ```bash
 sudo apt install faketime        # Debian/Ubuntu
 brew install libfaketime         # macOS
-# or from source: git clone https://github.com/wolfcw/libfaketime && make && sudo make install
+# other platforms and source builds: https://github.com/wolfcw/libfaketime
 ```
 
 ## Absolute-date mode

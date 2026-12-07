@@ -38,13 +38,8 @@ brew install trufflehog
 docker run --rm -it -v "$PWD:/pwd" trufflesecurity/trufflehog:latest \
   github --repo https://github.com/trufflesecurity/test_keys
 
-# Install script (Linux/macOS)
-curl -sSfL https://raw.githubusercontent.com/trufflesecurity/trufflehog/main/scripts/install.sh \
-  | sh -s -- -b /usr/local/bin
-
-# From source
-git clone https://github.com/trufflesecurity/trufflehog.git
-cd trufflehog && go install
+# Install script and release binaries (Linux/macOS): see the Installation section of
+# https://github.com/trufflesecurity/trufflehog
 ```
 
 ## Step 2 - Per-source subcommands

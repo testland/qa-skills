@@ -39,8 +39,7 @@ Prerequisites per [restler-readme][readme]: **Python 3.12.8** and
 ### From source
 
 ```bash
-git clone https://github.com/microsoft/restler-fuzzer.git
-cd restler-fuzzer
+# Get the source from https://github.com/microsoft/restler-fuzzer (see its README); in its folder:
 mkdir restler_bin
 python ./build-restler.py --dest_dir "$(pwd)/restler_bin"
 ```

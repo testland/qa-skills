@@ -62,8 +62,7 @@ see the pii-categories catalog there
 Per [github.com/synthetichealth/synthea](https://github.com/synthetichealth/synthea):
 
 ```bash
-git clone https://github.com/synthetichealth/synthea.git
-cd synthea
+# Get the source from https://github.com/synthetichealth/synthea (see its README); in its folder:
 ./gradlew build check test
 ```
 

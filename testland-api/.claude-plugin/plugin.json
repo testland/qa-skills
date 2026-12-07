@@ -1,7 +1,7 @@
 {
   "name": "testland-api",
   "displayName": "Testland API",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Testing APIs: REST API tests and fuzzing, consumer-driven contracts and schema compatibility, GraphQL, gRPC, and real-time protocols (WebSocket, server-sent events, MQTT).",
   "author": {
     "name": "Testland",

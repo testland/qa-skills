@@ -22,7 +22,8 @@ substitutions - to catch template bugs before deploying.
 ## Step 1 - Install
 
 ```bash
-helm plugin install https://github.com/helm-unittest/helm-unittest
+# Install the helm-unittest plugin as its README describes:
+# https://github.com/helm-unittest/helm-unittest#install
 helm plugin list   # verify
 ```
 
@@ -167,7 +168,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: azure/setup-helm@v4
         with: { version: 'v3.16.4' }
-      - run: helm plugin install https://github.com/helm-unittest/helm-unittest
+      # install the helm-unittest plugin here (https://github.com/helm-unittest/helm-unittest#install)
       - run: helm lint charts/mychart/
       - run: helm unittest charts/mychart/
 ```

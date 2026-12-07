@@ -45,10 +45,7 @@ first; tfsec remains stable for existing usage.
 # macOS
 brew install tfsec
 
-# Linux
-curl -L https://github.com/aquasecurity/tfsec/releases/latest/download/tfsec-linux-amd64 \
-  -o /usr/local/bin/tfsec
-chmod +x /usr/local/bin/tfsec
+# Linux: release binaries at https://github.com/aquasecurity/tfsec/releases
 ```
 
 ## Step 2 - Run

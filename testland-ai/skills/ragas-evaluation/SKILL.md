@@ -32,12 +32,6 @@ Per [rg-gh][rg-gh]:
 pip install ragas
 ```
 
-Or from source:
-
-```bash
-pip install git+https://github.com/explodinggradients/ragas
-```
-
 ## Step 2 - Custom metric quickstart
 
 Per [rg-gh][rg-gh] (verbatim):

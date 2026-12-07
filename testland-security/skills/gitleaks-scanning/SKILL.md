@@ -57,10 +57,7 @@ brew install gitleaks
 docker pull zricethezav/gitleaks:latest
 docker run -v ${PWD}:/path zricethezav/gitleaks:latest git /path
 
-# From source
-git clone https://github.com/gitleaks/gitleaks.git
-cd gitleaks
-make build
+# From source: see https://github.com/gitleaks/gitleaks
 ```
 
 ## Step 2 - Basic scans

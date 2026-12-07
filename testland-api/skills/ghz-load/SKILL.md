@@ -215,7 +215,8 @@ jobs:
       - uses: actions/checkout@v5
       - name: Install ghz
         run: |
-          curl -L https://github.com/bojand/ghz/releases/download/v0.120.0/ghz-linux-x86_64.tar.gz | tar xz
+          # extract the ghz-linux-x86_64.tar.gz release asset (pin the version), per
+          # https://ghz.sh/docs/install
           # user-owned bin dir on PATH: no sudo, no write to /usr/local/bin
           mkdir -p "$HOME/.local/bin" && mv ghz "$HOME/.local/bin/"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"

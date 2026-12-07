@@ -31,7 +31,7 @@ unit/widget tests cover that better.
 ## Step 1 - Install Maestro CLI
 
 ```bash
-curl -Ls "https://get.maestro.mobile.dev" | bash
+# install the Maestro CLI first: https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli
 maestro --version
 ```
 
@@ -169,7 +169,7 @@ jobs:
         with:
           api-level: 34
           script: |
-            curl -Ls "https://get.maestro.mobile.dev" | bash
+            # install the Maestro CLI first: https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli
             export PATH="$HOME/.maestro/bin:$PATH"
             maestro test .maestro/
 
@@ -179,7 +179,7 @@ jobs:
       - uses: actions/checkout@v5
       - run: |
           xcrun simctl boot 'iPhone 15'
-          curl -Ls "https://get.maestro.mobile.dev" | bash
+          # install the Maestro CLI first: https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli
           export PATH="$HOME/.maestro/bin:$PATH"
           maestro test .maestro/
 ```

@@ -200,9 +200,9 @@ jobs:
       - name: Download PMD
         run: |
           PMD_VERSION=7.7.0
-          curl -Lo pmd.zip \
-            https://github.com/pmd/pmd/releases/download/pmd_releases%2F${PMD_VERSION}/pmd-dist-${PMD_VERSION}-bin.zip
-          unzip -q pmd.zip -d pmd-dist
+          # unzip the pmd-dist-${PMD_VERSION}-bin.zip release asset from
+          # https://github.com/pmd/pmd/releases into pmd-dist/ (see
+          # https://pmd.github.io/pmd/pmd_userdocs_installation.html)
           echo "$PWD/pmd-dist/pmd-bin-${PMD_VERSION}/bin" >> $GITHUB_PATH
 
       - name: Run PMD Apex security scan

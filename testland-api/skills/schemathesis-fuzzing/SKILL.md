@@ -42,7 +42,7 @@ hand-author a spec), then return.
 ## How to use
 
 1. Confirm the API ships an OpenAPI 2/3.x or GraphQL schema (see When to use).
-2. Install the CLI (`pip install schemathesis`, or `uvx` for a one-off run).
+2. Install the CLI (`pip install schemathesis`).
 3. Run `schemathesis run <schema>` against **staging** with the default checks; reproduce any failure from the printed `curl` command + Hypothesis seed.
 4. Promote it to a first-class pytest test (`@schema.parametrize()`) and gate CI on schema-conformance + 5xx detection - deep CI wiring and advanced auth hooks live in [references/ci-and-pytest-integration.md](references/ci-and-pytest-integration.md).
 
@@ -53,15 +53,6 @@ pip install schemathesis
 ```
 
 (Per [schemathesis-readme][readme].)
-
-For the latest CLI without modifying the project's Python env:
-
-```bash
-uvx schemathesis run <schema-url>
-```
-
-(Adapted from [schemathesis-docs][docs] - `uvx` is the `uv` runner
-for one-off tool execution.)
 
 [docs]: https://schemathesis.readthedocs.io/en/stable/
 [cli]: https://schemathesis.readthedocs.io/en/stable/reference/cli/

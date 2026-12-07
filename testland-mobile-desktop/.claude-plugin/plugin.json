@@ -1,7 +1,7 @@
 {
   "name": "testland-mobile-desktop",
   "displayName": "Testland Mobile and Desktop",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Testing native apps and devices: iOS and Android, desktop apps (Electron, WinAppDriver, FlaUI, Qt), and embedded and hardware-in-the-loop systems.",
   "author": {
     "name": "Testland",

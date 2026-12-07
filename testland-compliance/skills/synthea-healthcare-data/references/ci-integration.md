@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/setup-java@v5
         with: { java-version: '17', distribution: 'temurin' }
-      - run: git clone https://github.com/synthetichealth/synthea.git
+      # check out https://github.com/synthetichealth/synthea into synthea/ (see its README)
       - run: cd synthea && ./gradlew build -x test
       - run: cd synthea && ./run_synthea -p 50 -s 2026 Massachusetts
       - run: |

@@ -32,8 +32,7 @@ built-in checks).
 # macOS
 brew install conftest
 
-# Or download binary
-curl -LO https://github.com/open-policy-agent/conftest/releases/latest/download/conftest_<version>_Linux_x86_64.tar.gz
+# Other platforms: release binaries at https://github.com/open-policy-agent/conftest/releases
 ```
 
 ## Step 2 - Author a policy in Rego
@@ -178,7 +177,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: |
-          curl -L https://github.com/open-policy-agent/conftest/releases/download/v0.50.0/conftest_0.50.0_Linux_x86_64.tar.gz | tar xz
+          # extract the conftest_<version>_Linux_x86_64.tar.gz release asset from
+          # https://github.com/open-policy-agent/conftest/releases (pin the version)
           # user-owned bin dir on PATH: no sudo, no write to /usr/local/bin
           mkdir -p "$HOME/.local/bin" && mv conftest "$HOME/.local/bin/"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"

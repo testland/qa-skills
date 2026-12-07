@@ -1,7 +1,7 @@
 {
   "name": "testland-auth-payments",
   "displayName": "Testland Auth and Payments",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Testing sign-in, payments and notifications: OAuth and OIDC flows, Keycloak, Auth0 and Okta, MFA and sessions, payment gateway sandboxes, Stripe webhooks and billing, and email, SMS, push and webhook delivery.",
   "author": {
     "name": "Testland",

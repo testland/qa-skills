@@ -34,12 +34,10 @@ For CI, **veraPDF** is the default open-source choice.
 ## Step 2 - Install veraPDF
 
 ```bash
-# Download installer
-curl -L -o verapdf.zip https://software.verapdf.org/releases/1.30/verapdf-greenfield-1.30.2-installer.zip
-unzip verapdf.zip
-
-# The zip ships an IzPack installer, not a ready-to-run binary
-verapdf-greenfield-1.30.2/verapdf-install ./auto-install.xml
+# Download the veraPDF installer zip for your platform from
+# https://software.verapdf.org/releases/ and unzip it (see https://docs.verapdf.org/install/).
+# The zip ships an IzPack installer, not a ready-to-run binary; install headless with:
+verapdf-greenfield-<version>/verapdf-install ./auto-install.xml
 <install-dir>/bin/verapdf --version
 ```
 

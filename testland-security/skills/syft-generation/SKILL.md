@@ -44,8 +44,8 @@ brew install syft
 # Docker
 docker run --rm -v "$PWD:/scan" anchore/syft scan dir:/scan -o cyclonedx-json
 
-# Install script into a user-owned dir (-b sets the target; no sudo needed)
-curl -sSfL https://get.anchore.io/syft | sh -s -- -b "$HOME/.local/bin"
+# Install script and release binaries: see the Installation section of
+# https://github.com/anchore/syft
 ```
 
 Other paths (consult [sf-gh][sf-gh]): Scoop, Chocolatey, Nix.
@@ -158,9 +158,8 @@ and language packages (Ruby, Java, JavaScript, Python, .NET, Go, PHP,
 Rust).
 
 ```bash
-# Install (Homebrew, or the install script into a user-owned dir - no sudo)
+# Install (Homebrew; other options in the Installation section of https://github.com/anchore/grype)
 brew install grype
-# curl -sSfL https://get.anchore.io/grype | sh -s -- -b "$HOME/.local/bin"
 
 # Scan the Syft-generated SBOM (recommended)
 grype sbom:./sbom.json

@@ -49,7 +49,7 @@ and `web_accessible_resources` are in
 | `host_permissions` | (did not exist) | match patterns moved here from `permissions` | Each host pattern is a runtime permission prompt - testable as a user gesture flow |
 | `optional_host_permissions` | (did not exist) | runtime-requestable hosts | Tests must drive `permissions.request` from a user gesture |
 | `web_accessible_resources` | flat string array | array of `{ resources: [...], matches: [...] }` objects | Cross-origin `fetch` of an extension resource is only allowed from a matching `matches` pattern |
-| `content_security_policy` | string | object with `extension_pages` / `sandbox` keys | No inline `<script>`, no remotely hosted code, no `eval` - testable via load-time CSP violations |
+| `content_security_policy` | string | object with `extension_pages` / `sandbox` keys | Only scripts packaged with the extension run; inline `<script>` is blocked - testable via load-time CSP violations |
 
 ## Service-worker runtime restrictions (MV3-only test surface)
 

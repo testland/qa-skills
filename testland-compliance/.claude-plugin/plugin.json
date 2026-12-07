@@ -1,7 +1,7 @@
 {
   "name": "testland-compliance",
   "displayName": "Testland Compliance and Privacy",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Compliance and data protection tests: GDPR, HIPAA, PCI DSS and SOC 2 controls, audit trails, PII detection and masking, synthetic healthcare data, multi-tenant isolation, and infrastructure-as-code policy checks.",
   "author": {
     "name": "Testland",

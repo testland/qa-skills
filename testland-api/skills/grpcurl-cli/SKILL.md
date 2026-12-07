@@ -242,7 +242,8 @@ jobs:
       - name: Install grpcurl
         run: |
           # release assets are version-stamped; bump the tag on upgrade
-          curl -L https://github.com/fullstorydev/grpcurl/releases/download/v1.9.3/grpcurl_1.9.3_linux_x86_64.tar.gz | tar xz
+          # extract the grpcurl_<version>_linux_x86_64.tar.gz release asset from
+          # https://github.com/fullstorydev/grpcurl/releases
           # user-owned bin dir on PATH: no sudo, no write to /usr/local/bin
           mkdir -p "$HOME/.local/bin" && mv grpcurl "$HOME/.local/bin/"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
