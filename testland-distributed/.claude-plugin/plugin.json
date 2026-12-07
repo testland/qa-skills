@@ -1,7 +1,7 @@
 {
   "name": "testland-distributed",
   "displayName": "Testland Distributed Systems",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Testing distributed systems: race conditions, deadlocks and isolation levels, time and timezones, sagas, outbox and event sourcing, serverless functions, and distributed tracing with OpenTelemetry.",
   "author": {
     "name": "Testland",
@@ -18,5 +18,6 @@
     "sagas",
     "serverless",
     "opentelemetry"
-  ]
+  ],
+  "icon": "./.claude-plugin/icon.png"
 }

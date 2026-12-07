@@ -1,7 +1,7 @@
 {
   "name": "testland-web",
   "displayName": "Testland Web",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Testing web front ends: browser end-to-end tests (Playwright, Cypress, Selenium, WebdriverIO), cloud browser grids, visual regression, PDF and print output, and browser extensions.",
   "author": {
     "name": "Testland",
@@ -18,5 +18,6 @@
     "playwright",
     "cypress",
     "visual-regression"
-  ]
+  ],
+  "icon": "./.claude-plugin/icon.png"
 }

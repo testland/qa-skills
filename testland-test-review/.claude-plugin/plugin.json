@@ -1,7 +1,7 @@
 {
   "name": "testland-test-review",
   "displayName": "Testland Test Review and Reports",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Reviewing test code and reporting on test runs: test conventions and test code review, test framework architecture audits, suite health, coverage analysis (JaCoCo, LCOV, coverage.py), JUnit XML and Allure reports, and test run summaries.",
   "author": {
     "name": "Testland",
@@ -18,5 +18,6 @@
     "coverage",
     "junit",
     "allure"
-  ]
+  ],
+  "icon": "./.claude-plugin/icon.png"
 }
