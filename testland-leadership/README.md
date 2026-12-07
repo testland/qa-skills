@@ -2,7 +2,7 @@
 
 Quality leadership and planning: QA team management and reporting, test impact analysis, code-quality gates, and shift-left reviews of specs and designs.
 
-13 skills and 3 agents, part of [Testland](https://testland.io).
+11 skills and 3 agents, part of [Testland](https://testland.io).
 
 ## Install
 
@@ -32,9 +32,7 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 | Skill | What it does |
 | --- | --- |
 | [exec-quality-narrative](skills/exec-quality-narrative/SKILL.md) | Use before a QBR, board update or exec review when quality data exists (digests, KPIs, DORA metrics, escaped defects, OKR grades) but the story does not. |
-| [qa-hiring-kit](skills/qa-hiring-kit/SKILL.md) | Use when opening a QA, SDET, automation, test lead or quality manager role or running any part of the hiring loop: job description, interview questions, a comp… |
 | [quality-status-digest](skills/quality-status-digest/SKILL.md) | Use when a weekly quality review, sprint check-in or quarterly portfolio review is due and the numbers already exist in CI, the tracker and the quarantine list. |
-| [skill-matrix-author](skills/skill-matrix-author/SKILL.md) | Use when a QA manager needs to know what the team can do today versus what its projects demand, before quarterly planning, a training budget decision or openin… |
 | [regression-suite-selector](skills/regression-suite-selector/SKILL.md) | Use when the regression suite is so large that PR-time CI is the bottleneck. |
 | [test-removal-criteria](skills/test-removal-criteria/SKILL.md) | Use when a suite has outgrown its value and someone is about to delete tests. |
 | [knip-dead-code](skills/knip-dead-code/SKILL.md) | Use after a feature or route is deleted and the project still compiles, or when package.json has dependencies nobody can explain. |

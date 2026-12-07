@@ -18,7 +18,7 @@
       "name": "testland-test-review",
       "source": "./testland-test-review",
       "description": "Reviewing test code and reporting on test runs: test conventions and test code review, test framework architecture audits, suite health, coverage analysis (JaCoCo, LCOV, coverage.py), JUnit XML and Allure reports, and test run summaries.",
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "name": "testland-test-data",
@@ -108,13 +108,13 @@
       "name": "testland-manual-testing",
       "source": "./testland-manual-testing",
       "description": "Manual and exploratory testing: test design techniques, exploratory charters and sessions, bug reproduction and reports, defect tracking, and test case management.",
-      "version": "1.0.10"
+      "version": "1.0.11"
     },
     {
       "name": "testland-leadership",
       "source": "./testland-leadership",
       "description": "Quality leadership and planning: QA team management and reporting, test impact analysis, code-quality gates, and shift-left reviews of specs and designs.",
-      "version": "1.0.8"
+      "version": "1.1.0"
     }
   ]
 }

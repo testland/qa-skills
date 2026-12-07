@@ -37,7 +37,7 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 | --- | --- |
 | [object-model-patterns](skills/object-model-patterns/SKILL.md) | Use for any question or task about structuring UI test code, including quick ones such as Page Objects vs Screenplay or refactoring raw selector calls into an… |
 | [test-code-conventions](skills/test-code-conventions/SKILL.md) | Pure-reference catalog of test-code conventions: AAA structure (Arrange / Act / Assert), per-test single-responsibility, descriptive naming (`{sut}_{scenario}_… |
-| [test-design-scorecard](skills/test-design-scorecard/SKILL.md) | Use for any question or task about giving feedback on someone's tests or measuring a team's test quality over time, such as coaching a junior engineer or a qua… |
+| [test-design-scorecard](skills/test-design-scorecard/SKILL.md) | Use for any question or task about giving feedback on someone's tests or measuring a team's test quality over time, such as coaching a junior engineer on one P… |
 | [test-framework-architecture-audit](skills/test-framework-architecture-audit/SKILL.md) | Use for any question or task about reviewing a test automation framework's structure, such as before a big refactor or after years of growth without review, wh… |
 | [test-framework-blueprint](skills/test-framework-blueprint/SKILL.md) | Use when designing a test automation framework from scratch or re-architecting one that grew organically. |
 | [test-isolation-patterns](skills/test-isolation-patterns/SKILL.md) | Pure reference catalog of test-isolation and fixture-lifecycle patterns - the four-phase test pattern (Meszaros), fixture scope (per-test / per-describe / shar… |

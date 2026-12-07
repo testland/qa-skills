@@ -1,6 +1,6 @@
 ---
 name: test-design-scorecard
-description: "Use for any question or task about giving feedback on someone's tests or measuring a team's test quality over time, such as coaching a junior engineer or a quarterly per-author trend, rather than a merge verdict. Scores tests 1-5 on six design axes with explicit anchors and writes growth-framed feedback."
+description: "Use for any question or task about giving feedback on someone's tests or measuring a team's test quality over time, such as coaching a junior engineer on one PR or a quarterly team trend with no person named, rather than a merge verdict. Scores tests 1-5 on six design axes with explicit anchors and writes growth-framed feedback."
 ---
 
 # test-design-scorecard
@@ -34,8 +34,8 @@ is the input to a conversation and to next sprint's focus.
   test design.
 - A team deliberately ramping up test discipline and wanting a score that is
   comparable across files, reviewers, and sprints.
-- A quarterly per-author trend where the output is a conversation, not a
-  merge verdict.
+- A quarterly team trend (totals across the team's PRs, no person named)
+  where the output is a conversation, not a merge verdict.
 
 ## How to use
 
@@ -51,7 +51,7 @@ is the input to a conversation and to next sprint's focus.
 5. **Write growth-framed feedback** per the Feedback rules: strengths first,
    at most two growth items, each naming the current score, the target, and
    one concrete edit.
-6. **For per-PR and per-author rollups,** apply the trend conventions in
+6. **For per-PR and team rollups,** apply the trend conventions in
    [references/trend-and-rollup-reporting.md](references/trend-and-rollup-reporting.md).
 
 ## The 1 to 5 scale is a practitioner convention
@@ -292,7 +292,7 @@ the cart suite, then reread the suite as a group and see whether it scans.
 ## Rollup and trend reporting
 
 The per-test worked example above is the core artefact. Aggregating file
-scores into a per-PR summary and a per-author trend line - with the worked
+scores into a per-PR summary and a team trend line (no person named) - with the worked
 examples and the two reporting conventions (report no trend on fewer than
 **3 scored PRs** in a period; treat a period-over-period delta under **0.3**
 as noise; always print the axis count) - lives in
@@ -303,7 +303,7 @@ as noise; always print the axis count) - lives in
 | Anti-pattern | Why it fails | Fix |
 |---|---|---|
 | Using the score as a merge gate | Authors optimise the number instead of the tests, and the honest signal disappears within two sprints. | Keep gating in a pass/fail review; publish this score after the merge decision, never as part of it. |
-| Ranking engineers by score | Turns a coaching tool into a leaderboard and suppresses the candour it depends on. | Per-author trend only, visible to that author. |
+| Scoring or ranking named engineers | Turns a coaching tool into a leaderboard and suppresses the candour it depends on. | Score files and PRs; trend only team totals, with no person named. |
 | Emitting eight growth items per file | Decision fatigue; nothing changes. | Two per file, one focus per sprint. |
 | Scoring setup time by eye | The axis is the only one with a numeric threshold, so guessing corrupts the composite. | Measure and sort by duration, or mark the axis `n/a`. |
 | Silently changing the axis set between periods | The trend line compares different quantities. | Print the axis count with every composite. |

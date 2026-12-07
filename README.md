@@ -4,7 +4,7 @@
 
 [![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![packs](https://img.shields.io/badge/packs-18-5fbfff.svg)](#packs)
-[![skills](https://img.shields.io/badge/skills-328-5fbfff.svg)](#packs)
+[![skills](https://img.shields.io/badge/skills-326-5fbfff.svg)](#packs)
 [![built from testland/qa](https://img.shields.io/badge/built%20from-testland%2Fqa-555.svg)](https://github.com/testland/qa)
 [![testland.io](https://img.shields.io/badge/web-testland.io-5fbfff.svg)](https://testland.io/plugins)
 [![Cloudback backup status](https://app.cloudback.it/badge/testland/qa-skills)](https://cloudback.it)
@@ -42,7 +42,7 @@ This repository is generated from [testland/qa](https://github.com/testland/qa) 
 | [Testland Games](testland-games/) | 7 | 1 | Game testing: Unity, Unreal and Godot test frameworks, gameplay recording and replay, multiplayer state coverage, performance profiling, and platform certification checks. |
 | [Testland Performance](testland-performance/) | 19 | 1 | Performance, resilience and production checks: load testing, chaos and resilience drills, synthetic monitors, canary validation, and release runbooks. |
 | [Testland Manual Testing](testland-manual-testing/) | 14 | 8 | Manual and exploratory testing: test design techniques, exploratory charters and sessions, bug reproduction and reports, defect tracking, and test case management. |
-| [Testland Leadership](testland-leadership/) | 13 | 3 | Quality leadership and planning: QA team management and reporting, test impact analysis, code-quality gates, and shift-left reviews of specs and designs. |
+| [Testland Leadership](testland-leadership/) | 11 | 3 | Quality leadership and planning: QA team management and reporting, test impact analysis, code-quality gates, and shift-left reviews of specs and designs. |
 
 ## Role recipes
 

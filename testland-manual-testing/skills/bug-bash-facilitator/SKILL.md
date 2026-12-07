@@ -146,7 +146,7 @@ Optional but motivating: a points system.
 | **Cluster lead** (the first row in a 3+-row cluster) | +1 bonus |
 | **Duplicate** (already on board) | 0 |
 
-Tally per cohort + per individual at the wrap. The points are
+Tally per cohort at the wrap, never per person. The points are
 explicitly **fun**, not performance review - but they motivate
 testers to go beyond the obvious.
 
@@ -181,10 +181,10 @@ Within 24 hours, the facilitator + note-taker produce:
 
 ### Cohort scoring (per Step 4)
 
-| Cohort | Findings | Points | Top finder |
-|--------|---------:|-------:|------------|
-| A      |       12 |     34 | Alice (BUG-987 high + 2 cluster lead bonuses) |
-| B      |        9 |     27 | Bob (SQL injection - high + novelty) |
+| Cohort | Findings | Points | Standout finding |
+|--------|---------:|-------:|------------------|
+| A      |       12 |     34 | BUG-987 (high + 2 cluster lead bonuses) |
+| B      |        9 |     27 | SQL injection (high + novelty) |
 | ...    |          |        |            |
 
 ### Process retrospective
