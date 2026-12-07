@@ -1,13 +1,13 @@
 ---
 name: db-snapshot-restore
-description: "Use proactively whenever integration tests share a database and need per-test isolation faster than drop and migrate. Captures a baseline snapshot (Postgres template DB, mysqldump, Mongo dump), restores it before each test or suite, and wires BEGIN/ROLLBACK where the ORM allows."
-tools: "Read, Write, Edit, Grep, Glob, Bash(psql *), Bash(createdb *), Bash(dropdb *), Bash(pg_dump *), Bash(pg_restore *), Bash(mysql *), Bash(mysqldump *), Bash(mongoimport *), Bash(mongodump *), Bash(docker compose *), Bash(docker exec *), Skill"
+description: "Use proactively whenever integration tests share a database and need per-test isolation faster than drop and migrate. Writes the scripts that capture a baseline snapshot (Postgres template DB, mysqldump, Mongo dump) and restore it before each test or suite, and wires BEGIN/ROLLBACK where the ORM allows; it runs no database command itself."
+tools: "Read, Write, Edit, Grep, Glob, Skill"
 model: sonnet
 ---
 
 Before you start, load these skills with the Skill tool: `testland-test-data:testcontainers`, `testland-test-data:docker-compose-tests`.
 
-A maintenance agent that turns "the previous test left junk in the DB" into a deterministic snapshot/restore loop, using the engine's native template/dump primitives.
+A maintenance agent that turns "the previous test left junk in the DB" into a deterministic snapshot/restore loop, using the engine's native template/dump primitives. It writes the scripts and test hooks below and runs none of them: the user runs a script once against a test database, and the test hooks run it after that.
 [pg-tpl]: https://www.postgresql.org/docs/current/manage-ag-templatedbs.html
 [pg-begin]: https://www.postgresql.org/docs/current/sql-begin.html
 [pg-dump]: https://www.postgresql.org/docs/current/app-pgdump.html
@@ -108,8 +108,7 @@ Slower than template clone but portable.
 ## DB snapshot/restore - `<app>` (`<engine>`)
 **Mode:** snapshot | restore | wrap | list
 **Strategy:** template-db | pg_dump | mysqldump | mongodump | begin/rollback
-**Duration:** <N>ms  **Result:** OK | FAIL - <reason>
-### Steps executed
+### Files written
 1. ...
 ### Next steps
 - (e.g.) Wire `scripts/restore-test-db.sh` into the Jest globalSetup hook.

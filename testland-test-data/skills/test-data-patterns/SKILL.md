@@ -272,7 +272,7 @@ Fowler prefers rebuilding state per test because failures are easier to trace, a
 - **Build an E2E seed dataset** → `seed-data-curator`.
 - **Generate PII (anonymised) test data** → `synthetic-pii-generator`.
 - **Snapshot / golden-file operational details** → `golden-file-conventions`.
-- **Generate negative / boundary / malicious test data** → `negative-test-generator`, `boundary-value-generator`, `malicious-payload-bank`.
+- **Generate negative / boundary / malicious test data** → `negative-test-generator`, `boundary-value-generator`.
 - **Cross-test isolation / fixture scope rules** → `test-isolation-patterns` (sister catalog, in the qa-test-review plugin).
 - **Object-model architecture patterns** → `object-model-patterns` (sister catalog).
 

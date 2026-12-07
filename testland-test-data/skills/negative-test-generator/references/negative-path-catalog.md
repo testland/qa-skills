@@ -50,7 +50,7 @@ For each happy-path test of a request `<verb> <path>` with body fields
 
 ## 6. Adversarial inputs
 
-Pull from `malicious-payload-bank`:
+Payload classes per field type:
 
 | Field type                   | Payload classes                                  |
 |------------------------------|--------------------------------------------------|
@@ -60,16 +60,16 @@ Pull from `malicious-payload-bank`:
 | Search field                  | ReDoS, SQLi                                      |
 
 Starter payloads per class (aligned with the [OWASP Top 10](https://owasp.org/www-project-top-ten/)
-and [CWE Top 25](https://cwe.mitre.org/top25/); the full catalog with
-encoded variants and per-context selection lives in
-`malicious-payload-bank`):
+and [CWE Top 25](https://cwe.mitre.org/top25/); keep them harmless: they
+show the input is rejected or escaped without reading, deleting or
+reaching anything):
 
 | Class | Starter payloads |
 |---|---|
-| SQLi (CWE-89) | `' OR '1'='1' --` · `'; DROP TABLE users; --` · `admin'--` |
+| SQLi (CWE-89) | `' OR '1'='1' --` · `1' AND '1'='2` · `admin'--` |
 | XSS (CWE-79) | `<script>alert(1)</script>` · `<img src=x onerror=alert(1)>` · `javascript:alert(1)` |
-| SSRF (CWE-918) | `http://169.254.169.254/latest/meta-data/` · `http://localhost:6379/` · `file:///etc/passwd` |
-| Path traversal (CWE-22) | `../etc/passwd` · `..%2fetc%2fpasswd` · `....//etc/passwd` |
+| SSRF (CWE-918) | a URL to a loopback or private address the server must refuse (`http://127.0.0.1:1/`, `http://10.0.0.1/`) · a non-HTTP scheme (`ftp://example.com/`) |
+| Path traversal (CWE-22) | `../outside.txt` · `..%2foutside.txt` · `....//outside.txt` (a file name that climbs out of the upload folder) |
 | ReDoS (CWE-1333) | `aaaaaaaaaaaaaaaaaaaaaaaa!` (vs `/^(a+)+$/`) · `aaaaaaaaaaaaaaaaaaaaaaaa@aaaaaa` (vs typical email regexes) |
 | Unicode confusables | `аdmin` (Cyrillic `а` U+0430) · `gооgle.com` · `ﬀ` (ff ligature) |
 

@@ -45,8 +45,8 @@ Time-box lengths (60 / 90 / 120 min) and their rationale:
 Suggested tours, and how many to pick per session: the tours reference in
 `exploratory-testing`.
 The charter suggests; the tester picks. For the Bad-data tour, point the
-tester at
-`malicious-payload-bank`.
+tester at the adversarial inputs in
+`negative-test-generator`.
 
 ## Step 3 - Wire the deliverables (PROOF debrief)
 
@@ -84,7 +84,7 @@ error-state gaps.
 - Cart edits after a code is applied
 
 ## Suggested tours
-- Bad-data tour (payloads: `malicious-payload-bank`)
+- Bad-data tour (payloads: `negative-test-generator`)
 - Money tour
 
 ## Out of scope

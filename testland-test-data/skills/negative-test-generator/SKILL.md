@@ -39,7 +39,7 @@ For each happy-path test of `<verb> <path>` with body fields
 3. **Authorization failures** - missing permission, IDOR, cross-tenant access; expect 403 / 404.
 4. **Rate / quota failures** - burst over limit (429), plan quota exceeded.
 5. **Conflict / state errors** - duplicate (409), optimistic-lock (412), invalid state transition (422 / 409).
-6. **Adversarial inputs** - XSS, SQLi, SSRF, path traversal, ReDoS, Unicode confusables from `malicious-payload-bank`. Assert **reject (4xx) or escaped output** - never that the payload merely "didn't crash".
+6. **Adversarial inputs** - XSS, SQLi, SSRF, path traversal, ReDoS, Unicode confusables (starter inputs in `references/negative-path-catalog.md`). Assert **reject (4xx) or escaped output** - never that the payload merely "didn't crash".
 7. **Server errors** - upstream unavailable (502 / 503) or timeout (504) via `api-chaos-runner`.
 
 Per-pattern test tables and the starter adversarial-payload catalog
@@ -174,6 +174,5 @@ def test_create_order_handles_adversarial_sku(payload):
 ## References
 
 - `gherkin-from-stories` (qa-bdd plugin) - upstream skill producing the happy-path AC.
-- `malicious-payload-bank` - adversarial payload catalog (category 6).
 - `boundary-value-generator` - sibling skill for boundary cases.
 - `synthetic-pii-generator` - for any test data that includes PII.

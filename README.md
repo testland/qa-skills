@@ -4,7 +4,7 @@
 
 [![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![packs](https://img.shields.io/badge/packs-18-5fbfff.svg)](#packs)
-[![skills](https://img.shields.io/badge/skills-326-5fbfff.svg)](#packs)
+[![skills](https://img.shields.io/badge/skills-325-5fbfff.svg)](#packs)
 [![built from testland/qa](https://img.shields.io/badge/built%20from-testland%2Fqa-555.svg)](https://github.com/testland/qa)
 [![testland.io](https://img.shields.io/badge/web-testland.io-5fbfff.svg)](https://testland.io/plugins)
 [![Cloudback backup status](https://app.cloudback.it/badge/testland/qa-skills)](https://cloudback.it)
@@ -27,7 +27,7 @@ This repository is generated from [testland/qa](https://github.com/testland/qa) 
 | --- | --- | --- | --- |
 | [Testland Essentials](testland-essentials/) | 16 | 5 | Core QA workflow for any team: test strategy and risk-based planning, test effort estimates, the test pyramid and smoke suites, definition of done, release readiness, post-mortems, and flaky-test triage. |
 | [Testland Test Review and Reports](testland-test-review/) | 17 | 6 | Reviewing test code and reporting on test runs: test conventions and test code review, test framework architecture audits, suite health, coverage analysis (JaCoCo, LCOV, coverage.py), JUnit XML and Allure reports, and test run summaries. |
-| [Testland Test Data and CI](testland-test-data/) | 20 | 5 | Test data, environments and CI: generated and synthetic test data, boundary and negative inputs, API stubs (MSW, WireMock), Testcontainers and Docker Compose environments, and test jobs for GitHub Actions, GitLab CI and Jenkins. |
+| [Testland Test Data and CI](testland-test-data/) | 19 | 5 | Test data, environments and CI: generated and synthetic test data, boundary and negative inputs, API stubs (MSW, WireMock), Testcontainers and Docker Compose environments, and test jobs for GitHub Actions, GitLab CI and Jenkins. |
 | [Testland Backend](testland-backend/) | 21 | 6 | Testing backend services: async jobs and queues (Kafka, RabbitMQ, SQS, Celery, Sidekiq, BullMQ), idempotency, caches and CDNs, database migrations, and feature flags and A/B experiments. |
 | [Testland Distributed Systems](testland-distributed/) | 18 | 5 | Testing distributed systems: race conditions, deadlocks and isolation levels, time and timezones, sagas, outbox and event sourcing, serverless functions, and distributed tracing with OpenTelemetry. |
 | [Testland API](testland-api/) | 25 | 5 | Testing APIs: REST API tests and fuzzing, consumer-driven contracts and schema compatibility, GraphQL, gRPC, and real-time protocols (WebSocket, server-sent events, MQTT). |

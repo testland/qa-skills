@@ -174,7 +174,7 @@ shared one.
 |---------------------------------------------------------------|---------------------------------------------------------------------|-----|
 | Constructing one provider per attribute                        | `Person()` per field is N times the constructor cost; slows bulk generation. | Use `Generic` once; access providers as attributes. |
 | Hardcoding `seed=` literally to a value the test depends on    | Brittle: a mimesis update changes the PRNG sequence; the test fails next upgrade. | Pin mimesis version; OR assert *patterns* (matches a regex), not literal values. |
-| Using mimesis for **security** payloads                         | Mimesis generates realistic-looking data; SQL injection / XSS won't appear. | Use `malicious-payload-bank`. |
+| Using mimesis for **security** payloads                         | Mimesis generates realistic-looking data; SQL injection / XSS won't appear. | Use the adversarial inputs in `negative-test-generator`. |
 | Schema with 100k iterations in pytest                          | Memory-bound; slow.                                                  | Generate to disk (`Schema.to_csv`, `Schema.to_json`) and seed the DB outside the test. |
 | Mixing mimesis + Faker in the same project                     | Two PRNGs to seed; two doc surfaces; two upgrade cadences.           | Pick one; if migrating, do it in a single PR. |
 

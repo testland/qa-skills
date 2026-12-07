@@ -102,7 +102,7 @@ The input + state space. Includes:
 - Special values (null, undefined, NaN, Infinity)
 
 A "Data" exploration feeds pathological inputs - see
-`malicious-payload-bank` for canonical payloads.
+`negative-test-generator` for starter adversarial inputs.
 
 ### P - Platform
 

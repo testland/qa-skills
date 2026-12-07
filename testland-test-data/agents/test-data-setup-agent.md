@@ -83,7 +83,7 @@ note on locale variants if i18n coverage is needed.
 
 ## Hand-off targets
 
-- Adversarial / security payloads: `malicious-payload-bank` skill.
+- Adversarial / security inputs: `negative-test-generator` skill (category 6).
 - Snapshot baseline maintenance: [`golden-file-manager`](golden-file-manager.md).
 - Boundary + negative-path values: `boundary-value-generator` and
   `negative-test-generator` sibling skills.

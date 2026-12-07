@@ -21,8 +21,8 @@ Whittaker's by four years and serve the earlier lifecycle stage.
 3. **Read each chosen tour's detail** below - its mission, signal,
    worked example, and when-to-use notes.
 4. **Run each tour as a lens, not a checklist.** Adapt mid-tour as you
-   learn; pair the Bad-data tour with `malicious-payload-bank` (a
-   canonical starter payload for that step: `'; DROP TABLE users; --` to
+   learn; pair the Bad-data tour with `negative-test-generator` (a
+   canonical starter payload for that step: `1' AND '1'='2` to
    probe SQL-injection escaping) and the Intellectual tour with a
    domain-expert guide.
 5. **Capture findings per tour** with the PROOF fields (*Capturing
@@ -187,7 +187,7 @@ vulnerabilities, locale parsing issues.
 1. Empty input. Verify behavior.
 2. Single space. Verify trimming or rejection.
 3. 5000-character input. Verify truncation or rejection.
-4. SQL injection: `'; DROP TABLE users; --`. Verify escaping.
+4. SQL injection: `1' AND '1'='2`. Verify escaping.
 5. XSS: `<script>alert(1)</script>`. Verify sanitization.
 6. Unicode bidi override (RLO, U+202E; `\u202E` in a JavaScript or Java string). Verify handling.
 7. Right-to-left text: `مرحبا`. Verify rendering.
@@ -195,7 +195,7 @@ vulnerabilities, locale parsing issues.
 9. Null byte: `foo\0bar`. Verify handling.
 ```
 
-Pair with `malicious-payload-bank` for the canonical payloads
+Pair with `negative-test-generator` for the canonical payloads
 (OWASP Top 10 + CWE Top 25).
 
 **When to use:** Any input field (search, forms, URL params, file
@@ -266,7 +266,7 @@ discover discount + input bugs."
    stack two promos and check order of operations. FOUND: "STACK50"
    applies after tax instead of before, reproduces 3/3.
 5. **Bad-data tour:** paste a 5000-char code → expect rejection;
-   `'; DROP TABLE users; --` → expect escaping. Both handled.
+   `1' AND '1'='2` → expect escaping. Both handled.
 ```
 
 Result: one confirmed bug (B-001, promo applied post-tax) logged to
@@ -281,7 +281,7 @@ charter for EU-VAT carts.
 | Money tour without monetary fields | The tour wastes time on "verify nothing changed." | Pick tours per the feature; not all features need every tour. |
 | Garbage collector's tour without a sitemap | Tester misses pages; coverage gaps invisible. | Use the team's sitemap / docs as the seed list. |
 | Treating a tour as a checklist | Tour is a heuristic; rigid stepwise application defeats the exploration. | Tester adapts mid-tour as they learn (per the exploratory definition). |
-| Bad-data tour with random inputs | Random isn't useful; structured pathological inputs are. | Use canonical payloads (`malicious-payload-bank`). |
+| Bad-data tour with random inputs | Random isn't useful; structured pathological inputs are. | Use canonical payloads (`negative-test-generator`). |
 | Intellectual tour without a domain expert pair | Tester misses the actual complexity; tour is shallow. | Pair with someone who knows the domain. |
 | One tour run per release without rotation | The same tour by the same tester catches the same bugs (or none). | Rotate which tours run, which testers, what scope (Picking section). |
 
@@ -304,7 +304,7 @@ charter for EU-VAT carts.
   source-fetch convention, the book is the primary reference;
   community summaries (developsense.com tour-and-testing post) are
   secondary.
-- `malicious-payload-bank` - canonical payloads for the Bad-data tour.
+- `negative-test-generator` - canonical payloads for the Bad-data tour.
 - `feature-flag-test-harness` - automated complement for the Configuration tour.
 - Sibling references: [fcc-cuts-vids.md](fcc-cuts-vids.md) (recon tours),
   [sfdpot.md](sfdpot.md), [hiccupps-f.md](hiccupps-f.md),

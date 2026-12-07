@@ -2,7 +2,7 @@
 
 Test data, environments and CI: generated and synthetic test data, boundary and negative inputs, API stubs (MSW, WireMock), Testcontainers and Docker Compose environments, and test jobs for GitHub Actions, GitLab CI and Jenkins.
 
-20 skills and 5 agents, part of [Testland](https://testland.io).
+19 skills and 5 agents, part of [Testland](https://testland.io).
 
 ## Install
 
@@ -36,7 +36,6 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 | [boundary-value-generator](skills/boundary-value-generator/SKILL.md) | Use when writing or extending tests for a function, form field or endpoint with limits (min/max values, string length in characters or bytes, collection size),… |
 | [faker-data](skills/faker-data/SKILL.md) | Fixes test data that breaks tests - factory values in a shape the code under test rejects (a phone number that is not E.164), fixtures that only pass when the… |
 | [golden-file-conventions](skills/golden-file-conventions/SKILL.md) | Use when snapshot or golden-file tests are noisy or untrusted: snapshots accepted without review, diffs full of timestamps, IDs or PII, baselines that differ p… |
-| [malicious-payload-bank](skills/malicious-payload-bank/SKILL.md) | Use when writing negative tests for input validation, fuzz targets or security tests that need real attack strings: SQL injection, XSS, SSRF, path traversal, c… |
 | [msw-handlers](skills/msw-handlers/SKILL.md) | Use when JavaScript or TypeScript tests need to mock fetch or XHR calls to an HTTP API, such as replacing hand-rolled fetch mocks or testing loading and error… |
 | [negative-test-generator](skills/negative-test-generator/SKILL.md) | Use when code has deliberate error paths but the tests only prove the success case. |
 | [pairwise-test-case-generator](skills/pairwise-test-case-generator/SKILL.md) | Use when a function or endpoint takes 3 or more inputs whose combinations matter and the full Cartesian product is too large. |
