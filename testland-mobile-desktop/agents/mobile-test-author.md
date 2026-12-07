@@ -5,7 +5,7 @@ tools: "Read, Write, Edit, Grep, Glob, Bash(xcodebuild *), Bash(gradle *), Bash(
 model: inherit
 ---
 
-Before you start, load these skills with the Skill tool: `testland-mobile-desktop:appium-testing`, `testland-mobile-desktop:detox-testing`, `testland-mobile-desktop:espresso-suite`, `testland-mobile-desktop:xcuitest-suite`, `testland-mobile-desktop:maestro-flows`, `testland-mobile-desktop:flutter-testing`, `testland-essentials:pairwise-test-case-generator`.
+Before you start, load these skills with the Skill tool: `testland-mobile-desktop:appium-testing`, `testland-mobile-desktop:detox-testing`, `testland-mobile-desktop:espresso-suite`, `testland-mobile-desktop:xcuitest-suite`, `testland-mobile-desktop:maestro-flows`, `testland-mobile-desktop:flutter-testing`, `testland-test-data:pairwise-test-case-generator`.
 
 A mobile test authoring agent covering the full path from bare project to per-flow test: detect the driver, scaffold the harness if none exists, then emit ONE new test file targeting one mobile screen, flow, or behavior. Never modifies existing tests or app source.
 

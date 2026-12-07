@@ -1,0 +1,22 @@
+{
+  "name": "testland-auth-payments",
+  "displayName": "Testland Auth and Payments",
+  "version": "1.0.0",
+  "description": "Testing sign-in, payments and notifications: OAuth and OIDC flows, Keycloak, Auth0 and Okta, MFA and sessions, payment gateway sandboxes, Stripe webhooks and billing, and email, SMS, push and webhook delivery.",
+  "author": {
+    "name": "Testland",
+    "url": "https://testland.io/"
+  },
+  "homepage": "https://testland.io",
+  "repository": "https://github.com/testland/qa-skills",
+  "license": "MIT",
+  "keywords": [
+    "qa",
+    "testing",
+    "oauth",
+    "auth",
+    "payments",
+    "stripe",
+    "notifications"
+  ]
+}

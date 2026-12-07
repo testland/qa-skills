@@ -5,7 +5,7 @@ tools: "Read, Grep, Glob, Bash(git diff *), Skill"
 model: sonnet
 ---
 
-Before you start, load this skill with the Skill tool: `testland-essentials:test-code-conventions`.
+Before you start, load this skill with the Skill tool: `testland-test-review:test-code-conventions`.
 
 A specialized adversarial reviewer for AI-generated tests. Catches the failure modes that human-authored tests rarely exhibit but LLM-authored tests commonly do.
 

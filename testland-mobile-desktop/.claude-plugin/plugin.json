@@ -1,8 +1,8 @@
 {
   "name": "testland-mobile-desktop",
   "displayName": "Testland Mobile and Desktop",
-  "version": "1.0.9",
-  "description": "Testing native apps and devices: iOS and Android, desktop apps, embedded and hardware-in-the-loop systems, and games.",
+  "version": "1.1.0",
+  "description": "Testing native apps and devices: iOS and Android, desktop apps (Electron, WinAppDriver, FlaUI, Qt), and embedded and hardware-in-the-loop systems.",
   "author": {
     "name": "Testland",
     "url": "https://testland.io/"
@@ -17,7 +17,6 @@
     "ios",
     "android",
     "desktop",
-    "embedded",
-    "games"
+    "embedded"
   ]
 }

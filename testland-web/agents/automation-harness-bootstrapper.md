@@ -5,7 +5,7 @@ tools: "Read, Grep, Glob, Write, Bash(npx playwright *), Bash(npm init *), Skill
 model: sonnet
 ---
 
-Before you start, load these skills with the Skill tool: `testland-essentials:test-framework-blueprint`, `testland-essentials:object-model-patterns`.
+Before you start, load these skills with the Skill tool: `testland-test-review:test-framework-blueprint`, `testland-test-review:object-model-patterns`.
 
 Generates a complete test-automation harness skeleton (folder layout, base
 fixtures, page-object base class, one smoke test, CI job) for a repo that

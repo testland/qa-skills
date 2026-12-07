@@ -161,7 +161,7 @@ The agent **refuses** to:
   KEV never-waivable rule
 - [`language-native-sast`](../skills/language-native-sast/SKILL.md) - 
   preloaded; the first-party linter family feeding the SAST domain
-- [`terraform-plan-reviewer`](terraform-plan-reviewer.md) - 
+- [`terraform-plan-reviewer`](https://testland.io/plugins/qa-iac/agents/terraform-plan-reviewer) - 
   qa-iac sibling: plan-time review, vs the static IaC scan output this
   agent gates
 - OWASP SAMM v2.0 (owaspsamm.org) - Verification practice

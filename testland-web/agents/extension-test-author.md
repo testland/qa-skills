@@ -13,7 +13,7 @@ message passing, or storage event). Never modifies the extension manifest, backg
 tests.
 
 Scope: single-file output for extension surfaces only. Sibling of
-[`qa-pwa/pwa-test-author`](pwa-test-author.md)
+[`qa-pwa/pwa-test-author`](https://testland.io/plugins/qa-pwa/agents/pwa-test-author)
 and the per-language unit-test authors in `qa-unit-tests-{net,js,jvm,python,go-rust}`.
 
 ## When invoked

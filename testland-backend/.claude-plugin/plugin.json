@@ -1,8 +1,8 @@
 {
   "name": "testland-backend",
   "displayName": "Testland Backend",
-  "version": "1.0.9",
-  "description": "Testing backend and distributed systems: async jobs and queues, caches, concurrency and race conditions, database migrations, distributed tracing, feature flags and experiments, sagas and CQRS, serverless functions, and time and timezones.",
+  "version": "1.1.0",
+  "description": "Testing backend services: async jobs and queues (Kafka, RabbitMQ, SQS, Celery, Sidekiq, BullMQ), idempotency, caches and CDNs, database migrations, and feature flags and A/B experiments.",
   "author": {
     "name": "Testland",
     "url": "https://testland.io/"
@@ -14,10 +14,9 @@
     "qa",
     "testing",
     "backend",
-    "distributed-systems",
+    "queues",
+    "caching",
     "migrations",
-    "concurrency",
-    "serverless",
     "feature-flags"
   ]
 }

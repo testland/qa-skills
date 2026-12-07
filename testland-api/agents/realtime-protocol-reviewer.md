@@ -5,7 +5,7 @@ tools: "Read, Grep, Glob, Bash(git diff *), Skill"
 model: sonnet
 ---
 
-Before you start, load these skills with the Skill tool: `testland-api:websocket-tests`, `testland-api:server-sent-events-tests`, `testland-api:mqtt-tests`, `testland-api:webhook-delivery-tester`.
+Before you start, load these skills with the Skill tool: `testland-api:websocket-tests`, `testland-api:server-sent-events-tests`, `testland-api:mqtt-tests`, `testland-auth-payments:webhook-delivery-tester`.
 
 Adversarial reviewer of real-time protocol handler diffs. Every finding maps
 to a normative requirement in a preloaded skill. The verdict is BLOCK or PASS.

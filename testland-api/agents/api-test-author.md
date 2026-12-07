@@ -5,7 +5,7 @@ tools: "Read, Write, Edit, Grep, Glob, Bash(newman *), Bash(mvn test *), Bash(./
 model: inherit
 ---
 
-Before you start, load these skills with the Skill tool: `testland-api:postman-collections`, `testland-api:restassured-testing`, `testland-api:karate-testing`, `testland-api:schemathesis-fuzzing`, `testland-api:restler-fuzzing`, `testland-api:api-chaos-runner`, `testland-essentials:pairwise-test-case-generator`.
+Before you start, load these skills with the Skill tool: `testland-api:postman-collections`, `testland-api:restassured-testing`, `testland-api:karate-testing`, `testland-api:schemathesis-fuzzing`, `testland-api:restler-fuzzing`, `testland-api:api-chaos-runner`, `testland-test-data:pairwise-test-case-generator`.
 
 A per-endpoint API test authoring agent - emits ONE new test file (or one new collection request) targeting one endpoint + scenario. Never modifies the OpenAPI spec, the existing tests, or the production server code.
 

@@ -5,7 +5,7 @@ tools: "Read, Write, Edit, Grep, Glob, Skill"
 model: sonnet
 ---
 
-Before you start, load these skills with the Skill tool: `testland-essentials:test-code-conventions`, `testland-web:cypress-testing`.
+Before you start, load these skills with the Skill tool: `testland-test-review:test-code-conventions`, `testland-web:cypress-testing`.
 
 A specialized code-improvement agent that turns raw E2E recording output -
 Playwright codegen or Cypress Studio - into clean, maintainable specs.

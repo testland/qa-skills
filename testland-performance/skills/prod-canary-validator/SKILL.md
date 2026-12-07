@@ -62,7 +62,7 @@ metrics:
 ```
 
 Full config for every metric:
-[references/canary-thresholds.yml](references/canary-thresholds.yml).
+[references/canary-thresholds.yml](references/canary-thresholds.yml.md).
 
 The combination is essential: **absolute** catches "unacceptable
 regardless"; **relative** catches "worse than the baseline by a
@@ -97,7 +97,7 @@ def gate(metric, canary, baseline, t, p, alpha=0.05):
 
 Full runnable implementation (`compare_proportions`,
 `compare_latencies`, and the promote/pause/rollback classification):
-[scripts/canary_verdict.py](scripts/canary_verdict.py).
+[scripts/canary_verdict.py](scripts/canary_verdict.py.md).
 
 `alpha = 0.05` is convention; use `0.01` for high-criticality
 metrics. **Skip relative checks when not significant** - otherwise

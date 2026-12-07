@@ -1,0 +1,21 @@
+{
+  "name": "testland-games",
+  "displayName": "Testland Games",
+  "version": "1.0.0",
+  "description": "Game testing: Unity, Unreal and Godot test frameworks, gameplay recording and replay, multiplayer state coverage, performance profiling, and platform certification checks.",
+  "author": {
+    "name": "Testland",
+    "url": "https://testland.io/"
+  },
+  "homepage": "https://testland.io",
+  "repository": "https://github.com/testland/qa-skills",
+  "license": "MIT",
+  "keywords": [
+    "qa",
+    "testing",
+    "games",
+    "unity",
+    "unreal",
+    "godot"
+  ]
+}

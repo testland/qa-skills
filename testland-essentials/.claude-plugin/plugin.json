@@ -1,8 +1,8 @@
 {
   "name": "testland-essentials",
   "displayName": "Testland Essentials",
-  "version": "1.0.15",
-  "description": "Core QA workflow for any team: test strategy and planning, test data and environments, test review against conventions, test reports and CI results, CI integration, and flaky-test triage.",
+  "version": "1.1.0",
+  "description": "Core QA workflow for any team: test strategy and risk-based planning, test effort estimates, the test pyramid and smoke suites, definition of done, release readiness, post-mortems, and flaky-test triage.",
   "author": {
     "name": "Testland",
     "url": "https://testland.io/"
@@ -14,9 +14,9 @@
     "qa",
     "testing",
     "test-strategy",
-    "test-data",
+    "test-planning",
+    "risk",
     "flaky-tests",
-    "test-review",
-    "ci"
+    "release-readiness"
   ]
 }

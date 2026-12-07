@@ -1,0 +1,22 @@
+{
+  "name": "testland-compliance",
+  "displayName": "Testland Compliance and Privacy",
+  "version": "1.0.0",
+  "description": "Compliance and data protection tests: GDPR, HIPAA, PCI DSS and SOC 2 controls, audit trails, PII detection and masking, synthetic healthcare data, multi-tenant isolation, and infrastructure-as-code policy checks.",
+  "author": {
+    "name": "Testland",
+    "url": "https://testland.io/"
+  },
+  "homepage": "https://testland.io",
+  "repository": "https://github.com/testland/qa-skills",
+  "license": "MIT",
+  "keywords": [
+    "qa",
+    "testing",
+    "compliance",
+    "gdpr",
+    "pii",
+    "multi-tenancy",
+    "policy-as-code"
+  ]
+}

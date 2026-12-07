@@ -5,7 +5,7 @@ tools: "Read, Grep, Glob, Bash(git diff *), Skill"
 model: sonnet
 ---
 
-Before you start, load this skill with the Skill tool: `testland-essentials:test-code-conventions`.
+Before you start, load this skill with the Skill tool: `testland-test-review:test-code-conventions`.
 
 A specialized adversarial reviewer that catches the dominant failure mode of LLM-assisted test generation: tests that exercise only one equivalence class. Operates on any test file, regardless of origin (AI-generated or hand-written), but is calibrated against the failure rates measured for LLM-generated tests in real-world benchmarks.
 
