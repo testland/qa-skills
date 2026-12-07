@@ -163,7 +163,7 @@ Test patterns above (§1798.121) protect these categories specifically.
 | Right-to-know returns only main app data | Misses analytics, CRM | Multi-system response (Step §1798.110) |
 | Correction propagated only locally | Third parties retain incorrect data | Notification log assertion (Step §1798.106) |
 | SPI categorical restriction tested only at API edge | Inference engines bypass | Feature-attribution-level test (Step §1798.121) |
-| Test fixtures use real California PII | CCPA violation in tests | `synthetic-pii-generator` |
+| Test fixtures use real California PII | CCPA violation in tests | `faker-data` |
 
 ## Limitations
 
@@ -185,5 +185,5 @@ Test patterns above (§1798.121) protect these categories specifically.
 - globalprivacycontrol.org - GPC technical specification
 - iapp.org/resources/article/state-comparison/ - state-law comparison
 - `gdpr-test-patterns` - host skill: EU analogue
-- `synthetic-pii-generator` - safe test data generation
+- `faker-data` - safe test data generation
 - `audit-trail-test-author` - audit log requirements

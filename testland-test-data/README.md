@@ -2,7 +2,7 @@
 
 Test data, environments and CI: generated and synthetic test data, boundary and negative inputs, API stubs (MSW, WireMock), Testcontainers and Docker Compose environments, and test jobs for GitHub Actions, GitLab CI and Jenkins.
 
-19 skills and 5 agents, part of [Testland](https://testland.io).
+18 skills and 4 agents, part of [Testland](https://testland.io).
 
 ## Install
 
@@ -41,7 +41,6 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 | [pairwise-test-case-generator](skills/pairwise-test-case-generator/SKILL.md) | Use when a function or endpoint takes 3 or more inputs whose combinations matter and the full Cartesian product is too large. |
 | [seed-data-curator](skills/seed-data-curator/SKILL.md) | Use when E2E tests need a reproducible seed dataset and the project has none, or the existing seed has drifted. |
 | [synthetic-data-toolkit](skills/synthetic-data-toolkit/SKILL.md) | Use whenever someone asks for test factories or a FactoryBot setup, even a quick one: factories with traits and associations (Ruby, Rails), Mimesis bulk data (… |
-| [synthetic-pii-generator](skills/synthetic-pii-generator/SKILL.md) | Use when seeding non-production environments, building demo data, or replacing real personal data in copied datasets. |
 | [test-data-patterns](skills/test-data-patterns/SKILL.md) | Use for any question or task about how tests build their data, including Object Mother vs Test Data Builder, long constructor calls repeated across tests, and… |
 | [wiremock-stubs](skills/wiremock-stubs/SKILL.md) | Use whenever Java/JVM tests call a slow, flaky, rate-limited or paid HTTP API: stub it with WireMock so tests run offline, including faults such as timeouts an… |
 | [docker-compose-tests](skills/docker-compose-tests/SKILL.md) | Use when tests need the app plus several real services (database, cache, queue) started together. |
@@ -59,7 +58,6 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 | --- | --- |
 | [golden-file-manager](agents/golden-file-manager.md) | Use proactively for snapshot or golden-file maintenance, such as after a refactor touches many snapshot tests. |
 | [test-data-setup-agent](agents/test-data-setup-agent.md) | Use proactively whenever a feature has no test-data strategy and needs one in a single pass. |
-| [db-snapshot-restore](agents/db-snapshot-restore.md) | Use proactively whenever integration tests share a database and need per-test isolation faster than drop and migrate. |
 | [test-environment-bootstrapper](agents/test-environment-bootstrapper.md) | Use proactively whenever a service has no integration or E2E test environment yet. |
 | [ci-pipeline-health-critic](agents/ci-pipeline-health-critic.md) | Use proactively whenever a CI config (GitHub Actions, GitLab CI, Jenkinsfile, CircleCI) is added or changed. |
 

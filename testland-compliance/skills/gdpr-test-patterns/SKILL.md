@@ -40,7 +40,7 @@ right-to-know, deletion, right-to-correct, sensitive-PI limits - is in
 1. Inventory every system that stores PII for a data subject (app DB, billing, analytics, CRM, support, backups) - this list drives the multi-system assertions.
 2. Pick the Articles in scope for the feature under test (consent, access, erasure, portability, breach, residency, minimization).
 3. Copy the matching per-Article pattern below and point it at your framework's client + models.
-4. Generate fixture data with `synthetic-pii-generator` - never real customer PII.
+4. Generate fixture data with `faker-data` - never real customer PII.
 5. Assert across ALL systems from step 1, not just the main store; add the deadline assertions (SAR 1 month per Art. 12(3), breach 72 hours per Art. 33) where the Article sets one.
 6. Pin every timeline assertion to your written policy doc, not a hardcoded 30-day guess.
 7. Wire the tests into CI so a schema change that reintroduces PII or skips a system fails the build.
@@ -178,7 +178,7 @@ A support agent triggers an Art. 17 erasure for `alice@example.com`. The team al
 | Test only main-app data store on SAR/erasure | Misses analytics, CRM, support, backups | Multi-system assertion (Steps Art. 15 + 17) |
 | Hardcode 30-day SAR window assumption | GDPR allows extension to 3 months in complex cases | Test timeline against actual policy doc |
 | Test consent recording without revocation | Half the workflow uncovered | Both grant + revoke tests (Step Art. 7) |
-| Fixture data uses real customer PII | GDPR violation in tests themselves | Use `synthetic-pii-generator` |
+| Fixture data uses real customer PII | GDPR violation in tests themselves | Use `faker-data` |
 | Skip data-minimization assertions | New PII types creep in via schema changes | Step Art. 5(1)(c) field-allowlist test |
 
 ## Limitations
@@ -201,5 +201,5 @@ A support agent triggers an Art. 17 erasure for `alice@example.com`. The team al
 - ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/ - UK ICO guide
 - CCPA/CPRA California analogue (carries the oag.ca.gov + globalprivacycontrol.org citations):
   [references/ccpa.md](references/ccpa.md)
-- `synthetic-pii-generator` - cross-plugin: safe test fixture generation
+- `faker-data` - cross-plugin: safe test fixture generation
 - `audit-trail-test-author` - companion: GDPR audit logs

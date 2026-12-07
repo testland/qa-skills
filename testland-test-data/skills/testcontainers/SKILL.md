@@ -336,7 +336,7 @@ Two requirements:
 
 1. **A Docker daemon reachable from the runner.** GitHub Actions
    `ubuntu-*` images ship Docker; for self-hosted runners, install
-   Docker and grant the runner user access to `/var/run/docker.sock`.
+   Docker on the runner.
 2. **Pull-image timeout headroom.** The first run downloads the image;
    set a generous per-test timeout (>=120s) for that path.
 

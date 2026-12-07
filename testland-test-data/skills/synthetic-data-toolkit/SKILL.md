@@ -68,7 +68,7 @@ Project language?
 | Bulk generation (10k+ rows for DB seeding)                            | mimesis Schema/Field (Python) or Bogus `GenerateLazy` (.NET). |
 | Realistic but deterministic (seed-driven for repro)                   | All four - every library supports a seed; pin the version.    |
 | Adversarial / security payloads                                       | None of these - use the adversarial inputs in `negative-test-generator`. |
-| Realistic-but-fake PII for non-prod                                   | `synthetic-pii-generator` (sibling skill that wraps Faker / mimesis). |
+| Realistic-but-fake PII for non-prod                                   | `faker-data` (sibling skill that wraps Faker / mimesis). |
 
 ## Per-tool workflow overview
 
@@ -185,7 +185,6 @@ Full reset snippets per language:
 | Scenario                                        | Use this instead                                                |
 |-------------------------------------------------|-----------------------------------------------------------------|
 | Security testing (SQL injection / XSS)          | `negative-test-generator` (adversarial inputs). |
-| Production-shaped PII (real-looking SSN, credit card) | `synthetic-pii-generator`. |
 | Boundary cases (off-by-one, type-min/max)       | `boundary-value-generator`. |
 | Negative-path coverage (error responses, malformed input) | `negative-test-generator`. |
 | Persistent E2E seed sets                        | `seed-data-curator`. |
@@ -205,7 +204,6 @@ adversarial, boundary, and persistent cases.
 
 - `faker-data` - the family default for
   plain field values (Python / JS / Ruby).
-  `synthetic-pii-generator`,
   `boundary-value-generator`,
   `negative-test-generator`,
   `seed-data-curator` - sibling

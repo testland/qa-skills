@@ -221,7 +221,7 @@ Fowler prefers rebuilding state per test because failures are easier to trace, a
 
 ## Pattern 6 - Production-Data Anonymisation
 
-**Canonical source:** GDPR Recital 26: pseudonymised data is still personal data, and only truly anonymous information falls outside the regulation ([Recital 26][r26]). `synthetic-pii-generator` is the companion PII-synthesis skill.
+**Canonical source:** GDPR Recital 26: pseudonymised data is still personal data, and only truly anonymous information falls outside the regulation ([Recital 26][r26]). `faker-data` is the companion PII-synthesis skill.
 
 **Definition:** Using production data (or production-shaped data) for testing only **after** removing or masking personal data, commercially sensitive data, and any field that would breach privacy or compliance if leaked from a test environment.
 
@@ -253,7 +253,7 @@ Fowler prefers rebuilding state per test because failures are easier to trace, a
 | Per-test independence | Fresh Fixture | Always the default; reach for Shared only when measured slow |
 | Read-only shared state | Shared Fixture | Document immutability; one mutation kills the contract |
 | Large structured output | Snapshot / golden-file | See `golden-file-conventions` for operational details |
-| Production-shaped privacy-safe data | Anonymisation | Always for production-sourced data; pair with `synthetic-pii-generator` |
+| Production-shaped privacy-safe data | Anonymisation | Always for production-sourced data; pair with `faker-data` |
 
 ## Cross-cutting anti-patterns
 
@@ -270,7 +270,7 @@ Fowler prefers rebuilding state per test because failures are easier to trace, a
 
 - **Configure a specific per-language tool** → `faker-data` (Python / JS / Ruby) or `synthetic-data-toolkit` (FactoryBot / mimesis / Bogus).
 - **Build an E2E seed dataset** → `seed-data-curator`.
-- **Generate PII (anonymised) test data** → `synthetic-pii-generator`.
+- **Generate PII (anonymised) test data** → `faker-data`.
 - **Snapshot / golden-file operational details** → `golden-file-conventions`.
 - **Generate negative / boundary / malicious test data** → `negative-test-generator`, `boundary-value-generator`.
 - **Cross-test isolation / fixture scope rules** → `test-isolation-patterns` (sister catalog, in the qa-test-review plugin).
@@ -296,7 +296,7 @@ Fowler prefers rebuilding state per test because failures are easier to trace, a
 - ISTQB glossary - fixture: https://glossary.istqb.org/en_US/term/test-fixture
 - GDPR Recital 26 - pseudonymised vs anonymous data: [Regulation (EU) 2016/679 on EUR-Lex][r26]
 - Anonymisation / synthetic-data tooling: Tonic.ai (https://www.tonic.ai/), Gretel.ai (https://gretel.ai/), K2view (https://www.k2view.com/).
-- `faker-data`, `synthetic-data-toolkit`, `synthetic-pii-generator`, `golden-file-conventions`, `seed-data-curator` - the per-tool and operational siblings.
+- `faker-data`, `synthetic-data-toolkit`, `golden-file-conventions`, `seed-data-curator` - the per-tool and operational siblings.
 - `object-model-patterns`, `test-isolation-patterns` - sister architecture-tier pattern catalogs (step design is `test-code-conventions` §11).
 
 [fb]: https://factoryboy.readthedocs.io/en/stable/reference.html

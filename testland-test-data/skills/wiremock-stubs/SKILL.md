@@ -20,8 +20,6 @@ matching skill for JS / TS is `msw-handlers`.
   to mock HTTP dependencies.
 - Integration tests must run without the real upstream (third-party
   API rate limits, billing, flaky network).
-- The team needs **request recording** - WireMock records actual
-  upstream calls during a "proxy mode" run, then replays them.
 - Parallel test execution requires per-test ports - WireMock's
   dynamic-port mode handles this.
 

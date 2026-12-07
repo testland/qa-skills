@@ -125,7 +125,7 @@ bundle exec ruby scripts/seed.rb | grep -q "Seeded 16 users" || { echo "seed cou
 
 If the count is off, fix the factory script (a coverage cell changed)
 and re-run before proceeding; if any generated email falls outside
-`@example.com`, route that field through `synthetic-pii-generator` and
+`@example.com`, route that field through `faker-data` and
 re-seed.
 
 CI and ephemeral-env (Docker Compose) bootstrap wiring:
@@ -216,7 +216,7 @@ emits:
 - The factory libraries:
   `faker-data`,
   `synthetic-data-toolkit` (FactoryBot / mimesis / Bogus).
-- `synthetic-pii-generator` - for PII fields in the seed; ensures the seed never carries
+- `faker-data` - for PII fields in the seed; ensures the seed never carries
   real-looking PII.
 - `golden-file-conventions` - sibling reference for snapshot fixtures (similar
   long-lived-fixture concerns).

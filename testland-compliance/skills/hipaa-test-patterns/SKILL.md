@@ -49,13 +49,13 @@ created/received/maintained/transmitted by a covered entity. The
 ```
 
 Test fixtures for HIPAA-scope systems MUST avoid these 18
-identifiers (or use `synthetic-pii-generator` in the qa-test-data
+identifiers (or use `faker-data` in the qa-test-data
 plugin to generate safe substitutes).
 
 ## How to use
 
 1. Confirm your role - Business Associate or Covered Entity - and pull the signed BAA's allowed purposes; they bound every access test.
-2. Scrub fixtures of all 18 Safe Harbor identifiers (above); generate substitutes with `synthetic-pii-generator`.
+2. Scrub fixtures of all 18 Safe Harbor identifiers (above); generate substitutes with `faker-data`.
 3. Pick the Security Rule sections the feature touches (access control, audit, integrity, transmission, minimum-necessary, disposal, BAA scope).
 4. Copy the matching pattern from [references/security-rule-test-patterns.md](references/security-rule-test-patterns.md) and point it at your framework's client + models.
 5. For every PHI read or write, assert an audit record with a tamper-evident hash per §164.312(b); pair with `audit-trail-test-author`.
@@ -74,7 +74,7 @@ A billing clerk's role is added to the scheduling service. The team runs the §1
 
 | Anti-pattern | Why it fails | Fix |
 |---|---|---|
-| Real PHI in test fixtures | HIPAA violation in tests | `synthetic-pii-generator` + de-identified data |
+| Real PHI in test fixtures | HIPAA violation in tests | `faker-data` + de-identified data |
 | Audit log without tamper-evidence | Logs can be modified post-incident | Hash-chain or signed-batch log integrity (§164.312(b)) |
 | Role-based access without minimum-necessary check | Over-broad access; minimum-necessary violation | Per-PHI-type test (Step §164.502(b)) |
 | Skip BAA scope tests | Vendor accesses PHI outside agreement | Step §164.504(e) scope test |
@@ -104,4 +104,4 @@ A billing clerk's role is added to the scheduling service. The team runs the §1
   privacy-pattern catalog (CCPA/CPRA in its references/ccpa.md)
 - `audit-trail-test-author` - 
   §164.312(b) audit log requirements
-- `synthetic-pii-generator` - cross-plugin: safe PHI fixture generation
+- `faker-data` - cross-plugin: safe PHI fixture generation

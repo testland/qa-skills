@@ -39,7 +39,7 @@ For each happy-path test of `<verb> <path>` with body fields
 3. **Authorization failures** - missing permission, IDOR, cross-tenant access; expect 403 / 404.
 4. **Rate / quota failures** - burst over limit (429), plan quota exceeded.
 5. **Conflict / state errors** - duplicate (409), optimistic-lock (412), invalid state transition (422 / 409).
-6. **Adversarial inputs** - XSS, SQLi, SSRF, path traversal, ReDoS, Unicode confusables (starter inputs in `references/negative-path-catalog.md`). Assert **reject (4xx) or escaped output** - never that the payload merely "didn't crash".
+6. **Adversarial inputs** - XSS, SQLi, ReDoS, Unicode confusables (starter inputs in `references/negative-path-catalog.md`). Assert **reject (4xx) or escaped output** - never that the payload merely "didn't crash".
 7. **Server errors** - upstream unavailable (502 / 503) or timeout (504) via `api-chaos-runner`.
 
 Per-pattern test tables and the starter adversarial-payload catalog
@@ -152,7 +152,7 @@ def test_create_order_handles_adversarial_sku(payload):
 | Negative tests that assert vague status codes ("not 200")    | The test passes if the server returns 500 (a bug); should fail.    | Always assert specific status: 400 for validation, 401 for auth, 403 for authz, 429 for rate, etc. |
 | Skipping the "wrong type" cases                              | The most common validator bug class.                                | Always include type-mismatch cases for every field. |
 | One mega-test that covers all negatives                     | Failure attribution unclear; one failure cascades.                 | Parameterize per category; one test function per category. |
-| Negative-path coverage but no `_synthetic` data             | Real-looking PII flows through; compliance issue if logs leak.     | Use `synthetic-pii-generator` for any field that could be PII. |
+| Negative-path coverage but no `_synthetic` data             | Real-looking PII flows through; compliance issue if logs leak.     | Use `faker-data` for any field that could be PII. |
 | Asserting `'error' in response.body`                         | Brittle; error-message text changes; locale-specific bugs.         | Assert structured field: `response.json()['errors']['<field>']` or `response.headers['X-Error-Code']`. |
 
 ## Limitations
@@ -175,4 +175,4 @@ def test_create_order_handles_adversarial_sku(payload):
 
 - `gherkin-from-stories` (qa-bdd plugin) - upstream skill producing the happy-path AC.
 - `boundary-value-generator` - sibling skill for boundary cases.
-- `synthetic-pii-generator` - for any test data that includes PII.
+- `faker-data` - for any test data that includes PII.

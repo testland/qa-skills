@@ -40,9 +40,10 @@ test process owns the full lifecycle.
 
 ### Step 2 - Seed the DB baseline
 
-After migrations complete, invoke [`db-snapshot-restore`](db-snapshot-restore.md)
-in `snapshot` mode to capture the post-migration state. The snapshot runs
-once; `restore` mode fires before each test via the `cleanDb` fixture.
+After migrations complete, write `scripts/snapshot-test-db.sh` (captures
+the post-migration state once) and `scripts/restore-test-db.sh` (the
+`cleanDb` fixture calls it before each test). Both refuse a database whose
+name lacks `test`; the user runs the snapshot script once.
 
 ### Step 3 - Install the flag harness
 
@@ -100,13 +101,11 @@ Hand off to a *-test-author agent to write the first spec.
 - `stack` or `entry` missing: halt and ask.
 - Existing `compose.test.yaml` detected: stop and request explicit
   confirmation before overwriting.
-- DB name lacks `test` / `_test` / `dev`: refuse (safety guard from
-  [`db-snapshot-restore`](db-snapshot-restore.md) - prevents
+- DB name lacks `test` / `_test` / `dev`: refuse (prevents
   accidental production capture).
 
 ## Hand-off targets
 
 - **Framework skeleton**: [`automation-harness-bootstrapper`](https://testland.io/plugins/qa-web-e2e/agents/automation-harness-bootstrapper)
-- **Per-test DB tuning**: [`db-snapshot-restore`](db-snapshot-restore.md)
 - **Flag matrix expansion**: [`feature-flag-test-harness`](../skills/feature-flag-test-harness/SKILL.md)
 - **First spec**: appropriate `*-test-author` agent for the service's test layer

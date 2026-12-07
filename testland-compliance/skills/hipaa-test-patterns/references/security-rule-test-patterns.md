@@ -1,6 +1,6 @@
 # HIPAA Security Rule test patterns
 
-Test patterns by HIPAA Security Rule section (45 CFR §164). Pair §164.312(b) audit-log patterns with `audit-trail-test-author`. Fixtures must avoid the 18 Safe Harbor identifiers; use `synthetic-pii-generator`.
+Test patterns by HIPAA Security Rule section (45 CFR §164). Pair §164.312(b) audit-log patterns with `audit-trail-test-author`. Fixtures must avoid the 18 Safe Harbor identifiers; use `faker-data`.
 
 ## §164.308(a)(3) - Workforce access management
 

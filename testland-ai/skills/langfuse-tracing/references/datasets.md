@@ -5,7 +5,7 @@ Build them from three sources:
 
 - **Production traces**: promote real traces into a dataset for
   regression coverage. Sanitize PII before promotion - cross-ref
-  `synthetic-pii-generator`.
+  `faker-data`.
 - **CSV / JSONL import**: load a curated fixture set.
 - **UI**: hand-author items.
 

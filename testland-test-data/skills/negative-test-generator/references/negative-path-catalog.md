@@ -55,8 +55,7 @@ Payload classes per field type:
 | Field type                   | Payload classes                                  |
 |------------------------------|--------------------------------------------------|
 | Free-text input               | XSS, SQLi, Unicode confusables                  |
-| URL field                     | SSRF, open-redirect                              |
-| File upload name              | Path traversal                                   |
+| URL field                     | Open-redirect                                    |
 | Search field                  | ReDoS, SQLi                                      |
 
 Starter payloads per class (aligned with the [OWASP Top 10](https://owasp.org/www-project-top-ten/)
@@ -68,8 +67,6 @@ reaching anything):
 |---|---|
 | SQLi (CWE-89) | `' OR '1'='1' --` · `1' AND '1'='2` · `admin'--` |
 | XSS (CWE-79) | `<script>alert(1)</script>` · `<img src=x onerror=alert(1)>` · `javascript:alert(1)` |
-| SSRF (CWE-918) | a URL to a loopback or private address the server must refuse (`http://127.0.0.1:1/`, `http://10.0.0.1/`) · a non-HTTP scheme (`ftp://example.com/`) |
-| Path traversal (CWE-22) | `../outside.txt` · `..%2foutside.txt` · `....//outside.txt` (a file name that climbs out of the upload folder) |
 | ReDoS (CWE-1333) | `aaaaaaaaaaaaaaaaaaaaaaaa!` (vs `/^(a+)+$/`) · `aaaaaaaaaaaaaaaaaaaaaaaa@aaaaaa` (vs typical email regexes) |
 | Unicode confusables | `аdmin` (Cyrillic `а` U+0430) · `gооgle.com` · `ﬀ` (ff ligature) |
 

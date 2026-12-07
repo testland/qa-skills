@@ -33,7 +33,7 @@ catalog there.
   fixture).
 
 For **generating** fake PII fixtures, use
-`synthetic-pii-generator` (in the qa-test-data plugin).
+`faker-data` (in the qa-test-data plugin).
 Presidio detects; this is the orthogonal axis.
 
 ## Authoring
@@ -341,4 +341,4 @@ these reserved values.
 - Downstream consumers:
   `pii-masking-pipeline-builder`.
 - Orthogonal sibling:
-  `synthetic-pii-generator` - fixture generation (distinct from detection of existing data).
+  `faker-data` - fixture generation (distinct from detection of existing data).

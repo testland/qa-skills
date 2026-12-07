@@ -40,8 +40,9 @@ pipeline {
         stage('Test') {
             steps {
                 withCredentials([string(credentialsId: 'npm-auth-token', variable: 'NODE_AUTH_TOKEN')]) {
-                    sh 'npm ci && npm test'
+                    sh 'npm ci'   // the token is for the install only
                 }
+                sh 'npm test'
             }
         }
     }

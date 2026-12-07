@@ -227,9 +227,11 @@ env:
   CI: true
 
 steps:
+  - run: npm ci
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}   # install step only
   - run: npm test
     env:
-      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       DATABASE_URL: ${{ secrets.TEST_DATABASE_URL }}
 ```
 

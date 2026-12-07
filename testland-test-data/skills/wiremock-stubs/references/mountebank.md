@@ -19,11 +19,6 @@ GraphQL, SNMP, Telnet / SSH, and NETCONF.
 ## When to use
 
 - The project mocks **non-HTTP** protocols (TCP, SMTP, LDAP, gRPC).
-- The team wants **record-playback proxying** - Mountebank can
-  proxy to a real upstream during recording, then replay the
-  captured responses in subsequent test runs.
-- The team needs **JavaScript injection** for dynamic response
-  computation per request.
 
 If the team is HTTP-only on the JVM, WireMock (the parent skill) is
 the lighter fit. For Node / browser HTTP-only, use `msw-handlers`.
@@ -37,8 +32,7 @@ cost (a separate process, port 2525) only when you need it.
 3. Give each stub `predicates` (path / method / header / body matchers) and `responses` (the reply to send).
 4. Verify: `GET http://localhost:2525/imposters/<port>` and assert HTTP 200 with your stubs listed before pointing tests at it. If it 404s or the stub is missing, the POST body was malformed - fix the JSON and re-POST.
 5. Point the system under test at the imposter's port and run the tests.
-6. For an unrecorded upstream, use a `proxyOnce` proxy response to capture real traffic, then replay offline.
-7. `DELETE /imposters/<port>` in teardown (or restart Mountebank) so stale stubs don't leak between runs.
+6. `DELETE /imposters/<port>` in teardown (or restart Mountebank) so stale stubs don't leak between runs.
 
 ## Install
 
@@ -109,7 +103,6 @@ stubbed response.
 | `matches`           | Regex match.                                          |
 | `exists`            | Whether a field is present.                           |
 | `not` / `or` / `and` | Boolean combinators.                                 |
-| `inject`            | Custom JavaScript predicate.                          |
 
 ### Multi-stub responses (cycle through)
 
@@ -132,38 +125,6 @@ order on subsequent matching requests:
 Three calls: 202, 202, 200, then it cycles back. Useful for
 modeling polling endpoints.
 
-### Proxying for record-playback
-
-Set up an imposter as a **proxy** to a real upstream:
-
-```json
-{
-  "port": 4545,
-  "protocol": "http",
-  "stubs": [{
-    "predicates": [{ "matches": { "path": ".*" } }],
-    "responses": [{
-      "proxy": {
-        "to": "https://real-upstream.example.com",
-        "mode": "proxyOnce"
-      }
-    }]
-  }]
-}
-```
-
-| Mode             | Behavior                                                              |
-|------------------|-----------------------------------------------------------------------|
-| `proxyOnce`      | First request hits upstream; response is **stored as a stub**; subsequent identical requests replay. |
-| `proxyAlways`    | Every request hits upstream; every response is stored.                |
-| `proxyTransparent` | Pass-through; nothing recorded.                                     |
-
-`proxyOnce` is the canonical record-playback workflow - run tests
-once against a real upstream to populate the imposter, then run
-forever offline. Each distinct request hits the upstream and
-Mountebank stores the response as a stub; on every later run the
-stored stubs answer and the real API is never called.
-
 ## Test framework integration
 
 For Node.js test suites, use the `mountebank` npm package
@@ -172,7 +133,7 @@ programmatically:
 ```javascript
 import mb from 'mountebank';
 
-const mbServer = await mb.create({ port: 2525, allowInjection: true });
+const mbServer = await mb.create({ port: 2525 });
 
 // POST imposter via fetch / axios / the mb client lib
 await fetch('http://localhost:2525/imposters', {
@@ -217,9 +178,7 @@ cleaner.
 |-------------------------------------------------------------|---------------------------------------------------------------------|-----|
 | Hard-coded imposter ports across many tests                  | Port collisions under parallel CI execution.                       | Use dynamic ports; capture them from the control API's response. |
 | Predicates with regex that match unintended paths            | Test passes because the wrong stub responded.                      | Anchor regexes (`^`/`$`); prefer `equals` over `matches` when possible. |
-| `allowInjection: true` in production-adjacent envs           | JS injection is powerful; allows arbitrary code execution.         | Only enable for local / CI; never on a shared mock server. |
 | Forgetting to delete imposters between test runs             | Stale imposters persist across runs; tests interfere.              | `DELETE /imposters/<port>` in test teardown OR restart Mountebank. |
-| Recording in `proxyAlways` mode and committing the captures   | Captures may include real PII / tokens.                             | Use `proxyOnce`; review captured stubs before committing; scrub PII via JSON Schema or jq pre-commit. |
 
 ## Limitations
 

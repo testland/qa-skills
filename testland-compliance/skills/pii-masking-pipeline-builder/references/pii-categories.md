@@ -134,7 +134,7 @@ fields it does (NIST §2.2).
   Standard. HHS guidance:
   [hhs.gov/hipaa/for-professionals/privacy/special-topics/de-identification](https://www.hhs.gov/hipaa/for-professionals/privacy/special-topics/de-identification/index.html)
 - Consumer-side neighbour:
-  `synthetic-pii-generator` (in the qa-test-data plugin) - generates fake PII for test fixtures (different scope; this
+  `faker-data` (in the qa-test-data plugin) - generates fake PII for test fixtures (different scope; this
   reference defines what to mask in **existing** data).
 - Downstream consumers:
   `pii-masking-pipeline-builder` (host skill),
