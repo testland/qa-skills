@@ -60,7 +60,7 @@
       "name": "testland-compliance",
       "source": "./testland-compliance",
       "description": "Compliance and data protection tests: GDPR, HIPAA, PCI DSS and SOC 2 controls, audit trails, PII detection and masking, synthetic healthcare data, multi-tenant isolation, and infrastructure-as-code policy checks.",
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "name": "testland-web",
@@ -90,7 +90,7 @@
       "name": "testland-mobile-desktop",
       "source": "./testland-mobile-desktop",
       "description": "Testing native apps and devices: iOS and Android, desktop apps (Electron, WinAppDriver, FlaUI, Qt), and embedded and hardware-in-the-loop systems.",
-      "version": "1.1.2"
+      "version": "1.1.3"
     },
     {
       "name": "testland-games",

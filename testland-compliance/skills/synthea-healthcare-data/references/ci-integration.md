@@ -18,7 +18,7 @@ jobs:
           docker-compose up -d hapi-fhir
           for f in synthea/output/fhir/*.json; do
             curl -sS -X POST -H "Content-Type: application/fhir+json" \
-                 --data-binary @"$f" http://localhost:8080/fhir/
+                 --data-binary "@$f" http://localhost:8080/fhir/
           done
       - run: pytest tests/integration/
 ```

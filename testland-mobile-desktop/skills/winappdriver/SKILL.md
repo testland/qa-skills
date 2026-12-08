@@ -119,9 +119,9 @@ using OpenQA.Selenium.Appium.Windows;
 using OpenQA.Selenium.Remote;
 
 var capabilities = new AppiumOptions();
-capabilities.AddAdditionalCapability("app", @"C:\Windows\System32\notepad.exe");
-capabilities.AddAdditionalCapability("appArguments", @"MyTestFile.txt");
-capabilities.AddAdditionalCapability("appWorkingDir", @"C:\MyTestFolder\");
+capabilities.AddAdditionalCapability("app", "C:\\Windows\\System32\\notepad.exe");
+capabilities.AddAdditionalCapability("appArguments", "MyTestFile.txt");
+capabilities.AddAdditionalCapability("appWorkingDir", "C:\\MyTestFolder\\");
 capabilities.AddAdditionalCapability("platformName", "Windows");
 
 var session = new WindowsDriver<WindowsElement>(

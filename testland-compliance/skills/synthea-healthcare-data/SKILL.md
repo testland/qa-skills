@@ -148,7 +148,7 @@ directory; the engine picks it up on next run.
 # After ./run_synthea generates output/fhir/*.json
 for f in output/fhir/*.json; do
   curl -X POST -H "Content-Type: application/fhir+json" \
-       -d @"$f" http://localhost:8080/fhir/
+       -d "@$f" http://localhost:8080/fhir/
 done
 ```
 
