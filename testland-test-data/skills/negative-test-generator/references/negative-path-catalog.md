@@ -65,8 +65,8 @@ reaching anything):
 
 | Class | Starter payloads |
 |---|---|
-| SQLi (CWE-89) | `' OR '1'='1' --` · `1' AND '1'='2` · `admin'--` |
-| XSS (CWE-79) | `<script>alert(1)</script>` · `<img src=x onerror=alert(1)>` · `javascript:alert(1)` |
+| SQLi (CWE-89) | `'` (a lone quote) · `1' AND '1'='2` |
+| XSS (CWE-79) | `<i>tl-probe</i>` · `"><b>tl-probe</b>` (the markup must come back escaped) |
 | ReDoS (CWE-1333) | `aaaaaaaaaaaaaaaaaaaaaaaa!` (vs `/^(a+)+$/`) · `aaaaaaaaaaaaaaaaaaaaaaaa@aaaaaa` (vs typical email regexes) |
 | Unicode confusables | `аdmin` (Cyrillic `а` U+0430) · `gооgle.com` · `ﬀ` (ff ligature) |
 

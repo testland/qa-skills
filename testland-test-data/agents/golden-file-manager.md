@@ -1,6 +1,6 @@
 ---
 name: golden-file-manager
-description: "Use proactively for snapshot or golden-file maintenance, such as after a refactor touches many snapshot tests. Adds missing baselines, updates baselines only when the diff matches the PR's stated intent, prunes orphaned ones and applies the sanitization rules."
+description: "Use for snapshot or golden-file maintenance, such as after a refactor touches many snapshot tests. Adds missing baselines, updates baselines only when the diff matches the PR's stated intent, prunes orphaned ones and applies the sanitization rules."
 tools: "Read, Write, Edit, Grep, Glob, Skill"
 model: sonnet
 ---
@@ -18,7 +18,7 @@ hand:
 |---------|------------------------------------------------------------------|--------|
 | `add`   | Test exists with `toMatchSnapshot()` but no `.snap` file yet     | Give the user the command that writes the snapshot; review the result. |
 | `update` | PR has snapshot diffs and the title/description suggests intentional change | Verify the diff aligns with intent; give the user the `--update-snapshots` command for the aligned files. |
-| `prune` | Orphaned `.snap` files with no matching test (test deleted)      | Remove the orphan entry or file. |
+| `prune` | Orphaned `.snap` files with no matching test (test deleted)      | List the orphans; remove them once the user confirms. |
 
 The agent **refuses to update** snapshots that don't match the PR's
 stated intent - same adversarial logic as
@@ -59,8 +59,8 @@ and a commit message referencing the PR's intent.
 Orphaned snapshots remain after the producing test is deleted.
 Compare existing `.snap` entries against current test names (Jest:
 test files plus a describe/it cross-reference). For each orphan:
-confirm it's not a rename (ask for `git log` if needed); remove the
-entry; delete the file if empty.
+confirm it's not a rename (ask for `git log` if needed). List the
+orphans in the output and remove them only after the user confirms.
 
 ## Output format
 
@@ -85,7 +85,7 @@ entry; delete the file if empty.
 | `src/components/Footer.test.tsx.snap` | Diff in `Footer` component but the PR description says "Refactor Modal" - Footer was not mentioned. Suspected unintended cascade. |
 
 **Recommended next step:** investigate Footer cascade with
-[`regression-bisector`](../../qa-flake-triage/agents/regression-bisector.md);
+[`regression-bisector`](https://testland.io/plugins/qa-flake-triage/agents/regression-bisector);
 do NOT update the Footer snapshot until the cascade is understood.
 
 ### Sanitization hygiene flags
@@ -109,7 +109,8 @@ flake on the next run; the test should be amended:
   unmentioned). Update the IconButton snapshots; flag Footer for
   review; suggest [`regression-bisector`](https://testland.io/plugins/qa-flake-triage/agents/regression-bisector).
 - **Prune sweep**: feature removed in a prior PR left 8 orphaned
-  snapshots; agent removes each and deletes 2 empty `.snap` files.
+  snapshots; the agent lists them, and after the user confirms removes them and the
+  2 `.snap` files left empty.
 
 ## Anti-patterns
 

@@ -56,9 +56,9 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 
 | Agent | What it does |
 | --- | --- |
-| [golden-file-manager](agents/golden-file-manager.md) | Use proactively for snapshot or golden-file maintenance, such as after a refactor touches many snapshot tests. |
-| [test-data-setup-agent](agents/test-data-setup-agent.md) | Use proactively whenever a feature has no test-data strategy and needs one in a single pass. |
-| [test-environment-bootstrapper](agents/test-environment-bootstrapper.md) | Use proactively whenever a service has no integration or E2E test environment yet. |
+| [golden-file-manager](agents/golden-file-manager.md) | Use for snapshot or golden-file maintenance, such as after a refactor touches many snapshot tests. |
+| [test-data-setup-agent](agents/test-data-setup-agent.md) | Use when a feature has no test-data strategy and needs one in a single pass. |
+| [test-environment-bootstrapper](agents/test-environment-bootstrapper.md) | Use when a service has no integration or E2E test environment yet. |
 | [ci-pipeline-health-critic](agents/ci-pipeline-health-critic.md) | Use proactively whenever a CI config (GitHub Actions, GitLab CI, Jenkinsfile, CircleCI) is added or changed. |
 
 ## Data

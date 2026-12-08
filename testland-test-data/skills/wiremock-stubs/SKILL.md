@@ -155,7 +155,7 @@ locally, failed on CI" puzzles).
 | Stubs that match everything (`get(anyUrl())`)                  | Hides bugs - your SUT calls a wrong URL and the test still passes. | Match on specific paths; use `verify()` to assert exact URLs. |
 | Skipping `verify()` after exercising the SUT                   | The test passes if the SUT skips the call entirely (broken control flow). | Always `verify()` the expected request was made. |
 | Standalone WireMock as a separate process in CI                | Race conditions on startup; harder to debug.                       | Prefer in-process WireMock via `@WireMockTest`; standalone only when you must mock from outside the JVM. |
-| Recording from production                                      | Captures real PII; hard to scrub.                                  | Record from staging only; if from prod, post-process to strip PII. |
+| Recording from production                                      | Captures real PII; hard to scrub.                                  | Write stubs by hand from the API spec; never record production traffic. |
 
 ## Limitations
 
@@ -184,4 +184,4 @@ locally, failed on CI" puzzles).
 - `msw-handlers` - JS / TS counterpart
   (for browser + Node).
 - [references/mountebank.md](references/mountebank.md) - Mountebank
-  multi-protocol workflow (HTTP + TCP + SMTP + gRPC, record-playback).
+  multi-protocol workflow (HTTP + TCP + SMTP + gRPC).

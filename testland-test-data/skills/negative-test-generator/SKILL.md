@@ -109,7 +109,7 @@ def test_create_order_handles_adversarial_sku(payload):
                     json={'sku': payload, 'qty': 1})
     # Either reject (preferred) or escape - never pass through with execution
     assert response.status_code in (400, 404, 422)
-    assert '<script>' not in response.text
+    assert '<i>tl-probe</i>' not in response.text
 ```
 
 ## Output format

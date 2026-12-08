@@ -81,9 +81,9 @@ Cells marked `not-run` did not produce an artifact in the window. Investigate wh
 
 ## Cells of concern
 
-- **`e2e-playwright × prod-canary` - FAIL** - 11/412 failed (97.3%; SLO 98.0%); 4 new since yesterday. Top-3: `cart.checkout.spec → submits coupon` (assertion); `auth.sso.spec → samlv2 round-trip` (30s timeout); `payments.refund.spec → partial refund` (precision). Hand off to [`ci-failure-triage`](../../qa-bug-repro/skills/ci-failure-triage/SKILL.md).
-- **`e2e-playwright × staging` - WARN** - 1 new flake. Hand off to [`e2e-flake-bisector`](../../qa-flake-triage/agents/e2e-flake-bisector.md).
-- **`contract × prod-canary` - WARN** - 2 schema-drift fails. Hand off to [`contract-drift-investigator`](../../qa-contract-testing/agents/contract-drift-investigator.md).
+- **`e2e-playwright × prod-canary` - FAIL** - 11/412 failed (97.3%; SLO 98.0%); 4 new since yesterday. Top-3: `cart.checkout.spec → submits coupon` (assertion); `auth.sso.spec → samlv2 round-trip` (30s timeout); `payments.refund.spec → partial refund` (precision). Hand off to [`ci-failure-triage`](https://testland.io/plugins/qa-bug-repro/skills/ci-failure-triage).
+- **`e2e-playwright × staging` - WARN** - 1 new flake. Hand off to [`e2e-flake-bisector`](https://testland.io/plugins/qa-flake-triage/agents/e2e-flake-bisector).
+- **`contract × prod-canary` - WARN** - 2 schema-drift fails. Hand off to [`contract-drift-investigator`](https://testland.io/plugins/qa-contract-testing/agents/contract-drift-investigator).
 - **`perf-k6 × dev` - WARN** - p95 312ms > 300ms SLO; staging clean. Investigate dev-environment perf delta.
 
 ## Comparison to yesterday

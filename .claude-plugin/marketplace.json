@@ -18,13 +18,13 @@
       "name": "testland-test-review",
       "source": "./testland-test-review",
       "description": "Reviewing test code and reporting on test runs: test conventions and test code review, test framework architecture audits, suite health, coverage analysis (JaCoCo, LCOV, coverage.py), JUnit XML and Allure reports, and test run summaries.",
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "name": "testland-test-data",
       "source": "./testland-test-data",
       "description": "Test data, environments and CI: generated and synthetic test data, boundary and negative inputs, API stubs (MSW, WireMock), Testcontainers and Docker Compose environments, and test jobs for GitHub Actions, GitLab CI and Jenkins.",
-      "version": "1.2.0"
+      "version": "1.2.1"
     },
     {
       "name": "testland-backend",
@@ -108,7 +108,7 @@
       "name": "testland-manual-testing",
       "source": "./testland-manual-testing",
       "description": "Manual and exploratory testing: test design techniques, exploratory charters and sessions, bug reproduction and reports, defect tracking, and test case management.",
-      "version": "1.0.12"
+      "version": "1.0.13"
     },
     {
       "name": "testland-leadership",

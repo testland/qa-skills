@@ -10,12 +10,6 @@ Per [mountebank-readme][readme], supported protocols include:
 HTTP / HTTPS, TCP (text and binary), SMTP, LDAP, gRPC, WebSockets,
 GraphQL, SNMP, Telnet / SSH, and NETCONF.
 
-> **Docs-domain note (verified 2026-05-04):** the canonical
-> `mbtest.org` domain was hijacked (redirects to an unrelated site),
-> so this reference cites the GitHub repo [bbyars/mountebank][readme];
-> `mbtest.dev` is the project's alternate docs domain. Verify both
-> URLs before linking from authored content.
-
 ## When to use
 
 - The project mocks **non-HTTP** protocols (TCP, SMTP, LDAP, gRPC).
@@ -37,15 +31,19 @@ cost (a separate process, port 2525) only when you need it.
 ## Install
 
 ```bash
-npm install -g @mbtest/mountebank
+npm install --save-dev @mbtest/mountebank@2.10.0
 ```
 
-(Per [mountebank-readme][readme].)
+Package name per [mountebank-readme][readme]; 2.10.0 is the latest
+release on [npm][npm] (checked 2026-12-08). A pinned dev dependency keeps
+the version in the lockfile; run it with `npx mb`.
+
+[npm]: https://www.npmjs.com/package/@mbtest/mountebank
 
 For Docker-based CI (preferred for runner cleanliness):
 
 ```bash
-docker run --rm -p 2525:2525 -p 4545:4545 bbyars/mountebank:latest start
+docker run --rm -p 2525:2525 -p 4545:4545 bbyars/mountebank:2.10.0 start
 ```
 
 The control API listens on **port 2525**; imposter ports (`4545`
@@ -131,7 +129,7 @@ For Node.js test suites, use the `mountebank` npm package
 programmatically:
 
 ```javascript
-import mb from 'mountebank';
+import mb from '@mbtest/mountebank';
 
 const mbServer = await mb.create({ port: 2525 });
 
@@ -155,21 +153,23 @@ await mbServer.close();
 # .github/workflows/integration.yml
 - name: Start Mountebank
   run: |
-    npx -p @mbtest/mountebank mb start &
-    npx wait-on http://localhost:2525
+    npx mb start &
+    timeout 30 bash -c 'until curl -sf http://localhost:2525/imposters >/dev/null; do sleep 1; done'
 
 - name: Seed imposters
-  run: bash scripts/seed-mountebank.sh
+  run: >
+    curl -sf -X POST http://localhost:2525/imposters
+    -H 'Content-Type: application/json' -d @tests/imposters/orders.json
 
 - run: npm test
 
 - name: Stop Mountebank
   if: always()
-  run: pkill -f 'mountebank' || true
+  run: npx mb stop    # stops the process recorded in mb.pid
 ```
 
 For a more robust pattern, run Mountebank in Docker as a sidecar
-service rather than a background process - kills + cleanup are
+service rather than a background process - stop and cleanup are
 cleaner.
 
 ## Anti-patterns
@@ -186,12 +186,9 @@ cleaner.
   run; harder to set up than in-process WireMock or MSW.
 - **JSON-heavy authoring.** Imposter definitions are JSON-by-API;
   there's no fluent DSL like WireMock's `stubFor`.
-- **Documentation domain reliability.** See the docs-domain note at
-  the top: cite the GitHub README and `mbtest.dev`.
 
 ## References
 
 - [mountebank-readme][readme] - main repo: install, supported
   protocols, key features.
-- mbtest.dev - alternate documentation domain (verify before linking).
 - `msw-handlers` - HTTP-only alternative for browser + Node.

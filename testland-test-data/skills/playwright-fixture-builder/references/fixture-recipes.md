@@ -113,7 +113,7 @@ code after is teardown. The teardown runs even if the test fails.
 ```typescript
 // fixtures/db.ts
 import { test as base } from './auth';
-import { execSync } from 'node:child_process';
+import { restoreTestDb } from '../helpers/db'; // the project's own reset helper
 
 type DbFixtures = {
   cleanDb: void;
@@ -121,9 +121,9 @@ type DbFixtures = {
 
 export const test = base.extend<DbFixtures>({
   cleanDb: [async ({}, use) => {
-    execSync('bash scripts/restore-test-db.sh', { stdio: 'inherit' });
+    await restoreTestDb();
     await use();
-    // No teardown - next test runs `restore` itself.
+    // No teardown - the next test restores again.
   }, { auto: true }],
 });
 ```
@@ -132,8 +132,9 @@ Per [pw-fix][pw-fix], `{ auto: true }` makes a fixture run for every
 test even if the test doesn't list it in its parameters - the right
 choice for cross-cutting state like DB reset.
 
-The shell script delegates to a database snapshot/restore in
-restore mode.
+`restoreTestDb()` is the project's own code: it puts back the state the
+team captured after migrations and refuses any database whose name lacks
+`test`. The fixture only calls it.
 
 ## Feature-flag fixture (composes with feature-flag-test-harness)
 

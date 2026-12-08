@@ -216,8 +216,8 @@ test:
   script:
     - npm test
   variables:
-    # Job-level overrides
-    NODE_AUTH_TOKEN: $CI_NPM_TOKEN
+    # Job-level overrides: only what the tests use
+    DATABASE_URL: $TEST_DATABASE_URL
 ```
 
 Secrets configured in **Project Settings → CI/CD → Variables**

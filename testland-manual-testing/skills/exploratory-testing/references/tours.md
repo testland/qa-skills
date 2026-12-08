@@ -188,7 +188,7 @@ vulnerabilities, locale parsing issues.
 2. Single space. Verify trimming or rejection.
 3. 5000-character input. Verify truncation or rejection.
 4. SQL injection: `1' AND '1'='2`. Verify escaping.
-5. XSS: `<script>alert(1)</script>`. Verify sanitization.
+5. HTML injection: `<i>tl-probe</i>`. Verify it comes back escaped.
 6. Unicode bidi override (RLO, U+202E; `\u202E` in a JavaScript or Java string). Verify handling.
 7. Right-to-left text: `مرحبا`. Verify rendering.
 8. Emoji + ZWJ sequences: `👨‍👩‍👧‍👦`. Verify counting.

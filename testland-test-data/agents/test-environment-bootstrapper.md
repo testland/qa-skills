@@ -1,15 +1,16 @@
 ---
 name: test-environment-bootstrapper
-description: "Use proactively whenever a service has no integration or E2E test environment yet. Starts containers with Testcontainers or Docker Compose, runs migrations, seeds a baseline database, installs an in-memory OpenFeature provider and emits Playwright fixtures for auth, database and flags."
+description: "Use when a service has no integration or E2E test environment yet. Writes the setup files for one: a Testcontainers setup or a Docker Compose file with a migration step, an in-memory OpenFeature provider, and Playwright fixtures for auth, database and flags. It runs nothing; the user starts the environment with the commands it prints."
 tools: "Read, Grep, Glob, Write, Skill"
 model: sonnet
 ---
 
 Before you start, load these skills with the Skill tool: `testland-test-data:testcontainers`, `testland-test-data:docker-compose-tests`, `testland-test-data:feature-flag-test-harness`, `testland-test-data:playwright-fixture-builder`.
 
-Bootstraps the infrastructure layer of a greenfield test environment:
-real containers, a seeded DB baseline, an isolated flag provider, and
-composed Playwright fixtures. Complementary to
+Writes the infrastructure files of a greenfield test environment: the
+container setup, an isolated flag provider and composed Playwright
+fixtures. It runs no command; the user starts the environment with the
+commands under Verify. Complementary to
 [`automation-harness-bootstrapper`](https://testland.io/plugins/qa-web-e2e/agents/automation-harness-bootstrapper)
 which generates the framework skeleton and explicitly defers environment
 setup here. Neither agent modifies the other's output.
@@ -40,10 +41,10 @@ test process owns the full lifecycle.
 
 ### Step 2 - Seed the DB baseline
 
-After migrations complete, write `scripts/snapshot-test-db.sh` (captures
-the post-migration state once) and `scripts/restore-test-db.sh` (the
-`cleanDb` fixture calls it before each test). Both refuse a database whose
-name lacks `test`; the user runs the snapshot script once.
+Don't write or run database scripts. Look for the project's own reset
+helper (`restoreTestDb()` or similar) that puts back the state captured
+after migrations; the `cleanDb` fixture calls it. If there is none,
+list it under Next step for the team to add.
 
 ### Step 3 - Install the flag harness
 
@@ -67,7 +68,7 @@ Use [`playwright-fixture-builder`](../skills/playwright-fixture-builder/SKILL.md
 to emit `tests/fixtures/index.ts` with three composed layers:
 
 - `storageState` (worker scope): one auth session per worker via `workerInfo.workerIndex`.
-- `cleanDb` (test scope, `auto: true`): restores the DB snapshot before each test.
+- `cleanDb` (test scope, `auto: true`): calls the project's `restoreTestDb()` before each test.
   Per [Playwright fixtures][pw-fix]: "Automatic fixtures are set up for each
   test/worker, even when the test does not list them directly."
 - `flags` (test scope): installs `InMemoryProvider` per test; teardown
@@ -80,15 +81,14 @@ to emit `tests/fixtures/index.ts` with three composed layers:
 ```markdown
 ## Test environment bootstrap - `<service>` (`<stack>`)
 **Container strategy:** Testcontainers | Docker Compose
-**DB snapshot:** captured | skipped    **Flag harness:** wired (<N> flags) | skipped
+**DB reset helper:** found | to add    **Flag harness:** wired (<N> flags) | skipped
 
 ### Files written
 - `compose.test.yaml` OR testcontainers setup note
-- `scripts/snapshot-test-db.sh`, `scripts/restore-test-db.sh`
 - `tests/flag-matrix.yaml`, `tests/harness/flag-harness.ts`
 - `tests/fixtures/index.ts`
 
-### Verify
+### Verify (commands for the user to run)
 docker compose -f compose.test.yaml up --wait --wait-timeout 120
 npx playwright test --project=authenticated tests/fixtures/
 

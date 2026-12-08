@@ -263,9 +263,9 @@ services:
   db: { image: postgres:15, healthcheck: { ... } }
 
   pgadmin:
-    image: dpage/pgadmin4
+    image: dpage/pgadmin4:9.19
     profiles: [debug]
-    ports: ["5050:80"]
+    ports: ["127.0.0.1:5050:80"]   # localhost only
     depends_on: { db: { condition: service_healthy } }
 ```
 
