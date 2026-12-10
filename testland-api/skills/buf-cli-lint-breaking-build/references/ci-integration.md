@@ -23,9 +23,6 @@ jobs:
         with:
           fetch-depth: 0   # Required for `--against ".git#branch=main"`
       - uses: bufbuild/buf-setup-action@v1
-        with:
-          buf_user: ${{ secrets.BUF_USER }}
-          buf_api_token: ${{ secrets.BUF_API_TOKEN }}
       - run: buf build
       - run: buf lint
       - run: buf breaking --against ".git#branch=main"

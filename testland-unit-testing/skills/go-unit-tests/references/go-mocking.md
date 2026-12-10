@@ -24,7 +24,7 @@ Per [github.com/uber-go/mock][uber-mock-readme]:
 
 ```bash
 go get go.uber.org/mock/gomock
-go install go.uber.org/mock/mockgen@latest
+go install go.uber.org/mock/mockgen@v0.6.0
 
 # Source mode: generates from a .go file
 mockgen -source=internal/store/store.go \

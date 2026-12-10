@@ -47,7 +47,7 @@ module.exports = {
         'image-alt':                  ['warn',  { minScore: 1 }],
       },
     },
-    upload: { target: 'temporary-public-storage' },
+    upload: { target: 'filesystem', outputDir: '.lighthouseci/reports' },
   },
 };
 ```
@@ -113,8 +113,6 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx lhci autorun
-        env:
-          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: lighthouse-reports, path: .lighthouseci/ }

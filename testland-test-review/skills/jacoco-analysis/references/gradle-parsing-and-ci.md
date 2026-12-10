@@ -158,8 +158,9 @@ JaCoCo example
 - name: Convert to LCOV for SaaS
   run: xml2lcov -o target/jacoco.info -s src/main/java target/site/jacoco/jacoco.xml
 
-- name: Upload to coverage SaaS
-  uses: codecov/codecov-action@v5
+- name: Keep the coverage report
+  uses: actions/upload-artifact@v7
   with:
-    files: target/jacoco.info
+    name: coverage
+    path: target/jacoco.info
 ```

@@ -216,8 +216,7 @@ GitHub Actions provides `macos-15` runners with Xcode pre-installed.
   produce intermittent failures; use retries cautiously (don't mask
   real bugs).
 - **No first-party visual regression.** Pair with
-  `percy-visual-regression-testing` (in the qa-visual-regression plugin)
-  or screenshot-comparison helpers.
+  screenshot-comparison helpers.
 
 ## References
 

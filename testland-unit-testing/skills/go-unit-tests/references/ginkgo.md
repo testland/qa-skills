@@ -12,7 +12,7 @@ Per [onsi.github.io/ginkgo][gn-docs]:
 ## Install and bootstrap
 
 ```bash
-go install github.com/onsi/ginkgo/v2/ginkgo@latest
+go install github.com/onsi/ginkgo/v2/ginkgo@v2.36.0
 go get github.com/onsi/ginkgo/v2
 go get github.com/onsi/gomega/...
 
@@ -125,10 +125,10 @@ tests must be independent.
 ## CI integration
 
 ```yaml
-- run: go install github.com/onsi/ginkgo/v2/ginkgo@latest
+- run: go install github.com/onsi/ginkgo/v2/ginkgo@v2.36.0
 - run: ginkgo -p --cover --coverprofile=coverage.out --no-focus -r
-- uses: codecov/codecov-action@v4
-  with: { files: coverage.out }
+- uses: actions/upload-artifact@v7
+  with: { name: coverage, path: coverage.out }
 ```
 
 `--no-focus` fails the build if any `F`-prefix specs exist (catches

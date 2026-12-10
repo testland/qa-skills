@@ -119,23 +119,17 @@ you bring JUnit, pytest, NUnit or RSpec yourself.
 ## Real devices and browser matrices
 
 A local runner covers the engines installed on the machine. When the requirement is
-real hardware, legacy browser versions, or dozens of OS/browser pairs, point the same
-suite at a hosted grid instead of rewriting it.
-
-| Provider | Credentials | Best fit |
-|---|---|---|
-| BrowserStack Automate | username + access key from the account profile, set in `browserstack.yml` [[bs]] | broadest device matrix - advertises "3000+ real devices and desktop browsers" [[bs]] - and enterprise procurement |
-| Sauce Labs | username + access key from User Settings [[sl]] | Selenium-grid-centric parallel CI farms; region-specific hubs, e.g. `https://ondemand.us-west-1.saucelabs.com/wd/hub`, `https://ondemand.eu-central-1.saucelabs.com/wd/hub` [[sl]] |
-| LambdaTest | `LT_USERNAME` and `LT_ACCESS_KEY` environment variables [[lt]] | cost-sensitive, smaller scale; grid endpoint and capabilities are generated from the dashboard [[lt]] |
+dozens of OS/browser pairs, point the same suite at a self-hosted Selenium Grid 4
+(`selenium-grid-4-runner`) instead of rewriting it. Hosted grids and real-device clouds
+need a vendor account; set those up from the vendor's own documentation.
 
 A grid is recommended **in addition to** the chosen framework, never as a substitute.
 Two pairing cautions: Cypress runs its own runner, not WebDriver, so it cannot target a
-WebDriver hub URL - use Cypress Cloud or the vendor's Cypress-specific runner instead.
-And Puppeteer stays Chromium-only no matter what grid sits behind it - for cross-browser
-coverage pick Playwright. Setup for all three vendors is in `cloud-grid-e2e`.
+WebDriver hub URL. And Puppeteer stays Chromium-only no matter what grid sits behind it -
+for cross-browser coverage pick Playwright.
 
-Decide the matrix from analytics, not from anxiety. Grid minutes are billed, and a
-matrix of twenty combinations turns a two-minute suite into a twenty-minute one.
+Decide the matrix from analytics, not from anxiety. Every extra combination costs CI
+time, and a matrix of twenty combinations turns a two-minute suite into a twenty-minute one.
 
 ## The traps that bite first
 
@@ -209,7 +203,7 @@ installed alongside this one; nothing here depends on them.
 | WebdriverIO | `webdriverio-testing` |
 | Puppeteer | `playwright-testing` (Puppeteer is a browser-automation library, not a test framework; migrate to Playwright) |
 | TestCafe | `playwright-testing` (marginal adoption; not recommended for new projects) |
-| BrowserStack / Sauce Labs / LambdaTest | `cloud-grid-e2e` (one pattern, per-vendor references) |
+| A self-hosted cross-browser grid | `selenium-grid-4-runner` |
 
 [pwi]: https://playwright.dev/docs/intro
 [pwbp]: https://playwright.dev/docs/best-practices
@@ -225,7 +219,4 @@ installed alongside this one; nothing here depends on them.
 [ppt]: https://pptr.dev/
 [tcgs]: https://testcafe.io/documentation/402635/guides/overview/getting-started
 [tcwait]: https://testcafe.io/documentation/402827/guides/advanced-guides/built-in-wait-mechanisms
-[bs]: https://www.browserstack.com/docs/automate/selenium/getting-started/nodejs
-[sl]: https://docs.saucelabs.com/basics/data-center-endpoints/
-[lt]: https://www.lambdatest.com/support/docs/python-with-selenium-running-python-automation-scripts-on-lambdatest-selenium-grid/
 [ptp]: https://martinfowler.com/articles/practical-test-pyramid.html

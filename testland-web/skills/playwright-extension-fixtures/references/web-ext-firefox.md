@@ -91,36 +91,16 @@ runs lint first and exits non-zero on lint failure.
 
 ## Sign
 
-Per [we-cmd], `web-ext sign` v8 uses the AMO submission API by default and
-`--channel` is **required**:
-
-```bash
-export WEB_EXT_API_KEY='user:12345:1'
-export WEB_EXT_API_SECRET='abcdef...'
-
-web-ext sign -s ./dist --channel listed \
-  --amo-metadata ./amo-metadata.json \
-  --upload-source-code ./source.tar.gz
-```
-
-Channel semantics (quoted from [we-cmd]): with `listed` the extension "gets
-submitted for public listing"; with `unlisted` it "gets submitted for signing
-for self-distribution." Key flags: `--api-key` / `--api-secret` (JWT for the
-AMO API), `--amo-metadata` (required for a first listed version),
-`--timeout` (default 300000 ms), `--approval-timeout` (default 900000 ms,
-v8) - AMO can take longer in queue, requiring follow-up polling. Update
-submissions require an extension ID in the manifest
-(`browser_specific_settings.gecko.id`) per [we-cmd]. The signed `.xpi` lands
-in `--artifacts-dir`.
+Signing and listing on addons.mozilla.org needs an AMO developer account
+and API keys; follow Mozilla's own signing guide for that step. The tests
+in this reference need only `lint`, `run` and `build`.
 
 ## Anti-patterns
 
 | Anti-pattern | Why it fails | Fix |
 |---|---|---|
-| `web-ext sign` without `--channel` | v8 requires it per [we-cmd]; command refuses to run | Always specify `listed` or `unlisted` |
 | Re-using a profile without `--keep-profile-changes` | Profile changes lost between runs; tests appear non-deterministic | Add the flag per [we-cmd] |
 | `web-ext lint` without `-w` in CI | Warnings silently pass; AMO submission still rejects | `--warnings-as-errors` |
-| Signing without an extension ID in the manifest | Update submission fails per [we-cmd] | Add `browser_specific_settings.gecko.id` (see SKILL.md matrix) |
 | Committing `web-ext-artifacts/` | Repo bloats with binaries | `.gitignore` + CI artefact upload |
 
 ## Limitations

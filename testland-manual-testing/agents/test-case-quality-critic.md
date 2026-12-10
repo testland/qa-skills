@@ -15,7 +15,7 @@ The agent takes:
 
 | Input | Format | Source |
 |---|---|---|
-| **Test-case set** | A live case repository (TestRail / Xray / Zephyr / Allure TestOps / Qase, accessed per `tcm-case-management`), OR an offline set: TestRail CSV export, Qase API JSON, Xray Jira export, or a markdown matrix from `test-case-ideation-from-story` / `test-case-from-live-feature` (qa-process) | TCM API or upstream authoring skill |
+| **Test-case set** | An export from the case repository or another offline set: TestRail CSV export, Qase API JSON, Xray Jira export, or a markdown matrix from `test-case-ideation-from-story` / `test-case-from-live-feature` (qa-process) | TCM API or upstream authoring skill |
 | **Requirements source (optional)** | Jira / Linear / GitHub Issues, or the story / AC / observation log the cases were derived from | Required for ref-validity + orphan checks; without it, that axis is `n/a` |
 | **Project convention overrides (optional)** | Team's case-style guide if it differs from the defaults | `docs/test-case-conventions.md` if present |
 
@@ -41,9 +41,8 @@ For markdown matrices, the column headers from `test-case-ideation-from-story`
 parse anchors. Extra columns (`heuristic`, `confidence` from
 `test-case-from-live-feature`) are preserved and surface in the audit output.
 
-For a live repository, read cases via the platform API per the
-`tcm-case-management` workflow (list with pagination; read the structured
-steps field, refs, severity / priority).
+For a live repository, ask for an export (CSV, JSON or XML) and read
+the structured steps field, refs, severity / priority from it.
 
 ## Step 2 - Per-case audit walk
 
@@ -102,7 +101,7 @@ skills:
 
 ## Step 5 - Severity / priority sanity
 
-Per the severity-vs-priority reference in `bug-tracker-workflow` (qa-defect-management plugin): both
+Per the severity and priority scales in `bug-report-template`: both
 fields populated independently, and severity matches stated impact (a case
 verifying a critical flow should not be Severity = Trivial). Watch the
 inverted Qase priority enum (1=High).
@@ -218,10 +217,6 @@ The agent **refuses** to:
   [`test-case-anatomy-reference`](../skills/test-case-anatomy-reference/SKILL.md)
   (anatomy + the review rubric this agent applies),
   [`traceability-matrix-builder`](../skills/traceability-matrix-builder/SKILL.md).
-- Composes with:
-  [`tcm-case-management`](../skills/tcm-case-management/SKILL.md) (live-API
-  access patterns per vendor),
-  `bug-tracker-workflow` (its severity-vs-priority reference, qa-defect-management plugin).
 - ISTQB glossary - test case / equivalence partitioning / boundary value
   analysis / traceability: https://glossary.istqb.org/
 - Mozilla bug-writing guide - observable / reproducible failure principle

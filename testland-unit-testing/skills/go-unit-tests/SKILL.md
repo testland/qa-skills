@@ -187,15 +187,15 @@ func setupTest(t *testing.T) *Database {
 
 ```yaml
 - run: go test -race -coverprofile=coverage.out -v ./...
-- uses: codecov/codecov-action@v4
-  with: { files: coverage.out }
+- uses: actions/upload-artifact@v7
+  with: { name: coverage, path: coverage.out }
 ```
 
 `-race` enables the race detector - standard practice for any Go project
 with concurrency. JUnit XML for `junit-xml-analysis` (qa-test-reporting):
 
 ```bash
-go install github.com/jstemmer/go-junit-report/v2@latest
+go install github.com/jstemmer/go-junit-report/v2@v2.1.0
 go test -v ./... | go-junit-report > junit.xml
 ```
 

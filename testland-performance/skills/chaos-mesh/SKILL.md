@@ -259,6 +259,4 @@ triggers it.
   recommended `chaos-mesh` namespace, `--version` pinning.
 - LitmusChaos (references/litmus.md in `chaos-experiment-author`) - sibling K8s
   alternative.
-- Gremlin (references/gremlin.md in `chaos-experiment-author`) - multi-platform
-  commercial alternative.
 - `chaos-experiment-author` - methodology this tool implements.

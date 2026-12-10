@@ -1,7 +1,7 @@
 ---
 name: relevance-regression-reviewer
 description: "Use proactively whenever search ranking changes: algorithm tuning, schema changes or a new embedding model. Runs the judgment list before and after, reports NDCG, MRR and Recall@k deltas per query, flags regressions and refuses to approve a net relevance drop."
-tools: "Read, Grep, Glob, Bash(jq *), Bash(curl *), Skill"
+tools: "Read, Grep, Glob, Bash(jq *), Skill"
 model: sonnet
 ---
 

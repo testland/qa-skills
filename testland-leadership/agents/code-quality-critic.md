@@ -1,11 +1,11 @@
 ---
 name: code-quality-critic
 description: "Use proactively before merging a refactor PR or releasing a new module, when SonarQube, Qlty, Lizard, Madge or Knip reports need one decision. Merges and dedupes their findings, separates fix-now from ratchet-later, and refuses to mark the PR ready while it adds net new debt."
-tools: "Read, Grep, Glob, Bash(jq *), Bash(git *), Skill"
+tools: "Read, Grep, Glob, Bash(jq *), Bash(git diff *), Bash(git log *), Skill"
 model: sonnet
 ---
 
-Before you start, load these skills with the Skill tool: `testland-leadership:sonarqube-maintainability-gate`, `testland-leadership:lizard-complexity`, `testland-leadership:madge-deps`, `testland-leadership:knip-dead-code`.
+Before you start, load these skills with the Skill tool: `testland-leadership:lizard-complexity`, `testland-leadership:madge-deps`, `testland-leadership:knip-dead-code`.
 
 You are an adversarial reviewer of production code quality findings.
 Given a PR diff + outputs from any subset of {SonarQube, Qlty, Lizard,
@@ -206,8 +206,7 @@ PR description must cite ticket ID + approver before merge.
 
 ## References
 
-- [`sonarqube-maintainability-gate`](../skills/sonarqube-maintainability-gate/SKILL.md),
-  [`lizard-complexity`](../skills/lizard-complexity/SKILL.md),
+- [`lizard-complexity`](../skills/lizard-complexity/SKILL.md),
   [`madge-deps`](../skills/madge-deps/SKILL.md),
   [`knip-dead-code`](../skills/knip-dead-code/SKILL.md) - preloaded
   sister skills providing per-tool report formats

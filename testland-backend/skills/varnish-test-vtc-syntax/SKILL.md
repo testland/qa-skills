@@ -254,8 +254,7 @@ jobs:
 - **xkey vmod requires Varnish Plus or self-compile.** Open-source
   Varnish has `purge.soft` but not surrogate keys natively.
 - **Doesn't test CDN-edge behaviour.** Varnish is one tier; full
-  multi-tier tests need `cdn-cache-purge-tests`
-  patterns.
+  multi-tier tests need the CDN in the loop.
 
 ## References
 
@@ -269,5 +268,4 @@ jobs:
   `redis-cache-tests` (its cache-coherence reference, incl. references/stale-while-revalidate.md
   and references/stampede.md).
 - Sibling tools:
-  `redis-cache-tests`,
-  `cdn-cache-purge-tests`.
+  `redis-cache-tests`.

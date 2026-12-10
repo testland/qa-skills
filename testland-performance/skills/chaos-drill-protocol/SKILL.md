@@ -329,7 +329,7 @@ service, replica count), one specific experiment intent (latency-injection /
 pod-kill / network-partition / disk-pressure / cpu-stress / dns-failure), and
 the blast-radius bound (max fraction of replicas, max duration, max
 error-rate budget). Read the environment identity from the tooling itself
-(`kubectl config current-context` for K8s; `gremlin env` for Gremlin), never
+(`kubectl config current-context` for K8s), never
 from the ticket. The experiment file comes from `chaos-experiment-author`;
 for network-layer faults at the application boundary use
 `failure-injection-test-author` (host-side harness) instead.
@@ -341,7 +341,6 @@ the experiment's unique ID at inject time - the abort path needs both.
 |---|---|---|
 | Chaos Mesh | `kubectl apply -f <experiment>.yaml` | `kubectl delete -f <experiment>.yaml` |
 | Litmus | `litmusctl chaos run -f <experiment>.yaml` | `litmusctl chaos abort <experiment-id>` |
-| Gremlin | `gremlin attack new --command <type> --args <args>` | `gremlin halt <attack-id>` |
 | Toxiproxy | `toxiproxy-cli toxic add --type <type> --attribute <name=value> <proxy>` | `toxiproxy-cli toxic delete --toxicName <name> <proxy>` |
 
 The abort command doubles as the Gate 4 rollback action to exercise before

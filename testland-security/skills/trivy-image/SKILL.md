@@ -45,7 +45,7 @@ Common install paths:
 brew install trivy
 
 # Docker (zero-install for CI)
-docker pull aquasec/trivy:latest
+docker pull aquasec/trivy:0.77.0
 
 # Linux APT
 sudo apt-get install trivy

@@ -143,7 +143,6 @@ version: 2.1
 
 orbs:
   node: circleci/node@5.2.0
-  codecov: codecov/codecov@4.2.0
 
 jobs:
   test:
@@ -153,16 +152,15 @@ jobs:
       - checkout
       - node/install-packages
       - run: npm test -- --coverage
-      - codecov/upload:
-          file: coverage/lcov.info
+      - store_artifacts:
+          path: coverage
 
 workflows:
   test:
     jobs: [test]
 ```
 
-Orbs encapsulate common patterns (npm install, codecov upload,
-slack notify, etc.). Browse at `circleci.com/developer/orbs`.
+Orbs encapsulate common patterns (npm install, caching, etc.). Browse at `circleci.com/developer/orbs`.
 
 ## Step 6 - Test results + artifacts
 

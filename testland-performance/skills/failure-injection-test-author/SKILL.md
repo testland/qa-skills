@@ -60,7 +60,7 @@ services:
       - ./wiremock-mappings:/home/wiremock/mappings
 
   toxiproxy:
-    image: ghcr.io/shopify/toxiproxy:latest
+    image: ghcr.io/shopify/toxiproxy:2.13.0
     ports:
       - "8474:8474"
       - "8080:8080"     # what the SUT connects to

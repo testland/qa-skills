@@ -184,12 +184,12 @@ Key naming differences vs Jest: `collectCoverageFrom` → `coverage.include`;
 - name: Show summary in CI log
   run: cat coverage/coverage-summary.json
 
-- name: Upload to dashboard
+- name: Keep the coverage report
   if: always()
-  uses: codecov/codecov-action@v4
+  uses: actions/upload-artifact@v7
   with:
-    files: coverage/lcov.info
-    token: ${{ secrets.CODECOV_TOKEN }}
+    name: coverage
+    path: coverage/lcov.info
 ```
 
 `--coverage` activates `collectCoverage: true`; `--coverageReporters`

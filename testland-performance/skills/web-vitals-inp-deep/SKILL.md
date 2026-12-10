@@ -148,19 +148,8 @@ relying on it alone.
 
 ## Step 6 - CrUX field data correlation
 
-Lab + field don't always match. Pair lab tests with CrUX queries:
-
-```bash
-# CrUX REST API - key from the environment, sent as a header
-curl -X POST 'https://chromeuxreport.googleapis.com/v1/records:queryRecord' \
-  -H "x-goog-api-key: $CRUX_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -d '{"url":"https://yoursite.com/","metrics":["interaction_to_next_paint"]}'
-```
-
-Send the key in the `x-goog-api-key` header rather than a `?key=` query
-parameter: per [Google API keys], a key in the URL is exposed to theft through
-URL scans.
+Lab + field don't always match. Pair lab tests with the origin's CrUX
+field data, which PageSpeed Insights shows for any public URL.
 
 Field 75th percentile INP ≤ 200 ms = "Good" per the [INP web.dev
 article]. Lab passing + field failing = sample population mismatch

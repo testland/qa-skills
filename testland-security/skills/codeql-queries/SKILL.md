@@ -26,8 +26,7 @@ reaching a SQL sink unsanitized) that pattern matchers cannot express.
   regimes prefer it).
 - The team writes custom queries for org-specific patterns.
 
-For multi-platform CI without GitHub, use `semgrep-rules`
-or `sonarqube-rules`.
+For multi-platform CI without GitHub, use `semgrep-rules`.
 
 ## Step 1 - Install
 
@@ -157,5 +156,4 @@ GitHub).
 - github.com/github/codeql - query packs source
 - learningqltest.github.io/learningql/ - CodeQL University training
 - `semgrep-rules`,
-  `sonarqube-rules`,
   `language-native-sast` - sister scanners

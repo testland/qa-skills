@@ -45,7 +45,6 @@ each with verified install / CLI / API / CI patterns:
 |---|---|---|
 | pa11y (htmlcs + axe engines) | Scriptable CLI scans without a test framework; multi-URL batching via pa11y-ci. | [references/pa11y.md](references/pa11y.md) |
 | Lighthouse a11y | The project already runs Lighthouse CI and wants a11y in the same pipeline. | [references/lighthouse-a11y.md](references/lighthouse-a11y.md) |
-| WAVE | WebAIM-branded reports, visual overlay for designers, or third-party-site audits. | [references/wave.md](references/wave.md) |
 | IBM Equal Access | US Section 508 procurement or IBM-branded enterprise compliance. | [references/ibm-equal-access.md](references/ibm-equal-access.md) |
 
 All five emit JSON that `a11y-violation-gate` normalizes and ratchets.
@@ -311,5 +310,4 @@ JSON as a build artifact and pipe to
 - Alternative scanners:
   [references/pa11y.md](references/pa11y.md),
   [references/lighthouse-a11y.md](references/lighthouse-a11y.md),
-  [references/wave.md](references/wave.md),
   [references/ibm-equal-access.md](references/ibm-equal-access.md).

@@ -328,9 +328,8 @@ command), and dupe history. Full template:
 
 Before filing, **search the tracker for open bugs with a matching title /
 test name** - if duplicates exist, attach a comment instead of creating a
-new bug. Then emit the tracker-agnostic spec and hand it to the
-`bug-tracker-workflow` skill (qa-defect-management) to file on Jira,
-Linear, GitHub Issues, or Azure DevOps:
+new bug. Then emit the tracker-agnostic spec for the person to file in
+Jira, Linear, GitHub Issues, or Azure DevOps:
 
 ```yaml
 bug_spec:
@@ -380,8 +379,7 @@ pass/fail plus a single verdict (`pass`, `block`, `pass-with-caveats`).
    Critical severity + Low priority (or Trivial + Immediate) demands
    justification - rare but legitimate. Severity always equal to priority =
    flag as suspicious (likely auto-equated). Scales in
-   [references/severity-and-priority-scales.md](references/severity-and-priority-scales.md);
-   deeper classification rules in `bug-tracker-workflow` (its severity-vs-priority reference, qa-defect-management plugin).
+   [references/severity-and-priority-scales.md](references/severity-and-priority-scales.md).
 4. **Reproduction quality.** Must include a commit SHA (not "Production" -
    that isn't a commit), a runnable command, a one-line observation, and
    expected vs actual. Missing any = BLOCK.

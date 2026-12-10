@@ -96,7 +96,7 @@ For multi-environment runs, parameterize the test plan with
 ```bash
 jmeter -n -t orders.jmx -l results.jtl \
   -Japi.base.url=https://staging.example.com \
-  -Japi.token=$API_TOKEN
+  -Japi.token=YOUR_API_TOKEN
 ```
 
 ## Parsing results

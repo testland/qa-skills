@@ -52,8 +52,8 @@ Per [gl-gh][gl-gh]:
 brew install gitleaks
 
 # Docker
-docker pull zricethezav/gitleaks:latest
-docker run -v ${PWD}:/path zricethezav/gitleaks:latest git /path
+docker pull zricethezav/gitleaks:v8.30.1
+docker run -v ${PWD}:/path zricethezav/gitleaks:v8.30.1 git /path
 
 # From source: see https://github.com/gitleaks/gitleaks
 ```
@@ -196,10 +196,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { fetch-depth: 0 }   # full history needed for git scan
-      - uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}   # for organizations
+      - name: gitleaks
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.30.1 git /repo
 ```
 
 `fetch-depth: 0` is critical - without full git history, git-aware

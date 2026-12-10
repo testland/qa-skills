@@ -95,7 +95,7 @@ schemathesis run https://api.example.com/openapi.json \
   --url https://staging.example.com \
   --max-examples 200 \
   --workers 4 \
-  --header "Authorization: Bearer $API_TOKEN"
+  --header "Authorization: Bearer YOUR_API_TOKEN"
 ```
 
 ## Built-in checks

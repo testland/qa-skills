@@ -227,13 +227,13 @@ drops never-coverable lines from the denominator.
 ```yaml
 - run: pip install -e .[dev]
 - run: pytest --cov --cov-report=xml --cov-fail-under=80 --junitxml=junit.xml
-- uses: codecov/codecov-action@v7
-  with: { files: coverage.xml }
+- uses: actions/upload-artifact@v7
+  with: { name: coverage, path: coverage.xml }
 ```
 
 `--junitxml=junit.xml` emits a JUnit report (feeds `junit-xml-analysis` in
-qa-test-reporting); `--cov-report=xml` emits `coverage.xml` for the
-uploader. Parallel: `pytest -n auto` via pytest-xdist distributes tests
+qa-test-reporting); `--cov-report=xml` emits `coverage.xml`, kept as a
+CI artifact. Parallel: `pytest -n auto` via pytest-xdist distributes tests
 across workers; pytest-cov merges per-worker data automatically.
 
 ## Step 10 - Subtests for one test over many items

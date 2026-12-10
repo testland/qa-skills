@@ -131,12 +131,10 @@ jobs:
       - uses: actions/setup-node@v4
       - run: npm ci
       - run: npm test
-        env:
-          AMPLITUDE_API_KEY: ${{ secrets.AMPLITUDE_TEST_KEY }}
 ```
 
-For fully-offline CI: skip the env var and use local-eval with
-checked-in flag config JSON.
+The job runs fully offline: local evaluation with the checked-in
+flag config JSON, no API key.
 
 ## Anti-patterns
 

@@ -1,6 +1,6 @@
 ---
 name: chaos-experiment-author
-description: "Use when scoping a chaos engineering experiment before running it: a steady-state hypothesis, real-world faults (latency, node or region failure), blast radius, automation and the verdict, with a five-check validation of the hypothesis and LitmusChaos and Gremlin setup. Chaos Mesh has its own skill."
+description: "Use when scoping a chaos engineering experiment before running it: a steady-state hypothesis, real-world faults (latency, node or region failure), blast radius, automation and the verdict, with a five-check validation of the hypothesis and LitmusChaos setup. Chaos Mesh has its own skill."
 ---
 
 # chaos-experiment-author
@@ -77,7 +77,7 @@ Start small; expand as confidence grows.
 
 ## Step 4 - Pick the chaos tool
 
-**Default: `chaos-mesh` for Kubernetes stacks** - CNCF-graduated, broadest fault catalog (network / pod / IO / time / stress), declarative CRDs that compose with the experiment YAML in Step 1. Use LitmusChaos ([references/litmus.md](references/litmus.md)) when the team wants a ChaosCenter web UI and ChaosHub catalog; Gremlin ([references/gremlin.md](references/gremlin.md), deep operations in [references/gremlin-advanced-operations.md](references/gremlin-advanced-operations.md)) for commercial multi-platform support outside Kubernetes; `toxiproxy-chaos` when the failure surface is purely TCP-level.
+**Default: `chaos-mesh` for Kubernetes stacks** - CNCF-graduated, broadest fault catalog (network / pod / IO / time / stress), declarative CRDs that compose with the experiment YAML in Step 1. Use LitmusChaos ([references/litmus.md](references/litmus.md)) when the team wants a ChaosCenter web UI and ChaosHub catalog; `toxiproxy-chaos` when the failure surface is purely TCP-level.
 
 The tool's syntax (CRD, attack config, etc.) goes alongside the
 experiment YAML.
@@ -221,10 +221,7 @@ manual-only runs, one-off-then-forget, and skipping the verdict report.
 - [ctk][ctk], [ctk-concepts][ctk-concepts] - Chaos Toolkit
   `steady-state-hypothesis` block spec, tolerance types, pre-/post-method
   evaluation and bail-out semantics.
-- [references/litmus.md](references/litmus.md),
-  [references/gremlin.md](references/gremlin.md) - LitmusChaos and Gremlin
-  runner deep dives ([references/gremlin-advanced-operations.md](references/gremlin-advanced-operations.md)
-  for Gremlin Scenarios / Reliability Score / CI).
+- [references/litmus.md](references/litmus.md) - LitmusChaos runner deep dive.
 - `chaos-mesh`,
   `toxiproxy-chaos` - standalone per-tool
   runners.

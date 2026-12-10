@@ -4,7 +4,7 @@
 
 [![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![packs](https://img.shields.io/badge/packs-18-5fbfff.svg)](#packs)
-[![skills](https://img.shields.io/badge/skills-314-5fbfff.svg)](#packs)
+[![skills](https://img.shields.io/badge/skills-305-5fbfff.svg)](#packs)
 [![built from testland/qa](https://img.shields.io/badge/built%20from-testland%2Fqa-555.svg)](https://github.com/testland/qa)
 [![testland.io](https://img.shields.io/badge/web-testland.io-5fbfff.svg)](https://testland.io/plugins)
 [![Cloudback backup status](https://app.cloudback.it/badge/testland/qa-skills)](https://cloudback.it)
@@ -25,24 +25,24 @@ This repository is generated from [testland/qa](https://github.com/testland/qa) 
 
 | Pack | Skills | Agents | What it covers |
 | --- | --- | --- | --- |
-| [Testland Essentials](testland-essentials/) | 16 | 5 | Core QA workflow for any team: test strategy and risk-based planning, test effort estimates, the test pyramid and smoke suites, definition of done, release readiness, post-mortems, and flaky-test triage. |
+| [Testland Essentials](testland-essentials/) | 16 | 4 | Core QA workflow for any team: test strategy and risk-based planning, test effort estimates, the test pyramid and smoke suites, definition of done, release readiness, post-mortems, and flaky-test triage. |
 | [Testland Test Review and Reports](testland-test-review/) | 15 | 6 | Reviewing test code and reporting on test runs: test conventions and test code review, test framework architecture audits, suite health, coverage analysis (JaCoCo, LCOV, coverage.py), JUnit XML and Allure reports, and test run summaries. |
 | [Testland Test Data and CI](testland-test-data/) | 18 | 4 | Test data, environments and CI: generated and synthetic test data, boundary and negative inputs, API stubs (MSW, WireMock), Testcontainers and Docker Compose environments, and test jobs for GitHub Actions, GitLab CI and Jenkins. |
-| [Testland Backend](testland-backend/) | 21 | 6 | Testing backend services: async jobs and queues (Kafka, RabbitMQ, SQS, Celery, Sidekiq, BullMQ), idempotency, caches and CDNs, database migrations, and feature flags and A/B experiments. |
+| [Testland Backend](testland-backend/) | 20 | 6 | Testing backend services: async jobs and queues (Kafka, RabbitMQ, SQS, Celery, Sidekiq, BullMQ), idempotency, caches and CDNs, database migrations, and feature flags and A/B experiments. |
 | [Testland Distributed Systems](testland-distributed/) | 18 | 5 | Testing distributed systems: race conditions, deadlocks and isolation levels, time and timezones, sagas, outbox and event sourcing, serverless functions, and distributed tracing with OpenTelemetry. |
 | [Testland API](testland-api/) | 25 | 5 | Testing APIs: REST API tests and fuzzing, consumer-driven contracts and schema compatibility, GraphQL, gRPC, and real-time protocols (WebSocket, server-sent events, MQTT). |
 | [Testland Auth and Payments](testland-auth-payments/) | 8 | 3 | Testing sign-in, payments and notifications: OAuth and OIDC flows, Keycloak, MFA and sessions, payment flows and webhook signatures, and email, push and webhook delivery. |
-| [Testland Security](testland-security/) | 16 | 2 | Security testing: SAST (CodeQL, Semgrep, SonarQube), DAST (ZAP), dependency, secret and container scanning, SBOMs and VEX, CVE reachability and triage, and coverage-guided fuzzing. |
+| [Testland Security](testland-security/) | 15 | 2 | Security testing: SAST (CodeQL, Semgrep, language-native analyzers), DAST (ZAP), dependency, secret and container scanning, SBOMs and VEX, CVE reachability and triage, and coverage-guided fuzzing. |
 | [Testland Compliance and Privacy](testland-compliance/) | 16 | 2 | Compliance and data protection tests: GDPR, HIPAA, PCI DSS and SOC 2 controls, audit trails, PII detection and masking, synthetic healthcare data, multi-tenant isolation, and infrastructure-as-code policy checks. |
-| [Testland Web](testland-web/) | 20 | 5 | Testing web front ends: browser end-to-end tests (Playwright, Cypress, Selenium, WebdriverIO), cloud browser grids, visual regression, PDF and print output, and browser extensions. |
+| [Testland Web](testland-web/) | 17 | 3 | Testing web front ends: browser end-to-end tests (Playwright, Cypress, Selenium, WebdriverIO), Selenium Grid, visual regression, PDF and print output, and browser extensions. |
 | [Testland Accessibility, i18n and PWA](testland-accessibility/) | 16 | 2 | Accessibility, localization and progressive web app tests: WCAG audits with axe, keyboard and screen-reader tests, color contrast, ARIA patterns, string coverage, pseudo-localization and right-to-left layouts, and service worker, offline and web push tests. |
 | [Testland Unit Testing](testland-unit-testing/) | 28 | 4 | Unit and code-level testing: unit tests for JavaScript and TypeScript, Python, JVM, .NET, Go and Rust, mutation testing, property-based testing, BDD, and CLI tool tests. |
-| [Testland AI](testland-ai/) | 27 | 7 | Testing AI and data systems: LLM evaluation and red-teaming, ML model tests, search relevance, AI-assisted test generation and review, and data quality checks. |
+| [Testland AI](testland-ai/) | 26 | 7 | Testing AI and data systems: LLM evaluation and red-teaming, ML model tests, search relevance, AI-assisted test generation and review, and data quality checks. |
 | [Testland Mobile and Desktop](testland-mobile-desktop/) | 19 | 3 | Testing native apps and devices: iOS and Android, desktop apps (Electron, WinAppDriver, FlaUI, Qt), and embedded and hardware-in-the-loop systems. |
 | [Testland Games](testland-games/) | 7 | 1 | Game testing: Unity, Unreal and Godot test frameworks, gameplay recording and replay, multiplayer state coverage, performance profiling, and platform certification checks. |
 | [Testland Performance](testland-performance/) | 19 | 1 | Performance, resilience and production checks: load testing, chaos and resilience drills, synthetic monitors, canary validation, and release runbooks. |
-| [Testland Manual Testing](testland-manual-testing/) | 14 | 8 | Manual and exploratory testing: test design techniques, exploratory charters and sessions, bug reproduction and reports, defect tracking, and test case management. |
-| [Testland Leadership](testland-leadership/) | 11 | 3 | Quality leadership and planning: QA team management and reporting, test impact analysis, code-quality gates, and shift-left reviews of specs and designs. |
+| [Testland Manual Testing](testland-manual-testing/) | 12 | 5 | Manual and exploratory testing: test design techniques, exploratory charters and sessions, bug reproduction and reports, defect tracking, and test case management. |
+| [Testland Leadership](testland-leadership/) | 10 | 3 | Quality leadership and planning: QA team management and reporting, test impact analysis, code-quality gates, and shift-left reviews of specs and designs. |
 
 ## Role recipes
 

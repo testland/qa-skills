@@ -2,7 +2,7 @@
 
 Manual and exploratory testing: test design techniques, exploratory charters and sessions, bug reproduction and reports, defect tracking, and test case management.
 
-14 skills and 8 agents, part of [Testland](https://testland.io).
+12 skills and 5 agents, part of [Testland](https://testland.io).
 
 ## Install
 
@@ -41,9 +41,7 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 | [bug-report-template](skills/bug-report-template/SKILL.md) | Use for any question or task about bug reports, including what makes a good one, turning an informal complaint or a CI failure (JUnit XML, Allure, pytest or Pl… |
 | [ci-failure-triage](skills/ci-failure-triage/SKILL.md) | Decides what kind of failure a red CI test is before anyone starts fixing it. |
 | [defect-escape-taxonomy](skills/defect-escape-taxonomy/SKILL.md) | Use when a defect has been confirmed in production and the team must name which class of gap let it through before deciding what to build. |
-| [bug-tracker-workflow](skills/bug-tracker-workflow/SKILL.md) | Use for any question or task about a bug tracker workflow in Jira, Linear, GitHub Issues or Azure DevOps, including severity vs priority, filing bugs from fail… |
 | [confirmation-testing-workflow](skills/confirmation-testing-workflow/SKILL.md) | Procedure for proving that a claimed defect fix actually reached the build under test and actually works. |
-| [tcm-case-management](skills/tcm-case-management/SKILL.md) | Use for any question or task about managing test cases in TestRail, Xray, Zephyr Scale, Allure TestOps or Qase, including organizing suites, importing cases fr… |
 | [test-case-anatomy-reference](skills/test-case-anatomy-reference/SKILL.md) | Use when writing a test case template, reviewing a batch of test cases for quality, or migrating cases between tools. |
 | [traceability-matrix-builder](skills/traceability-matrix-builder/SKILL.md) | Use for any question or task about a traceability matrix or requirements test coverage, including building one from a list of requirements and tests, finding r… |
 
@@ -55,9 +53,6 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 | [bug-report-from-recording](agents/bug-report-from-recording.md) | Use proactively whenever a Playwright trace.zip, HAR file, console log or screenshots from a failed run must become a bug report. |
 | [bug-repro-builder](agents/bug-repro-builder.md) | Use proactively whenever a bug report should become a minimal failing test or a minimal repro repository. |
 | [defect-pipeline-runner](agents/defect-pipeline-runner.md) | Use proactively for a weekly defect review of a bug backlog or tracker export. |
-| [ci-defect-filer](agents/ci-defect-filer.md) | Use proactively whenever failing CI tests (JUnit XML, Allure JSON, pytest log, Playwright report) must be filed as bugs in Jira, Linear or GitHub Issues withou… |
-| [defect-fix-verifier](agents/defect-fix-verifier.md) | Use proactively whenever a developer says a bug is fixed and someone must confirm it. |
-| [tcm-migration-agent](agents/tcm-migration-agent.md) | Use proactively whenever test cases must move from one test management tool to another (TestRail, Xray, Zephyr Scale, Allure TestOps, Qase). |
 | [test-case-quality-critic](agents/test-case-quality-critic.md) | Use proactively whenever test cases (not test code) need a quality audit, from a TestRail, Xray, Zephyr Scale, Allure TestOps or Qase repository or an export. |
 
 ## Data

@@ -116,7 +116,7 @@ assert on `status.Code()`, not on error message strings.
 For tests that don't need the marshalling/transport stack:
 
 ```bash
-go install go.uber.org/mock/mockgen@latest
+go install go.uber.org/mock/mockgen@v0.6.0
 mockgen -source=gen/user_grpc.pb.go -destination=mocks/user_mock.go
 ```
 

@@ -1,8 +1,8 @@
 # Testland Web
 
-Testing web front ends: browser end-to-end tests (Playwright, Cypress, Selenium, WebdriverIO), cloud browser grids, visual regression, PDF and print output, and browser extensions.
+Testing web front ends: browser end-to-end tests (Playwright, Cypress, Selenium, WebdriverIO), Selenium Grid, visual regression, PDF and print output, and browser extensions.
 
-20 skills and 5 agents, part of [Testland](https://testland.io).
+17 skills and 3 agents, part of [Testland](https://testland.io).
 
 ## Install
 
@@ -34,7 +34,6 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 | Skill | What it does |
 | --- | --- |
 | [browser-matrix-strategy-reference](skills/browser-matrix-strategy-reference/SKILL.md) | Use when deciding which browsers, OS versions and devices to test: a three-tier matrix built from traffic data, quarterly re-tier reviews, a published support… |
-| [cloud-grid-e2e](skills/cloud-grid-e2e/SKILL.md) | Use when E2E tests must run on real browsers and devices in BrowserStack Automate, Sauce Labs or LambdaTest: credentials, the WebDriver hub URL and vendor capa… |
 | [cypress-testing](skills/cypress-testing/SKILL.md) | Use for any question or task about Cypress tests, including quick how-to questions and one pasted test to fix: stubbing API calls with cy.intercept, replacing… |
 | [playwright-testing](skills/playwright-testing/SKILL.md) | Use for any question or task about Playwright tests, including quick how-to questions, one login or form test, and one flaky pasted test: role-based locators,… |
 | [selenium-grid-4-runner](skills/selenium-grid-4-runner/SKILL.md) | Use when cross-browser tests must run on a self-hosted Selenium Grid 4 for data residency or cost: standalone or hub-and-node, the Docker images, node registra… |
@@ -42,8 +41,6 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 | [web-e2e-overview](skills/web-e2e-overview/SKILL.md) | Use when a web app has no E2E tests yet, a team is choosing or replacing an E2E framework, or a first browser test must go green. |
 | [webdriverio-testing](skills/webdriverio-testing/SKILL.md) | Use for any question or task about WebdriverIO, including converting Selenium code to WDIO and one runner for web and Appium mobile tests: npm init wdio scaffo… |
 | [chart-render-tests](skills/chart-render-tests/SKILL.md) | Use when a dashboard renders charts that need regression tests, before a chart library upgrade or after a theme change. |
-| [chromatic-visual-regression-testing](skills/chromatic-visual-regression-testing/SKILL.md) | Use when visual regression tests run on Chromatic Cloud for Storybook, Playwright or Cypress: the chromatic CLI, baselines, TurboSnap, UI Review, CI gating and… |
-| [percy-visual-regression-testing](skills/percy-visual-regression-testing/SKILL.md) | Use when visual regression tests run on BrowserStack Percy: @percy/cli with the Playwright, Cypress, Selenium or Storybook SDK, percy exec, viewports, masks an… |
 | [playwright-snapshots](skills/playwright-snapshots/SKILL.md) | Use when a project wants self-hosted visual regression tests in Playwright with no external service: toHaveScreenshot assertions, masks, clips and thresholds,… |
 | [storybook-visual-regression-testing](skills/storybook-visual-regression-testing/SKILL.md) | Use when a repo already has Storybook and wants a visual test per story: the hosted Chromatic addon, or the self-hosted Storybook test-runner with a postVisit… |
 | [visual-baseline-conventions](skills/visual-baseline-conventions/SKILL.md) | Use when planning or auditing visual regression coverage: which stories or pages get baselines, which breakpoints, masking vs thresholds, when to add or drop a… |
@@ -60,13 +57,13 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 | --- | --- |
 | [automation-harness-bootstrapper](agents/automation-harness-bootstrapper.md) | Use proactively whenever a repo has no UI or E2E test automation yet and needs a framework skeleton: folder layout, base fixtures, a page-object or screenplay… |
 | [playwright-codegen-reviewer](agents/playwright-codegen-reviewer.md) | Use proactively whenever a raw Playwright codegen or Cypress Studio recording lands in a PR. |
-| [visual-baseline-curator](agents/visual-baseline-curator.md) | Use proactively whenever a project starts visual regression testing or its baseline set needs an audit. |
-| [visual-diff-classifier](agents/visual-diff-classifier.md) | Use proactively whenever a Percy, Chromatic or Playwright visual build is about to be accepted. |
 | [extension-test-author](agents/extension-test-author.md) | Use proactively whenever a browser extension needs a test for its background service worker, content scripts, popup or options page, messaging or storage. |
 
 ## Data
 
 The pack is instructions only: Markdown skills and agents with example code. Installing it runs nothing and sends nothing anywhere; commands in the skills run only when you or Claude run them in your project.
+
+What the commands in these skills contact when you run them: installing a test runner (Playwright, Cypress, WebdriverIO, Puppeteer, Selenium) downloads it from npm or PyPI, and Playwright and Cypress then download their browser builds; the Selenium Grid example pulls the official Selenium images from Docker Hub and runs the grid on your machine; the tests send requests only to the app URL you give them; the CI examples keep reports and snapshots as artifacts of your own GitHub Actions run; the visual baseline gate reads a pull request's author with `gh pr view`, using your own GitHub CLI login. No skill or agent signs in to a cloud browser grid, a visual review service or an extension store, and every screenshot stays in your repository or CI.
 
 ## Source
 

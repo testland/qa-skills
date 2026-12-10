@@ -51,7 +51,7 @@ this skill but are out of scope.
 
 ```bash
 # Go install (preferred for native CLI)
-go install github.com/oasdiff/oasdiff@latest
+go install github.com/oasdiff/oasdiff@v1.42.0
 
 # Docker (CI-friendly, no Go toolchain required)
 docker pull tufin/oasdiff

@@ -97,8 +97,8 @@ The matrix is the authoring artifact. The next steps in the workflow are:
 
 The matrix is plain markdown. Common integrations:
 
-- **TestRail**: import as CSV using TestRail's bulk-import endpoint (https://support.testrail.com/hc/en-us/articles/7077871398036-Importing-test-cases). Map `ID` → `TestRail ID`, `Tier` → `Section`, the rest to standard fields.
-- **Qase**: import via the Qase API `cases/bulk` endpoint or the Qase CLI; the markdown table maps row-by-row.
+- **TestRail**: import as CSV with TestRail's import screen (https://support.testrail.com/hc/en-us/articles/7077871398036-Importing-test-cases). Map `ID` → `TestRail ID`, `Tier` → `Section`, the rest to standard fields.
+- **Qase**: import the table as CSV from the project's import screen; the markdown table maps row-by-row.
 - **Xray (Jira)**: copy the table into a Jira Test issue's description; Xray's "test cases as Gherkin" view ignores the matrix but it remains the human-readable source of truth.
 - **PR review** (lightweight): commit the matrix as `docs/test-cases/<story-key>.md` for review alongside the implementation PR.
 

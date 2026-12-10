@@ -50,21 +50,14 @@ grep -oE "(isOn|variation|getFeatureValue)\(['\"]([^'\"]+)" code-flag-refs.txt \
 
 ## Step 2 - Inventory from platform (if available)
 
-LaunchDarkly:
+Ask the person for the platform's flag list, exported from its UI
+(LaunchDarkly, Unleash, Flagsmith, GrowthBook) as JSON or CSV, and
+reduce it to one key per line, for example from a JSON array of flag
+objects:
 
 ```bash
-ld-cli flags list --json | jq -r '.items[] | .key' > platform-flag-names.txt
+jq -r '.[] | .key' platform-flags.json > platform-flag-names.txt
 ```
-
-Unleash:
-
-```bash
-curl https://unleash.example.com/api/admin/features \
-  -H "Authorization: $UNLEASH_TOKEN" \
-  | jq -r '.features[] | .name' > platform-flag-names.txt
-```
-
-(Similar for Flagsmith, GrowthBook.)
 
 ## Step 3 - Compare + classify
 

@@ -2,7 +2,7 @@
 
 Testing AI and data systems: LLM evaluation and red-teaming, ML model tests, search relevance, AI-assisted test generation and review, and data quality checks.
 
-27 skills and 7 agents, part of [Testland](https://testland.io).
+26 skills and 7 agents, part of [Testland](https://testland.io).
 
 ## Install
 
@@ -33,7 +33,6 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 | --- | --- |
 | [deepeval-evaluation](skills/deepeval-evaluation/SKILL.md) | Use for any question or task about testing an LLM or RAG app with pytest, including hallucination checks in CI and answers that invent facts missing from the r… |
 | [giskard-llm](skills/giskard-llm/SKILL.md) | Use for any question or task about red-teaming or adversarial testing of an LLM app or chatbot, including prompt injection, system-prompt or data leaks, and ha… |
-| [langfuse-tracing](skills/langfuse-tracing/SKILL.md) | Use for any question or task about tracing, monitoring or debugging LLM calls in production, including having no record of what the model saw for a bad answer,… |
 | [llm-eval-anti-patterns](skills/llm-eval-anti-patterns/SKILL.md) | Use for any question about mistakes in LLM evals or auditing an eval suite that gates a release, model swap or prompt change, including evals that pass while u… |
 | [llm-regression-suite-author](skills/llm-regression-suite-author/SKILL.md) | Use for any question or task about catching LLM quality regressions, including checking a new model version or provider against the old one and prompt tweaks t… |
 | [promptfoo-evaluation](skills/promptfoo-evaluation/SKILL.md) | Use for any question or task about Promptfoo or adding quick regression checks for prompts or RAG pipelines in CI, including turning written requirements into… |

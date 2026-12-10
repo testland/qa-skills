@@ -1,6 +1,6 @@
 ---
 name: selenium-grid-4-runner
-description: "Use when cross-browser tests must run on a self-hosted Selenium Grid 4 for data residency or cost: standalone or hub-and-node, the Docker images, node registration, session queue tuning and observability. Managed grids are cloud-grid-e2e; choosing browsers is browser-matrix-strategy-reference."
+description: "Use when cross-browser tests must run on a self-hosted Selenium Grid 4 for data residency or cost: standalone or hub-and-node, the Docker images, node registration, session queue tuning and observability. choosing browsers is browser-matrix-strategy-reference."
 ---
 
 # selenium-grid-4-runner
@@ -25,9 +25,6 @@ for matrix planning.
   (BrowserStackLocal / Sauce Connect) are insufficient.
 - Custom browser builds / non-standard configurations cloud grids
   don't support.
-
-For cloud-hosted alternatives see the sibling
-`cloud-grid-e2e`.
 
 ## Authoring
 
@@ -236,5 +233,3 @@ down. Full GitHub Actions workflow:
   [w3.org/TR/webdriver2/](https://www.w3.org/TR/webdriver2/).
 - Composes:
   `browser-matrix-strategy-reference`.
-- Cloud-grid alternatives:
-  `cloud-grid-e2e` (sibling skill).

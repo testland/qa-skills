@@ -28,8 +28,6 @@ discovery + reporting works unchanged.
   unit tests.
 - The user works with RAG and needs Faithfulness / Contextual-*
   metrics without writing them from scratch.
-- The team wants a managed dashboard (Confident-AI) for regression
-  tracking + prompt-vs-prompt comparison.
 - Programmatic test-case authoring (data-driven from a CSV/JSONL)
   is needed and pytest fixtures fit better than YAML config.
 
@@ -40,16 +38,6 @@ Per [de-gh][de-gh] and [de-start][de-start]:
 ```bash
 pip install -U deepeval
 ```
-
-Optional Confident-AI login (for dashboard):
-
-```bash
-deepeval login
-```
-
-Per [de-start][de-start]: after login "Confident AI will generate
-testing reports and automate regression testing whenever you run a
-test run."
 
 ## Step 2 - First test
 
@@ -228,9 +216,6 @@ deepeval test run tests/llm/ --run-async --workers 4
 # pytest exit code propagates: nonzero if any assert_test fails
 ```
 
-Combine with Confident-AI for a dashboard view of run history;
-Confident-AI is the company behind DeepEval (per [de-gh][de-gh]).
-
 
 ### Stable verdicts
 
@@ -263,8 +248,7 @@ it passes turns the suite into a coin toss.
 
 - LLM-as-judge metrics depend on judge-model quality + cost; pin
   judge model version in CI.
-- Confident-AI is the managed dashboard; without it, regression
-  tracking is manual (parse pytest output).
+- Regression tracking across runs is manual (parse pytest output).
 - Test cases live in Python files - not as discoverable as YAML
   configs for non-Python teammates (vs Promptfoo).
 - Faithfulness / Contextual-* metrics need RAG-shaped data; for

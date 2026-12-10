@@ -1,8 +1,8 @@
 # Testland Security
 
-Security testing: SAST (CodeQL, Semgrep, SonarQube), DAST (ZAP), dependency, secret and container scanning, SBOMs and VEX, CVE reachability and triage, and coverage-guided fuzzing.
+Security testing: SAST (CodeQL, Semgrep, language-native analyzers), DAST (ZAP), dependency, secret and container scanning, SBOMs and VEX, CVE reachability and triage, and coverage-guided fuzzing.
 
-16 skills and 2 agents, part of [Testland](https://testland.io).
+15 skills and 2 agents, part of [Testland](https://testland.io).
 
 ## Install
 
@@ -41,7 +41,6 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 | [reachability-analyzer](skills/reachability-analyzer/SKILL.md) | Use whenever npm audit, OSV-Scanner or Snyk reports too many vulnerabilities and only the ones that matter should count. |
 | [renovate-config](skills/renovate-config/SKILL.md) | Use when writing or reviewing renovate.json for Mend Renovate on GitHub, GitLab, Bitbucket, Azure DevOps or Gitea: preset extends, schedules, PR limits, vulner… |
 | [semgrep-rules](skills/semgrep-rules/SKILL.md) | Use for any question or task about Semgrep, writing a rule that flags a code pattern, or a lighter static analysis (SAST) gate than CodeQL that needs no code d… |
-| [sonarqube-rules](skills/sonarqube-rules/SKILL.md) | Use when a team runs SonarQube or SonarCloud for multi-language static analysis and code quality: sonar-scanner and sonar-project.properties, Sonar Way profile… |
 | [syft-generation](skills/syft-generation/SKILL.md) | Use for any question or task about SBOMs, including generating one for a container image or folder, adding SBOM generation and vulnerability scanning to a rele… |
 | [trivy-image](skills/trivy-image/SKILL.md) | Use for any question or task about scanning a container or Docker image for vulnerabilities, secrets, misconfigurations or licenses, including failing CI only… |
 | [vex-author](skills/vex-author/SKILL.md) | Use when a scanner flags a CVE that analysis shows is not exploitable in your product, and a machine-readable assertion is needed instead of deleting the findi… |
@@ -59,7 +58,7 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 
 The pack is instructions only: Markdown skills and agents with example code. Installing it runs nothing and sends nothing anywhere; commands in the skills run only when you or Claude run them in your project.
 
-What the commands in these skills contact when you run them: dependency audits (npm audit, pip-audit, cargo audit, OSV-Scanner, Snyk) look up your package names and versions in their advisory databases; Trivy and Grype download their vulnerability databases; Semgrep downloads the rulesets you name from its registry; the EPSS and CISA KEV steps download public data files; sonar-scanner sends the code it analyzes to your SonarQube server; ZAP sends test requests only to the app URL you give it; the CI examples upload SARIF results to your own GitHub repository. No skill or agent reads a credential from your machine or signs anything with your keys: tokens for Snyk, SonarQube and logged-in ZAP scans come from CI secrets you set.
+What the commands in these skills contact when you run them: dependency audits (npm audit, pip-audit, cargo audit, OSV-Scanner) look up your package names and versions in their public advisory databases; Trivy and Grype download their vulnerability databases; Semgrep downloads the rulesets you name from its registry; the EPSS and CISA KEV steps read data files you download yourself; ZAP sends test requests only to the app URL you give it; the CI examples upload SARIF results to your own GitHub repository. No skill or agent signs in to a vendor account, reads a credential from your machine or signs anything with your keys; the logged-in ZAP example uses placeholder test credentials that you replace.
 
 ## Source
 

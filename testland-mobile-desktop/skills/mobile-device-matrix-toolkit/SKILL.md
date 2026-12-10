@@ -226,22 +226,9 @@ Output:
 | Release-tier matrix (cost amortizes over fewer runs) | Per-PR (cost per run too high)                     |
 | Regulatory / certification testing                   | Rapid iteration                                     |
 
-Per-farm wiring:
-
-```yaml
-# Firebase Test Lab (Android)
-- run: |
-    gcloud firebase test android run \
-      --type instrumentation \
-      --app app/build/outputs/apk/debug/app-debug.apk \
-      --test app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk \
-      --device model=Pixel7,version=34,locale=en \
-      --device model=GalaxyS23,version=33,locale=en
-
-# BrowserStack (iOS + Android)
-- run: |
-    npx browserstack-runner --config browserstack.json
-```
+Device farms (Firebase Test Lab, BrowserStack, AWS Device Farm, Sauce
+Labs) run the release tier on real hardware but need a vendor account;
+wire each one from the vendor's own documentation.
 
 ## Anti-patterns
 

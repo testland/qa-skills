@@ -1,7 +1,7 @@
 {
   "name": "testland-test-data",
   "displayName": "Testland Test Data and CI",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Test data, environments and CI: generated and synthetic test data, boundary and negative inputs, API stubs (MSW, WireMock), Testcontainers and Docker Compose environments, and test jobs for GitHub Actions, GitLab CI and Jenkins.",
   "author": {
     "name": "Testland",

@@ -109,8 +109,9 @@ module.exports = {
       },
     },
     upload: {
-      // Where to upload the .json reports for trend analysis
-      target: 'temporary-public-storage',   // or 'lhci' for self-hosted server
+      // Keep the reports on disk; CI uploads them as an artifact
+      target: 'filesystem',
+      outputDir: '.lighthouseci/reports',
     },
   },
 };
@@ -136,7 +137,7 @@ lhci autorun
    Lighthouse N times per URL.
 2. **assert** - compare results against the assertion config; exit
    non-zero on `error`-level failures.
-3. **upload** - upload reports to the configured target for trend
+3. **upload** - write reports to the configured target for trend
    tracking.
 
 For finer control, the phases can run independently: `lhci collect`,
@@ -256,8 +257,6 @@ jobs:
         run: npm run build
 
       - name: Lighthouse CI
-        env:
-          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}   # optional, for PR comments
         run: npx lhci autorun
 
       - name: Upload Lighthouse reports
@@ -268,10 +267,6 @@ jobs:
           path: .lighthouseci/
           retention-days: 14
 ```
-
-The optional `LHCI_GITHUB_APP_TOKEN` (set up via the Lighthouse CI
-GitHub App) enables PR comments showing the per-metric delta vs. the
-main branch's last green run.
 
 ## Authoring budgets
 

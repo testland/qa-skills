@@ -50,7 +50,7 @@ For cross-browser including WebKit, see
 7. Seed data with `cy.task`, load canned responses with fixtures, freeze time with `cy.clock`.
 8. Drive a login on another origin (SSO, auth subdomain) inside `cy.origin`.
 9. Run headless in CI (`npx cypress run`); debug failures by replaying commands in the time-travel GUI.
-10. For scale, record + parallelize via Cypress Cloud and upload screenshot artifacts on failure (see [references/ci-and-cloud.md](references/ci-and-cloud.md)).
+10. In CI, run `cypress-io/github-action` and upload screenshot artifacts on failure (see [references/ci-and-cloud.md](references/ci-and-cloud.md)).
 
 ## Step 1 - Install
 
@@ -340,11 +340,10 @@ In `cypress open` mode:
 This is Cypress's killer feature - debugging by visually replaying
 the test.
 
-## Step 11 - Cypress Cloud + CI
+## Step 11 - CI
 
-Recording and parallel runs go through Cypress Cloud (paid),
-and the GitHub Actions job wires `cypress-io/github-action` +
-screenshot artifacts on failure. Commands and the full workflow YAML:
+The GitHub Actions job wires `cypress-io/github-action` and uploads
+screenshot artifacts on failure. The full workflow YAML:
 [references/ci-and-cloud.md](references/ci-and-cloud.md).
 
 ## Upgrading to Cypress 16
@@ -379,7 +378,7 @@ count. It flakes about 1 run in 5 on CI.
    `cy.findByRole('button', { name: /sign in/i })` via
    cypress-testing-library.
 4. `npx cypress run --spec cypress/e2e/checkout.cy.ts` is green 20/20
-   locally; the GitHub Actions job records the run to Cypress Cloud.
+   locally and in the GitHub Actions job.
 
 Result: the flow runs faster (login cached, no fixed sleep) and the
 flake disappears because every wait is now assertion-driven.
@@ -407,8 +406,8 @@ flake disappears because every wait is now assertion-driven.
   same-tab; multi-tab support added later but with caveats.
 - **No native mobile.** Mobile via emulation only; for native, see
   `appium-testing` (in the qa-mobile plugin).
-- **Cypress Cloud is paid.** Without it, the CI job's screenshot
-  artifacts are the run record.
+- **No hosted run history here.** The CI job's screenshot artifacts
+  are the run record.
 
 ## References
 

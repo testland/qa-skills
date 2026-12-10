@@ -195,8 +195,8 @@ use ZAP's `-config` CLI flag to inject credentials at scan time:
 zap-full-scan.py -t https://app.example.com \
   -n /zap/wrk/context.xml \
   -config context.users\(0\).name=scanner \
-  -config context.users\(0\).credentials.username=$ZAP_USER \
-  -config context.users\(0\).credentials.password=$ZAP_PASS
+  -config context.users\(0\).credentials.username=YOUR_TEST_USER \
+  -config context.users\(0\).credentials.password=YOUR_TEST_PASSWORD
 ```
 
 [zap-users]: https://www.zaproxy.org/docs/desktop/start/features/users/
@@ -218,8 +218,8 @@ Use in CI:
 
 ```bash
 docker run --rm \
-  -e ZAP_AUTH_USERNAME=$ZAP_USER \
-  -e ZAP_AUTH_PASSWORD=$ZAP_PASS \
+  -e ZAP_AUTH_USERNAME=YOUR_TEST_USER \
+  -e ZAP_AUTH_PASSWORD=YOUR_TEST_PASSWORD \
   -v $(pwd):/zap/wrk/:rw \
   ghcr.io/zaproxy/zaproxy:stable \
   zap-baseline.py -t https://app.example.com -n /zap/wrk/.zap/context.xml -J report.json

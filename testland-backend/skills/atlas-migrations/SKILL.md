@@ -99,7 +99,7 @@ generate new migrations against the previous state.
 
 ## Step 5 - Gate: validate and lint before any apply
 
-`atlas migrate lint` needs Atlas Pro from v0.38 (`atlas login` first);
+`atlas migrate lint` needs a paid Atlas Pro account from v0.38;
 without it, keep `migrate validate` and use the `migration-blast-radius-reviewer`
 agent for the risk review ([lint docs][at-lint]).
 

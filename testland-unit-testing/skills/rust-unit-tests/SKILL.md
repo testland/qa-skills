@@ -192,8 +192,8 @@ Run `cargo bench` (bheisler.github.io/criterion.rs).
 - run: cargo test --doc
 - run: cargo install cargo-llvm-cov
 - run: cargo llvm-cov --lcov --output-path coverage.lcov
-- uses: codecov/codecov-action@v4
-  with: { files: coverage.lcov }
+- uses: actions/upload-artifact@v7
+  with: { name: coverage, path: coverage.lcov }
 ```
 
 ## Authoring conventions

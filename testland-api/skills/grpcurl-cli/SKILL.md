@@ -35,10 +35,10 @@ Per [grpcurl README](https://github.com/fullstorydev/grpcurl/blob/master/README.
 brew install grpcurl
 
 # Go install
-go install github.com/fullstorydev/grpcurl/cmd/grpcurl@latest
+go install github.com/fullstorydev/grpcurl/cmd/grpcurl@v1.9.4
 
 # Docker
-docker pull fullstorydev/grpcurl:latest
+docker pull fullstorydev/grpcurl:v1.9.3
 ```
 
 Verify:
@@ -130,7 +130,7 @@ grpcurl -cacert ca.crt -cert client.crt -key client.key \
 ### Auth headers
 
 ```bash
-grpcurl -H "Authorization: Bearer ${TOKEN}" \
+grpcurl -H "Authorization: Bearer YOUR_TOKEN" \
     -H "x-request-id: $(uuidgen)" \
     -d '{"id": 1234}' \
     grpc.example.com:443 my.custom.server.Service/Method
@@ -163,7 +163,7 @@ PAYLOAD=$(cat trace-payload.json)
 
 # Reproduce against a staging instance
 grpcurl -cacert ca.crt \
-    -H "Authorization: Bearer ${TOKEN}" \
+    -H "Authorization: Bearer YOUR_TOKEN" \
     -d "${PAYLOAD}" \
     staging.example.com:443 my.custom.server.Service/Method
 

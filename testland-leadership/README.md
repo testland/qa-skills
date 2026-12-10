@@ -2,7 +2,7 @@
 
 Quality leadership and planning: QA team management and reporting, test impact analysis, code-quality gates, and shift-left reviews of specs and designs.
 
-11 skills and 3 agents, part of [Testland](https://testland.io).
+10 skills and 3 agents, part of [Testland](https://testland.io).
 
 ## Install
 
@@ -38,7 +38,6 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 | [knip-dead-code](skills/knip-dead-code/SKILL.md) | Use after a feature or route is deleted and the project still compiles, or when package.json has dependencies nobody can explain. |
 | [lizard-complexity](skills/lizard-complexity/SKILL.md) | Use for any question or task about measuring or limiting code complexity, including cyclomatic complexity across several languages and functions that have grow… |
 | [madge-deps](skills/madge-deps/SKILL.md) | Use for any question or task about circular imports or dependency cycles in JavaScript or TypeScript, including an import that is undefined at runtime even tho… |
-| [sonarqube-maintainability-gate](skills/sonarqube-maintainability-gate/SKILL.md) | Use when a team wants maintainability and technical-debt ratings to gate PRs, or a SonarQube project reports numbers nobody tied to a gate. |
 | [non-functional-requirement-extractor](skills/non-functional-requirement-extractor/SKILL.md) | Use when a PRD, design doc or product brief must be turned into testable non-functional requirements. |
 | [spec-testability-heuristics](skills/spec-testability-heuristics/SKILL.md) | Use when a user story, acceptance criterion, PRD section, API contract or PR description is about to go to implementation and someone needs to know which sente… |
 | [stride-threat-modeling](skills/stride-threat-modeling/SKILL.md) | Use when a design, story or architecture sketch touching login, user data, payments, file uploads or an external integration is about to be built with no threa… |
@@ -54,6 +53,8 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 ## Data
 
 The pack is instructions only: Markdown skills and agents with example code. Installing it runs nothing and sends nothing anywhere; commands in the skills run only when you or Claude run them in your project.
+
+What the commands in these skills contact when you run them: knip, madge and lizard install from npm or PyPI and run only on your code; the QA manager agent reads CI runs and issues with read-only `gh run list` and `gh issue list`, using your own GitHub CLI login, or reads a Jira or Linear export you give it; the code-quality critic and the regression-suite curator read only your git history and your test runner's list of tests. No skill or agent signs in to a vendor account, sends code to an analysis service or reads a credential from your machine.
 
 ## Source
 

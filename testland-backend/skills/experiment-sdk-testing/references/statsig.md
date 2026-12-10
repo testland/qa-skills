@@ -28,7 +28,7 @@ pip install statsig                        # Python
 import statsig from 'statsig-node';
 
 beforeAll(async () => {
-  await statsig.initialize(process.env.STATSIG_SERVER_KEY!, {
+  await statsig.initialize('YOUR_STATSIG_TEST_KEY', {
     localMode: true,    // No network; all gates / configs return defaults
   });
 });
@@ -112,8 +112,7 @@ test('exposure logged on evaluation', async () => {
 npm test
 ```
 
-For CI, use `STATSIG_SERVER_KEY` set to a test-tier key OR rely
-on `localMode: true` for fully-offline tests.
+For CI, rely on `localMode: true` for fully-offline tests.
 
 ## CI integration
 
@@ -126,8 +125,6 @@ jobs:
       - uses: actions/setup-node@v4
       - run: npm ci
       - run: npm test
-        env:
-          STATSIG_SERVER_KEY: ${{ secrets.STATSIG_TEST_KEY }}
 ```
 
 ## Anti-patterns

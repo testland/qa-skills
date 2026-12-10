@@ -22,46 +22,16 @@ testing:
 [st-vt]: https://storybook.js.org/docs/writing-tests/visual-testing
 [st-tr]: https://storybook.js.org/docs/writing-tests/integrations/test-runner
 
-This skill covers both. For full Chromatic CLI behavior (TurboSnap,
-exit codes, config file), pair with
-`chromatic-visual-regression-testing`;
-for `toHaveScreenshot` option syntax, pair with
-`playwright-snapshots`.
+This skill's steps cover path 2. Path 1 needs a Chromatic account:
+set it up from Chromatic's own documentation. For `toHaveScreenshot`
+option syntax, pair with `playwright-snapshots`.
 
 ## When to use
 
 - The repo has `.storybook/` with a working Storybook config.
 - The team wants per-story visual coverage (atom-level), not page-level
   coverage.
-- Either: the team is already paying for / using Chromatic (path 1), or
-  the team prefers committed-to-repo baselines (path 2).
-
-## Path 1 - Hosted via Chromatic addon
-
-### Install
-
-```bash
-npm install --save-dev @chromatic-com/storybook
-```
-
-(Per [storybook-visual-testing][st-vt].)
-
-### Activate
-
-The addon registers itself in Storybook on next start. Sign into
-Chromatic from the Storybook UI, link the project, then click "Catch a
-UI change" to capture the **first baseline** ([storybook-visual-testing][st-vt]).
-
-After the first baseline, every story functions as a visual test
-automatically - no per-story `parameters` block, no custom assertion
-code.
-
-### CI integration
-
-Chromatic CI invocation is identical to running it standalone - see
-`chromatic-visual-regression-testing`
-for the `npx chromatic` CLI flag set, exit codes, TurboSnap, and
-`chromatic.config.json` schema.
+- The team prefers committed-to-repo baselines (path 2).
 
 ## Path 2 - Self-hosted via test-runner
 
@@ -240,6 +210,5 @@ process exits - without `-k`, the workflow hangs.
   for visual coverage.
 - [storybook-test-runner][st-tr] - `@storybook/test-runner` install,
   lifecycle hooks, integration with Jest + Playwright.
-- `chromatic-visual-regression-testing` - Chromatic CLI behavior, exit codes, TurboSnap.
 - `playwright-snapshots` - full
   `toHaveScreenshot` options for Path 2.

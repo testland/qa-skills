@@ -2,7 +2,7 @@
 
 Core QA workflow for any team: test strategy and risk-based planning, test effort estimates, the test pyramid and smoke suites, definition of done, release readiness, post-mortems, and flaky-test triage.
 
-16 skills and 5 agents, part of [Testland](https://testland.io).
+16 skills and 4 agents, part of [Testland](https://testland.io).
 
 ## Install
 
@@ -64,7 +64,6 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 | Agent | What it does |
 | --- | --- |
 | [quality-coach](agents/quality-coach.md) | Use proactively during PR review or before a story is marked done. |
-| [release-engineer](agents/release-engineer.md) | Use proactively to conduct one release from the team's runbook: smoke gate, canary deploy with metric thresholds, then rollout or rollback. |
 | [release-readiness-checker](agents/release-readiness-checker.md) | Use proactively whenever someone asks if all release conditions are met before a release starts. |
 | [e2e-flake-bisector](agents/e2e-flake-bisector.md) | Use proactively whenever an end-to-end test is flaky and the trigger is unknown. |
 | [regression-bisector](agents/regression-bisector.md) | Use proactively whenever a test that used to pass now fails every time on trunk, or a k6 or Lighthouse run shows a performance regression with no known cause. |
@@ -72,6 +71,8 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 ## Data
 
 The pack is instructions only: Markdown skills and agents with example code. Installing it runs nothing and sends nothing anywhere; commands in the skills run only when you or Claude run them in your project.
+
+What the commands in these skills contact when you run them: the release-readiness and quality-coach agents run read-only `gh` commands (`gh issue list`, `gh pr view`, `gh run list`) that use your own GitHub CLI login to read your repository's issues, pull requests and CI runs; the bisector agents run your project's own test commands (Playwright, Jest, Cypress, k6, Lighthouse CI), which reach only the URLs your tests and configs name; the quarantine report example opens issues in your own repository with the workflow's built-in token. Dashboards in Grafana or Datadog are set up by you in their own UI. No skill or agent signs in to a vendor account or reads a credential from your machine.
 
 ## Source
 

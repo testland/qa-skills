@@ -172,7 +172,7 @@ or use `Karate.run().relativeTo(getClass())` to pick up every
 Run via Maven:
 
 ```bash
-mvn test -Dapi.token=$API_TOKEN
+mvn test -Dapi.token=YOUR_API_TOKEN
 ```
 
 (Per [karate-docs][docs].)

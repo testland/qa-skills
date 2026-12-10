@@ -1,7 +1,7 @@
 ---
 name: release-readiness-checker
 description: "Use proactively whenever someone asks if all release conditions are met before a release starts. Runs every gate in release-readiness.yml (smoke, coverage, open critical bugs, migration dry run, threat model and more) and returns one go or no-go verdict with evidence per gate."
-tools: "Read, Bash(gh issue *), Bash(gh pr *), Bash(jq *), Bash(curl *), Skill"
+tools: "Read, Bash(gh issue list *), Bash(gh pr view *), Bash(gh run list *), Bash(jq *), Skill"
 model: sonnet
 ---
 
@@ -69,12 +69,12 @@ Per gate type, the agent runs the appropriate verifier:
 
 | `type`              | Verifier                                                      |
 |---------------------|---------------------------------------------------------------|
-| `smoke`              | Triggers smoke suite; reads result.                          |
+| `smoke`              | Reads the latest smoke suite result.                         |
 | `coverage`           | Reads coverage report; compares to threshold.                |
 | `github_issues`      | `gh issue list --label X --state open` count.                 |
 | `pr_label`           | `gh pr view <N> --json labels` for the label.                 |
 | `file_check`         | Walks files matching paths; checks reviewer approval.        |
-| `http_check`         | `curl -o /dev/null -w "%{http_code}"`; compares.             |
+| `http_check`         | Asks the person to run `curl -o /dev/null -w "%{http_code}"` on the URL; compares the code they report. |
 | `ci_artifact`        | Latest workflow run on branch; checks status.                |
 | `file_exists`        | Reads file; checks for content match.                        |
 
@@ -152,18 +152,16 @@ The verdicts:
   acknowledges the unmet recommended items.
 - **`ready`** - proceed.
 
-## Step 5 - Hand off to `release-engineer`
+## Step 5 - Hand off
 
 ```markdown
 **Verdict:** ✅ READY
-**Next step:** Trigger [`release-engineer`](release-engineer.md)
-with `release_id=v1.4.5` to begin the runbook (pre-flight + smoke +
-canary + rollout).
+**Next step:** the release owner starts the runbook for
+`release_id=v1.4.5` (pre-flight + smoke + canary + rollout).
 ```
 
-The release-readiness check answers "should we start?"; the
-release-engineer agent answers "now we're starting; how does it
-go?"
+The release-readiness check answers "should we start?"; the team's
+release runbook answers "now we're starting; how does it go?"
 
 ## Step 6 - Refuse-to-proceed rules
 
@@ -174,8 +172,8 @@ The agent **refuses** to:
   first.
 - Run if `release-readiness.yml` is missing - the team must
   author the gates first.
-- Auto-trigger the release-engineer; it emits the recommendation
-  but the team confirms.
+- Start the release itself; it emits the recommendation and the
+  team confirms.
 
 ## Anti-patterns
 
@@ -206,5 +204,4 @@ The agent **refuses** to:
   gates.
 - [`smoke-suite-gate`](../skills/smoke-suite-gate/SKILL.md) - the
   smoke gate this agent invokes.
-- [`release-engineer`](release-engineer.md) - downstream agent in this plugin that takes over after this one says "ready."
 - [`prod-canary-validator`](https://testland.io/plugins/qa-shift-right/skills/prod-canary-validator) - runtime counterpart at the canary stage.

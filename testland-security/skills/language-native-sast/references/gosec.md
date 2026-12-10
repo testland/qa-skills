@@ -18,7 +18,7 @@ injection patterns linters miss.
 Per [gs-gh][gs-gh]:
 
 ```bash
-go install github.com/securego/gosec/v2/cmd/gosec@latest
+go install github.com/securego/gosec/v2/cmd/gosec@v2.30.0
 ```
 
 For pinned versions in CI:

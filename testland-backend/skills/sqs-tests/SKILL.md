@@ -93,7 +93,8 @@ without network.
 # docker-compose.yml
 services:
   localstack:
-    image: localstack/localstack:latest
+    # 4.14.0: the last LocalStack image that runs without a LocalStack account token
+    image: localstack/localstack:4.14.0
     ports: [4566:4566]
     environment:
       SERVICES: sqs
@@ -161,7 +162,7 @@ CloudFormation) and review per-team.
 ```yaml
 services:
   localstack:
-    image: localstack/localstack:latest
+    image: localstack/localstack:4.14.0
     ports: [4566:4566]
     env: { SERVICES: sqs }
 

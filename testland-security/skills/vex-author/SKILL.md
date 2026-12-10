@@ -44,7 +44,7 @@ Per [github.com/openvex/vexctl][vexctl]:
 
 ```bash
 # Go
-go install github.com/openvex/vexctl@latest
+go install github.com/openvex/vexctl@v0.4.4
 
 # Homebrew
 brew install vexctl

@@ -43,10 +43,10 @@ required for `--jobs`.
 ## Docker
 
 For Docker-based CI, per [bats][bats]: "Running Bats in Docker"
-using the official `bats/bats:latest` image:
+using the official `bats/bats` image, pinned:
 
 ```yaml
-- run: docker run --rm -v "$PWD:/code" bats/bats:latest test/
+- run: docker run --rm -v "$PWD:/code" bats/bats:1.14.0 test/
 ```
 
 [bats]: https://bats-core.readthedocs.io/en/stable/

@@ -1,7 +1,7 @@
 {
   "name": "testland-accessibility",
   "displayName": "Testland Accessibility, i18n and PWA",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Accessibility, localization and progressive web app tests: WCAG audits with axe, keyboard and screen-reader tests, color contrast, ARIA patterns, string coverage, pseudo-localization and right-to-left layouts, and service worker, offline and web push tests.",
   "author": {
     "name": "Testland",

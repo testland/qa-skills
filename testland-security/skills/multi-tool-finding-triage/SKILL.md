@@ -266,9 +266,8 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with: { pattern: scan-*, merge-multiple: true }
-      - run: |
-          curl -sL https://epss.empiricalsecurity.com/epss_scores-current.csv.gz | gunzip > epss.csv
-          curl -s https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json -o kev.json
+      # dated EPSS and KEV snapshots the team commits under ci/feeds/
+      - run: cp ci/feeds/epss.csv ci/feeds/kev.json .
       - run: python ci/triage.py --fail-on critical --out triage-report.md
       - if: always()
         run: gh pr comment "$PR" --body-file triage-report.md --edit-last --create-if-none
@@ -282,8 +281,8 @@ jobs:
 run (https://cli.github.com/manual/gh_pr_comment), so the pull request carries
 exactly one live verdict.
 
-Refresh the EPSS and KEV feeds per run, or pin a dated snapshot for
-reproducibility. EPSS republishes daily (https://www.first.org/epss/data.html), so an
+Refresh the committed EPSS and KEV snapshots on a schedule; a dated
+snapshot keeps reruns reproducible. EPSS republishes daily (https://www.first.org/epss/data.html), so an
 unpinned rerun of the same commit can legitimately produce different priority
 buckets.
 

@@ -114,7 +114,7 @@ npx pact-broker publish ./pacts \
   --consumer-app-version=$(git rev-parse HEAD) \
   --branch=$(git rev-parse --abbrev-ref HEAD) \
   --broker-base-url=$PACT_BROKER_BASE_URL \
-  --broker-token=$PACT_BROKER_TOKEN
+  --broker-token=YOUR_PACT_BROKER_TOKEN
 ```
 
 The Broker stores ([overview][overview]):

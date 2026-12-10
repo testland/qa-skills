@@ -103,8 +103,7 @@ walking `suites[]` (recursing into nested `suites[]`), then
 
 The following panel JSON renders a time-series of per-test flake rate over
 a 14-day rolling window. Paste it into **Dashboard JSON model** (toolbar
-Export > Copy JSON) or POST it to the Grafana Dashboard HTTP API
-([Grafana Dashboard API][grafana-dash-api]).
+Export > Copy JSON).
 
 ```json
 {
@@ -167,8 +166,8 @@ Key fields per the [Grafana time-series panel docs][grafana-ts]:
 
 ## Step 4 - Configure Datadog CI Visibility (alternative)
 
-If your team uses Datadog, CI Visibility ingests test results natively via
-the `datadog-ci` CLI or SDK reporters. The built-in
+If your team already reports test results to Datadog CI Visibility, the
+built-in
 [CI Visibility - Tests dashboard][dd-ci-dash] tracks `Total Flaky Tests`
 (updated every 30 minutes per [Datadog flaky test docs][dd-flaky]).
 
@@ -280,11 +279,8 @@ psql postgres://localhost/qa_metrics \
   -f scripts/quarantine_candidates.sql \
   --csv > candidates-$(date +%F).csv
 
-# 3. Import the Grafana dashboard JSON
-curl -s -X POST http://grafana:3000/api/dashboards/import \
-  -H 'Content-Type: application/json' \
-  -u "$GRAFANA_USER:$GRAFANA_PASS" \
-  -d @dashboards/flakiness-overview.json
+# 3. Import dashboards/flakiness-overview.json once in Grafana
+#    (Dashboards > New > Import)
 ```
 
 After the first ingestion, the Grafana panel populates immediately for the

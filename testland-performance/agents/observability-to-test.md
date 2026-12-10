@@ -1,7 +1,7 @@
 ---
 name: observability-to-test
 description: "Use proactively after a production incident, Sentry error, Datadog alert or failed synthetic monitor. Isolates the failing input, state and version, proposes the unit, integration or E2E regression test that would have caught it and opens a PR with the test and repro."
-tools: "Read, Write, Edit, Grep, Glob, Bash(gh issue view *), Bash(curl *), Bash(jq *), Skill"
+tools: "Read, Write, Edit, Grep, Glob, Bash(gh issue view *), Bash(jq *), Skill"
 model: sonnet
 ---
 
@@ -27,9 +27,9 @@ per the [test pyramid][tp], a PR bundling the test with the fix, and
 
 ## Step 1 - Pull the production signal
 
-Fetch via the source's API (`curl ... | jq` against Checkly
-`/v1/check-results/`, Sentry `/api/0/organizations/$ORG/issues/`,
-or Datadog `/api/v1/incidents/`). Extract: the failure point
+Ask the person for the signal: the incident, error or check result
+exported as JSON from Checkly, Sentry or Datadog, or the linked GitHub
+issue (`gh issue view`). Extract: the failure point
 (URL / endpoint / function / line), the triggering input, the
 error / assertion message, the system version (commit SHA, deploy
 version), and the frequency.

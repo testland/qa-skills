@@ -14,8 +14,7 @@ list comes from ISO/IEC/IEEE 29119-3:2021 §6, augmented by ISTQB
 CTAL-TM's specification-based-testing additions.
 
 This skill is a **pure reference** consumed by
-`traceability-matrix-builder`, `tcm-case-management` (and its five
-per-vendor references), and the `test-case-quality-critic` agent.
+`traceability-matrix-builder` and the `test-case-quality-critic` agent.
 
 ## When to use
 
@@ -303,5 +302,4 @@ blob is now a complete, runnable, verifiable case.
   docs.qameta.io/allure-testops/integrations/rest-api/.
 - Qase Public API - developers.qase.io.
 - Sibling skills:
-  `traceability-matrix-builder`,
-  `tcm-case-management` (the five per-vendor schemas live in its references/).
+  `traceability-matrix-builder`.

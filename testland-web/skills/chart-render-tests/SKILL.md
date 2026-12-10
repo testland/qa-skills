@@ -20,8 +20,7 @@ depends on the rendering family, and each family gets one recipe:
 | Declarative spec | Vega, Vega-Lite | JSON Schema validation + compile test, before render | [references/vega.md](references/vega.md) |
 
 General UI-screen snapshots belong to the sibling skills
-(`playwright-snapshots`, `percy-visual-regression-testing`,
-`chromatic-visual-regression-testing`); this skill covers the
+(`playwright-snapshots`); this skill covers the
 chart-specific layers those miss - canvas pixel capture, SVG
 structure, and spec validity.
 

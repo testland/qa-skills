@@ -35,7 +35,7 @@ Per [ghz.sh/docs/install](https://ghz.sh/docs/install):
 brew install ghz
 
 # Go install
-go install github.com/bojand/ghz/cmd/ghz@latest
+go install github.com/bojand/ghz/cmd/ghz@v0.121.0
 ```
 
 Verify:

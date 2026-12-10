@@ -7,9 +7,7 @@ description: "Use when planning or auditing visual regression coverage: which st
 
 Reference catalog for **how** to design visual coverage. Pairs with the
 engine-specific skills
-(`percy-visual-regression-testing`,
-`chromatic-visual-regression-testing`,
-`playwright-snapshots`,
+(`playwright-snapshots`,
 `storybook-visual-regression-testing`) - those tell you the **how** of running baselines; this tells you
 **which** baselines and **where**.
 

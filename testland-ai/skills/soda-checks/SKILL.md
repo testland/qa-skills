@@ -1,6 +1,6 @@
 ---
 name: soda-checks
-description: "Use when warehouse data quality (Snowflake, BigQuery, Postgres, Redshift and others) should be checked with YAML-based SodaCL: writing checks, configuration.yml data sources, soda scan runs and CI gating on the exit code, with Soda Core or Soda Cloud."
+description: "Use when warehouse data quality (Snowflake, BigQuery, Postgres, Redshift and others) should be checked with YAML-based SodaCL: writing checks, configuration.yml data sources, soda scan runs and CI gating on the exit code, with Soda Core."
 ---
 
 # soda-checks
@@ -30,7 +30,6 @@ is Python-first) or compiling a dbt project.
 - A pipeline needs warehouse-side data quality with no programmatic
   glue: SQL warehouses (Snowflake, BigQuery, Postgres, Redshift) are
   first-class data sources.
-- A team uses Soda Cloud for cross-team observability of scan results.
 
 ## Authoring checks
 
@@ -97,8 +96,7 @@ the full grammar.
 
 ## Configuration
 
-`configuration.yml` defines one or more data sources and (optionally)
-Soda Cloud credentials. Use environment-variable substitution for
+`configuration.yml` defines one or more data sources. Use environment-variable substitution for
 secrets - Soda expands `${ ENV_VAR }` at scan time
 ([quick-start-dev][3]):
 
@@ -115,14 +113,7 @@ data_source warehouse:
   warehouse: compute_wh
   role: analyst
   schema: public
-
-soda_cloud:
-  host: cloud.us.soda.io
-  api_key_id: ${ SODA_CLOUD_API_KEY }
-  api_key_secret: ${ SODA_CLOUD_API_SECRET }
 ```
-
-The `soda_cloud:` block is optional - omit it for a fully local scan.
 
 ## Running
 
@@ -147,8 +138,7 @@ soda scan -d warehouse -c configuration.yml \
   checks/orders.yml checks/customers.yml checks/transactions.yml
 ```
 
-Each scan produces a checks pass/fail summary in stdout and (when
-`soda_cloud:` is configured) reports to Soda Cloud.
+Each scan produces a checks pass/fail summary in stdout.
 
 ## Parsing scan results
 

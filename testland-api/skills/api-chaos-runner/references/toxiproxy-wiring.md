@@ -10,7 +10,7 @@ Referenced from the api-chaos-runner skill's Step 3.
 # docker-compose.test.yml
 services:
   toxiproxy:
-    image: ghcr.io/shopify/toxiproxy:latest
+    image: ghcr.io/shopify/toxiproxy:2.13.0
     ports:
       - 8474:8474   # control API
       - 5432:5432   # proxied DB

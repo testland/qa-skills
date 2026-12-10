@@ -21,8 +21,7 @@ hand:
 | `prune` | Orphaned `.snap` files with no matching test (test deleted)      | List the orphans; remove them once the user confirms. |
 
 The agent **refuses to update** snapshots that don't match the PR's
-stated intent - same adversarial logic as
-[`visual-diff-classifier`](https://testland.io/plugins/qa-visual-regression/agents/visual-diff-classifier).
+stated intent - the same adversarial logic a visual-diff review applies.
 A wrong-but-consistent snapshot is worse than no snapshot.
 
 ## Mode 1 - Add
@@ -124,11 +123,9 @@ flake on the next run; the test should be amended:
 ## Hand-off targets
 
 - **Refused unrelated updates** → [`regression-bisector`](https://testland.io/plugins/qa-flake-triage/agents/regression-bisector).
-- **Visual (PNG) snapshots** → [`visual-diff-classifier`](https://testland.io/plugins/qa-visual-regression/agents/visual-diff-classifier)
-  + [`visual-baseline-curator`](https://testland.io/plugins/qa-visual-regression/agents/visual-baseline-curator).
+- **Visual (PNG) snapshots** → [`visual-baseline-gate`](https://testland.io/plugins/qa-visual-regression/skills/visual-baseline-gate).
 
 ## References
 
 - [`golden-file-conventions`](../skills/golden-file-conventions/SKILL.md) - the rules this agent enforces.
-- [`visual-diff-classifier`](https://testland.io/plugins/qa-visual-regression/agents/visual-diff-classifier) - PNG-snapshot equivalent (same intent-vs-diff logic).
 - [`regression-bisector`](https://testland.io/plugins/qa-flake-triage/agents/regression-bisector) - cascade investigator.

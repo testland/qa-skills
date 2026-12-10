@@ -1,7 +1,7 @@
 {
   "name": "testland-backend",
   "displayName": "Testland Backend",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Testing backend services: async jobs and queues (Kafka, RabbitMQ, SQS, Celery, Sidekiq, BullMQ), idempotency, caches and CDNs, database migrations, and feature flags and A/B experiments.",
   "author": {
     "name": "Testland",

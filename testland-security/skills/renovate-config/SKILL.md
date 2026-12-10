@@ -221,19 +221,9 @@ Two deployment modes:
 | Mend Renovate (free SaaS for OSS / paid for orgs) | Install GitHub App from mend.io/renovate; no self-hosting |
 | Self-hosted | Run `renovate` CLI in CI, scheduled via cron/scheduler |
 
-Self-hosted example (GitLab CI):
-
-```yaml
-renovate:
-  image: renovate/renovate
-  schedule:
-    - cron: "0 4 * * *"
-  variables:
-    RENOVATE_TOKEN: $RENOVATE_TOKEN
-    LOG_LEVEL: info
-  script:
-    - renovate
-```
+Self-hosting runs the `renovate` CLI with a token that can open PRs on
+every repository it manages; set it up from Renovate's self-hosting
+documentation.
 
 ## Anti-patterns
 

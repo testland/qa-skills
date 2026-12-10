@@ -312,7 +312,7 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
-          npx promptfoo@latest eval \
+          npx promptfoo@0.127.0 eval \
             --config promptfooconfig-regression.yaml \
             -o results/candidate.json
 

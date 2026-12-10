@@ -2,7 +2,7 @@
 
 Testing backend services: async jobs and queues (Kafka, RabbitMQ, SQS, Celery, Sidekiq, BullMQ), idempotency, caches and CDNs, database migrations, and feature flags and A/B experiments.
 
-21 skills and 6 agents, part of [Testland](https://testland.io).
+20 skills and 6 agents, part of [Testland](https://testland.io).
 
 ## Install
 
@@ -40,7 +40,6 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 | [sidekiq-tests](skills/sidekiq-tests/SKILL.md) | Use whenever Ruby Sidekiq workers need tests: the fake!, inline! and disable! testing modes, RSpec and Minitest helpers, clearing jobs between tests, and asser… |
 | [sqs-tests](skills/sqs-tests/SKILL.md) | Use whenever code that sends or receives AWS SQS messages needs tests: Standard vs FIFO semantics, visibility timeouts, dead-letter queues for poison messages… |
 | [cache-key-discriminator-audit](skills/cache-key-discriminator-audit/SKILL.md) | Use whenever a user saw another user's or tenant's data, or a per-user response goes through a shared cache, Redis or a CDN, or a cache key is designed or chan… |
-| [cdn-cache-purge-tests](skills/cdn-cache-purge-tests/SKILL.md) | Use when CDN or browser caching needs tests: purges and invalidations on Cloudflare, Fastly (surrogate keys) and CloudFront, end-to-end write, purge and fresh-… |
 | [redis-cache-tests](skills/redis-cache-tests/SKILL.md) | Use when Redis is the app's cache and its behavior needs tests, or when choosing a cache invalidation strategy: TTLs, cache-aside write and invalidate, evictio… |
 | [varnish-test-vtc-syntax](skills/varnish-test-vtc-syntax/SKILL.md) | Use when a Varnish caching layer or VCL change needs tests: varnishtest VTC files with server, client and varnish blocks, grace and saint modes, PURGE handlers… |
 | [atlas-migrations](skills/atlas-migrations/SKILL.md) | Use for any question or task about Atlas or declarative, Terraform-style database schema management, including how it compares with Flyway and Liquibase: Atlas… |

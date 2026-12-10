@@ -1,8 +1,8 @@
 {
   "name": "testland-web",
   "displayName": "Testland Web",
-  "version": "1.3.2",
-  "description": "Testing web front ends: browser end-to-end tests (Playwright, Cypress, Selenium, WebdriverIO), cloud browser grids, visual regression, PDF and print output, and browser extensions.",
+  "version": "1.4.0",
+  "description": "Testing web front ends: browser end-to-end tests (Playwright, Cypress, Selenium, WebdriverIO), Selenium Grid, visual regression, PDF and print output, and browser extensions.",
   "author": {
     "name": "Testland",
     "url": "https://testland.io/"

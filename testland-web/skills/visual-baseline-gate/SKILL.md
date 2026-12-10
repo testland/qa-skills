@@ -152,8 +152,7 @@ Applying the decision rule in CI means turning the per-diff judgements into
 binding output files the pipeline acts on:
 
 1. **Fail closed on a missing classifier run.** Read
-   `visual-classifications.json` (written by the classification step, e.g.
-   `visual-diff-classifier`). If the file is absent or empty, emit `BLOCK`
+   `visual-classifications.json` (written by the classification step). If the file is absent or empty, emit `BLOCK`
    with reason `classifier-output-missing` and stop - a missing classifier
    run is itself a gate failure. Do not attempt to reconstruct
    classifications.
@@ -224,8 +223,6 @@ output are in
 
 ## References
 
-- `percy-visual-regression-testing`
-- `chromatic-visual-regression-testing`
 - `playwright-snapshots`
 - `storybook-visual-regression-testing`
 - `visual-baseline-conventions` - the conventions this gate enforces.

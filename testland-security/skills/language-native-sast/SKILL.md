@@ -51,7 +51,7 @@ versions, caches, and updates like any other dev dependency:
 
 ```bash
 pip install bandit[toml]                        # Python
-go install github.com/securego/gosec/v2/cmd/gosec@latest   # Go
+go install github.com/securego/gosec/v2/cmd/gosec@v2.30.0  # Go
 npm install --save-dev eslint-plugin-security eslint-plugin-no-unsanitized  # JS/TS
 # Apex: PMD zip / Docker image (Java 8+) - see references/pmd-apex.md
 ```
@@ -193,6 +193,6 @@ for the triager + SARIF for Code Scanning) are in
   pair: 14+2 rule tables, SARIF formatter, CI workflow
 - [references/pmd-apex.md](references/pmd-apex.md) - PMD Apex: 10-rule
   security category, custom rulesets, incremental cache
-- `semgrep-rules`, `codeql-queries`, `sonarqube-rules` - deeper /
+- `semgrep-rules`, `codeql-queries` - deeper /
   cross-language SAST siblings
 - `multi-tool-finding-triage` - cross-scanner dedupe + waiver gate

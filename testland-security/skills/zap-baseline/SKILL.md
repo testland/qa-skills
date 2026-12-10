@@ -99,8 +99,8 @@ OAuth/bearer handling - is walked end to end in
 
 ```bash
 docker run -v $(pwd):/zap/wrk/:rw \
-  -e ZAP_AUTH_USERNAME=$USER \
-  -e ZAP_AUTH_PASSWORD=$PASS \
+  -e ZAP_AUTH_USERNAME=YOUR_TEST_USER \
+  -e ZAP_AUTH_PASSWORD=YOUR_TEST_PASSWORD \
   -t ghcr.io/zaproxy/zaproxy:stable \
   zap-baseline.py -t https://app.example.com -n /zap/wrk/context.xml -J report.json
 ```

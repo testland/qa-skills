@@ -172,5 +172,5 @@ references so this file stays a decision surface:
 - Cache stampede: [stampede.md](stampede.md).
 - Cross-tenant leaks via cache:
   `cross-tenant-data-leak-tests`.
-- Used by: the main skill, `cdn-cache-purge-tests`,
+- Used by: the main skill and
   `varnish-test-vtc-syntax`.

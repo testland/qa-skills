@@ -78,9 +78,8 @@ export default {
 ```
 
 A story with multiple viewports produces one snapshot per viewport in the
-same Chromatic build. Pair with TurboSnap (`--only-changed`, see
-`chromatic-visual-regression-testing`) so a per-PR breakpoint matrix doesn't
-blow up snapshot quota.
+same Chromatic build. Pair with TurboSnap (`--only-changed`) so a per-PR
+breakpoint matrix doesn't blow up snapshot quota.
 
 ## Percy pattern
 

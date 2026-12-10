@@ -216,9 +216,10 @@ jobs:
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
       - run: flutter test --coverage
-      - uses: codecov/codecov-action@v5
+      - uses: actions/upload-artifact@v7
         with:
-          files: coverage/lcov.info
+          name: coverage
+          path: coverage/lcov.info
 
   integration-android:
     runs-on: ubuntu-latest

@@ -172,10 +172,11 @@ jobs:
         uses: mikepenz/action-junit-report@v4
         with:
           report_paths: 'build/artifacts/test/*.xml'
-      - name: Publish coverage
-        uses: codecov/codecov-action@v5
+      - name: Keep the coverage report
+        uses: actions/upload-artifact@v7
         with:
-          files: build/artifacts/gcov/GcovCoverageCobertura.xml
+          name: coverage
+          path: build/artifacts/gcov/GcovCoverageCobertura.xml
 ```
 
 For a cross-compile path (host build for CI, ARM build for

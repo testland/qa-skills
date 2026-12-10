@@ -136,8 +136,8 @@ export const mochaGlobalTeardown = async () => { /* tear down */ };
 - run: npx mocha --reporter mocha-junit-reporter --reporter-option mochaFile=./test-results/junit.xml
 # Or with coverage:
 - run: npx c8 --reporter lcov mocha
-- uses: codecov/codecov-action@v4
-  with: { files: ./coverage/lcov.info }
+- uses: actions/upload-artifact@v7
+  with: { name: coverage, path: ./coverage/lcov.info }
 ```
 
 `mocha-junit-reporter` emits JUnit XML for `junit-xml-analysis`

@@ -281,10 +281,11 @@ defaults instead).
 - name: Per-file gate
   run: python scripts/per_file_gate.py
 
-- name: Upload to dashboard
-  uses: codecov/codecov-action@v5
+- name: Keep the coverage report
+  uses: actions/upload-artifact@v7
   with:
-    files: coverage.lcov
+    name: coverage
+    path: coverage.lcov
 
 - name: Save baseline (main only)
   if: github.ref == 'refs/heads/main'

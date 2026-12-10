@@ -197,6 +197,4 @@ Wire to Grafana for dashboards.
   + ChaosEngine + ChaosHub + probes, Prometheus metrics export.
 - `chaos-mesh` - sibling K8s-native
   alternative.
-- [gremlin.md](gremlin.md) - commercial
-  multi-platform alternative.
 - The host `chaos-experiment-author` SKILL.md - methodology this tool implements.

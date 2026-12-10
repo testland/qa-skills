@@ -10,8 +10,7 @@ description: "Use when deciding which browsers, OS versions and devices to test:
 A real browser matrix tiers browsers by traffic share, regulatory requirement, and team budget, then runs each tier at its own cadence - not "test on everything".
 
 This skill is a **pure reference** consumed by the sibling execution
-skills: `cloud-grid-e2e` (BrowserStack / Sauce Labs / LambdaTest),
-the self-hosted `selenium-grid-4-runner`, and `playwright-testing`
+skills: the self-hosted `selenium-grid-4-runner` and `playwright-testing`
 browser projects (bundled engines; references/browser-matrix.md).
 Capping the matrix and publishing the support statement is covered in
 [references/compatibility-budget.md](references/compatibility-budget.md).
@@ -220,5 +219,4 @@ flag own-analytics data older than 90 days as stale telemetry.
   and [references/compatibility-budget-tiers.md](references/compatibility-budget-tiers.md).
 - Sibling execution skills:
   `playwright-testing` (bundled engines; references/browser-matrix.md),
-  `selenium-grid-4-runner`,
-  `cloud-grid-e2e` (BrowserStack / Sauce Labs / LambdaTest).
+  `selenium-grid-4-runner`.

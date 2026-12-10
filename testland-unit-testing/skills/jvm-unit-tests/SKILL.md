@@ -250,8 +250,8 @@ Gradle + GitHub Actions:
 
 ```yaml
 - run: ./gradlew test jacocoTestReport
-- uses: codecov/codecov-action@v7
-  with: { files: ./build/reports/jacoco/test/jacocoTestReport.xml }
+- uses: actions/upload-artifact@v7
+  with: { name: coverage, path: ./build/reports/jacoco/test/jacocoTestReport.xml }
 ```
 
 Surefire (Maven) emits JUnit XML for `junit-xml-analysis`

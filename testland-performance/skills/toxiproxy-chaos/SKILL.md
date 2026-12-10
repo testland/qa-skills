@@ -34,10 +34,10 @@ For test-suite integration, see
 
 ```bash
 # Pull the official image
-docker pull ghcr.io/shopify/toxiproxy:latest
+docker pull ghcr.io/shopify/toxiproxy:2.13.0
 
 # Run as a daemon
-docker run --rm -p 8474:8474 -p 5432:5432 ghcr.io/shopify/toxiproxy:latest
+docker run --rm -p 8474:8474 -p 5432:5432 ghcr.io/shopify/toxiproxy:2.13.0
 
 # Or natively (Linux):
 brew install toxiproxy   # macOS
@@ -141,7 +141,7 @@ clean.
 # docker-compose.test.yml
 services:
   toxiproxy:
-    image: ghcr.io/shopify/toxiproxy:latest
+    image: ghcr.io/shopify/toxiproxy:2.13.0
     ports:
       - 8474:8474        # control
       - 5432:5432        # proxied DB

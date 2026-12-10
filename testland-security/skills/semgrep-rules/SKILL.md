@@ -106,7 +106,7 @@ positives) ([sg-test][sg-test]):
 jwt.sign(payload, "s3cr3t");
 
 // ok: hardcoded-jwt-secret
-jwt.sign(payload, process.env.JWT_SECRET);
+jwt.sign(payload, config.jwtSecret);
 ```
 
 ```bash
@@ -145,10 +145,7 @@ jobs:
         with: { sarif_file: semgrep.sarif }
 ```
 
-With a Semgrep AppSec Platform token, `semgrep ci` runs the rules
-configured there, takes the same `--baseline-commit`, and fails on
-findings by default; it does not accept `--config` ([sg-cli][sg-cli]).
-There is no `--baseline-ref` flag.
+There is no `--baseline-ref` flag ([sg-cli][sg-cli]).
 
 
 ## Step 5 - False-positive triage (MANDATORY)
@@ -214,6 +211,5 @@ table are in [references/cli-reference.md](references/cli-reference.md).
 - [sg-cli][sg-cli] - full CLI reference, exit codes, all flags
 - semgrep.dev/docs/writing-rules/rule-syntax - custom rules
 - semgrep.dev/docs/semgrep-ci/overview - CI integration
-- `sonarqube-rules`,
-  `codeql-queries`,
+- `codeql-queries`,
   `language-native-sast` - sister scanners

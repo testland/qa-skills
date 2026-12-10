@@ -298,5 +298,4 @@ jobs:
   `cross-tenant-data-leak-tests`
   Test 10.
 - Sibling tools:
-  `cdn-cache-purge-tests`,
   `varnish-test-vtc-syntax`.

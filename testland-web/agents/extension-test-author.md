@@ -1,7 +1,7 @@
 ---
 name: extension-test-author
 description: "Use proactively whenever a browser extension needs a test for its background service worker, content scripts, popup or options page, messaging or storage. Detects Manifest V2 or V3 and the target browser and writes one Playwright spec per behavior."
-tools: "Read, Write, Edit, Grep, Glob, Bash(npx playwright test *), Bash(web-ext *), Skill"
+tools: "Read, Write, Edit, Grep, Glob, Bash(npx playwright test *), Bash(web-ext lint *), Bash(web-ext run *), Bash(web-ext build *), Skill"
 model: inherit
 ---
 

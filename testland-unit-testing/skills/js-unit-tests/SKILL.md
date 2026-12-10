@@ -241,8 +241,8 @@ CI must run single-pass:
 - run: npx jest --ci --coverage --maxWorkers=2 --reporters=default --reporters=jest-junit
 # or
 - run: npx vitest run --coverage --reporter=verbose --reporter=junit --outputFile=junit.xml
-- uses: codecov/codecov-action@v4
-  with: { files: ./coverage/lcov.info }
+- uses: actions/upload-artifact@v7
+  with: { name: coverage, path: ./coverage/lcov.info }
 ```
 
 - Jest `--ci` fails on missing snapshots instead of writing them and

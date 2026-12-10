@@ -113,9 +113,8 @@ Python tolerates higher CCN than C).
 ## Limitations
 
 - Lizard's CCN counts decision points (if/else/case/&&/\|\|/?:); doesn't
-  reflect cognitive complexity (nesting depth weight). Use SonarQube /
-  `sonarqube-maintainability-gate` for cognitive
-  complexity if needed.
+  reflect cognitive complexity (nesting depth weight). Use a tool that
+  reports cognitive complexity if needed.
 - No per-class metrics for OO code beyond per-method.
 
 ## References

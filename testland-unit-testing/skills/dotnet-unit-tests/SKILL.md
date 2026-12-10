@@ -176,8 +176,8 @@ public class TestsWithOutput {
 ```yaml
 - run: dotnet test --logger "trx;LogFileName=test-results.trx" \
     --collect:"XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
-- uses: codecov/codecov-action@v4
-  with: { files: ./coverage/coverage.opencover.xml }
+- uses: actions/upload-artifact@v7
+  with: { name: coverage, path: ./coverage/coverage.opencover.xml }
 ```
 
 The same `dotnet test --logger trx --collect` shape works for NUnit and

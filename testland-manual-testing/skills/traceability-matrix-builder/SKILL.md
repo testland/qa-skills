@@ -49,9 +49,8 @@ def get_requirements_jira(project_key):
     ]
 ```
 
-For Linear / GitHub Issues use the corresponding platform reference in
-`bug-tracker-workflow` (qa-defect-management plugin) adapted for
-requirement-type issues rather than bugs.
+For Linear or GitHub Issues, read the same three fields from their
+issue export.
 
 ## Step 2 - Extract cases + refs
 
@@ -62,7 +61,7 @@ references stored in the `refs` / link / tags field:
 # Per platform
 def get_cases_testrail(project_id):
     cases = []
-    # Per tcm-case-management list_cases pattern (references/testrail.md)
+    # list_testrail_cases: the case export or client the team already uses
     for case in list_testrail_cases(project_id):
         refs = case.get("refs", "").split(",") if case.get("refs") else []
         cases.append({"id": f"C{case['id']}", "title": case["title"],

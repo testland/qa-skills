@@ -34,7 +34,7 @@ npm install -g promptfoo
 # or
 brew install promptfoo
 # or one-off
-npx promptfoo@latest
+npx promptfoo@0.127.0
 ```
 
 Per [pf-gh][pf-gh]: "Node.js 20.20+ or 22.22+ is required for npm
