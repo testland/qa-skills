@@ -57,7 +57,7 @@ license blocks use them.
 
 Work the numbered Steps in order: generate the BOM (Steps 1-2), add a
 VEX-style `analysis` record per triaged finding (Steps 3, 5), validate
-against the schema (Step 4), then sign + attest in CI (Step 6). Pin the
+against the schema (Step 4), then keep it as a CI artifact (Step 6). Pin the
 `specVersion` your consumer agreed; bump `version` on each re-issue.
 For an SPDX consumer, follow [spdx.md](spdx.md)
 instead.
@@ -199,8 +199,9 @@ jobs:
           output-file: sbom.cyclonedx.json
       # Validate
       - run: cyclonedx validate --input-file sbom.cyclonedx.json --input-version v1_6
-      # Sign + attest
-      - run: cosign attest --predicate sbom.cyclonedx.json --type cyclonedx my-image:1.0
+      # Keep the SBOM with the build
+      - uses: actions/upload-artifact@v4
+        with: { name: sbom, path: sbom.cyclonedx.json }
 ```
 
 ## Worked example
@@ -220,10 +221,9 @@ customer. The team:
    `justification: "vulnerable_code_not_in_execute_path"` (Step 3).
 3. Validates:
    `cyclonedx validate --input-file sbom.cyclonedx.json --input-version v1_6` - passes.
-4. Attests to the image:
-   `cosign attest --predicate sbom.cyclonedx.json --type cyclonedx my-image:1.0`.
+4. Keeps `sbom.cyclonedx.json` with the build as a CI artifact.
 
-Result: a schema-valid, attested CycloneDX 1.6 BOM whose embedded VEX
+Result: a schema-valid CycloneDX 1.6 BOM whose embedded VEX
 lets the customer drop the lodash finding without re-doing
 reachability analysis.
 

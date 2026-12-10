@@ -1,8 +1,8 @@
 {
   "name": "testland-security",
   "displayName": "Testland Security",
-  "version": "1.1.2",
-  "description": "Security testing: SAST (CodeQL, Semgrep, SonarQube), DAST (ZAP, Nuclei), dependency, secret and container scanning, SBOMs and VEX, CVE reachability and triage, and coverage-guided fuzzing.",
+  "version": "1.2.0",
+  "description": "Security testing: SAST (CodeQL, Semgrep, SonarQube), DAST (ZAP), dependency, secret and container scanning, SBOMs and VEX, CVE reachability and triage, and coverage-guided fuzzing.",
   "author": {
     "name": "Testland",
     "url": "https://testland.io/"

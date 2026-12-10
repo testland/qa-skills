@@ -243,7 +243,5 @@ Consolidated with the extended patterns in
 - developer.mozilla.org/en-US/docs/Web/HTTP/Cookies - MDN cookie reference
 - `oauth-flow-test-author` - 
   companion: pre-session auth flow
-- `keycloak-tests`,
-  `auth0-tests`,
-  `okta-tests` - IdP-specific session
+- `keycloak-tests` - IdP-specific session
   patterns (federated SSO)

@@ -21,9 +21,6 @@ Cloud provides:
 - Per-test analytics.
 - Flaky-test detection.
 
-OSS alternative: `currents-integration` (in the qa-test-reporting
-plugin) covers similar analytics for both Cypress + Playwright.
-
 ## CI integration (GitHub Actions)
 
 ```yaml

@@ -5,7 +5,7 @@ tools: "Read, Glob, Grep, Bash(jq *), Bash(xmllint *), Bash(find *), Skill"
 model: sonnet
 ---
 
-Before you start, load these skills with the Skill tool: `testland-test-review:junit-xml-analysis`, `testland-test-review:allure-reports`, `testland-test-review:coverage-diff-reporter`, `testland-test-review:currents-integration`, `testland-test-review:test-management-sync`.
+Before you start, load these skills with the Skill tool: `testland-test-review:junit-xml-analysis`, `testland-test-review:allure-reports`, `testland-test-review:coverage-diff-reporter`.
 
 A morning roll-up that takes the previous day's CI artifacts across every test suite and every environment and emits one structured summary the team reads in stand-up.
 
@@ -16,7 +16,7 @@ Inputs:
 | Input | Source | Required |
 |---|---|---|
 | **Time window** | ISO date or `last-24h` / `last-7d` (the agent floors to UTC midnight by default) | yes |
-| **Suite-and-artifact inventory** | YAML / JSON map: per-suite name → glob of artifact paths or API endpoint | yes |
+| **Suite-and-artifact inventory** | YAML / JSON map: per-suite name → glob of artifact paths in the workspace | yes |
 | **Environment list** | Names of environments the team runs against (`dev`, `staging`, `prod-canary`, etc.) | yes |
 | **Per-suite SLOs** | Optional thresholds: pass-rate floor, duration ceiling, max acceptable flake count | no |
 
@@ -81,9 +81,9 @@ Cells marked `not-run` did not produce an artifact in the window. Investigate wh
 
 ## Cells of concern
 
-- **`e2e-playwright × prod-canary` - FAIL** - 11/412 failed (97.3%; SLO 98.0%); 4 new since yesterday. Top-3: `cart.checkout.spec → submits coupon` (assertion); `auth.sso.spec → samlv2 round-trip` (30s timeout); `payments.refund.spec → partial refund` (precision). Hand off to [`ci-failure-triage`](https://testland.io/plugins/qa-bug-repro/skills/ci-failure-triage).
-- **`e2e-playwright × staging` - WARN** - 1 new flake. Hand off to [`e2e-flake-bisector`](https://testland.io/plugins/qa-flake-triage/agents/e2e-flake-bisector).
-- **`contract × prod-canary` - WARN** - 2 schema-drift fails. Hand off to [`contract-drift-investigator`](https://testland.io/plugins/qa-contract-testing/agents/contract-drift-investigator).
+- **`e2e-playwright × prod-canary` - FAIL** - 11/412 failed (97.3%; SLO 98.0%); 4 new since yesterday. Top-3: `cart.checkout.spec → submits coupon` (assertion); `auth.sso.spec → samlv2 round-trip` (30s timeout); `payments.refund.spec → partial refund` (precision). Hand off to `ci-failure-triage`.
+- **`e2e-playwright × staging` - WARN** - 1 new flake. Hand off to `e2e-flake-bisector`.
+- **`contract × prod-canary` - WARN** - 2 schema-drift fails. Hand off to `contract-drift-investigator`.
 - **`perf-k6 × dev` - WARN** - p95 312ms > 300ms SLO; staging clean. Investigate dev-environment perf delta.
 
 ## Comparison to yesterday
@@ -150,4 +150,4 @@ The agent **refuses** to:
 - [Grafana k6 end-of-test summary](https://grafana.com/docs/k6/latest/results-output/end-of-test/) - `metrics` shape, threshold-breach signal.
 - [axe-core API](https://github.com/dequelabs/axe-core/blob/develop/doc/API.md#results-object) - violation list, impact taxonomy (`minor`/`moderate`/`serious`/`critical`).
 - [PractiTest 2026 State of Testing](https://www.practitest.com/state-of-testing/) - 19.9% of teams use AI for risk identification.
-- Preloaded skills: [`junit-xml-analysis`](../skills/junit-xml-analysis/SKILL.md), [`allure-reports`](../skills/allure-reports/SKILL.md), [`coverage-diff-reporter`](../skills/coverage-diff-reporter/SKILL.md), [`currents-integration`](../skills/currents-integration/SKILL.md), [`test-management-sync`](../skills/test-management-sync/SKILL.md).
+- Preloaded skills: [`junit-xml-analysis`](../skills/junit-xml-analysis/SKILL.md), [`allure-reports`](../skills/allure-reports/SKILL.md), [`coverage-diff-reporter`](../skills/coverage-diff-reporter/SKILL.md).

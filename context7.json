@@ -3,7 +3,7 @@
   "url": "https://context7.com/testland/qa-skills",
   "public_key": "pk_dJjFnwYHn9sw4sY7ScCG8",
   "projectTitle": "Testland QA Skills",
-  "description": "Software testing and QA skills for Claude: 324 skills and 72 agents in 18 Claude Code plugins (packs), installed from the testland-qa-skills marketplace. Each skill covers one testing tool or technique; the install commands inside a skill set up that tool, not the packs.",
+  "description": "Software testing and QA skills for Claude: 314 skills and 72 agents in 18 Claude Code plugins (packs), installed from the testland-qa-skills marketplace. Each skill covers one testing tool or technique; the install commands inside a skill set up that tool, not the packs.",
   "rules": [
     "To install the packs in Claude Code, run `/plugin marketplace add testland/qa-skills`, then `/plugin install <pack>@testland-qa-skills` for each pack, e.g. `/plugin install testland-essentials@testland-qa-skills`.",
     "In the Claude apps, add the marketplace testland/qa-skills under Customize > Plugins, then install the packs you need.",

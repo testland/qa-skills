@@ -342,8 +342,7 @@ the test.
 
 ## Step 11 - Cypress Cloud + CI
 
-Recording and parallel runs go through Cypress Cloud (paid; OSS
-alternative `currents-integration` in the qa-test-reporting plugin),
+Recording and parallel runs go through Cypress Cloud (paid),
 and the GitHub Actions job wires `cypress-io/github-action` +
 screenshot artifacts on failure. Commands and the full workflow YAML:
 [references/ci-and-cloud.md](references/ci-and-cloud.md).
@@ -408,8 +407,8 @@ flake disappears because every wait is now assertion-driven.
   same-tab; multi-tab support added later but with caveats.
 - **No native mobile.** Mobile via emulation only; for native, see
   `appium-testing` (in the qa-mobile plugin).
-- **Cypress Cloud is paid.** OSS-budget teams use
-  `currents-integration`.
+- **Cypress Cloud is paid.** Without it, the CI job's screenshot
+  artifacts are the run record.
 
 ## References
 
@@ -433,4 +432,3 @@ flake disappears because every wait is now assertion-driven.
   `selenium-testing`,
   `webdriverio-testing` - 
   alternative E2E frameworks.
-- `currents-integration` - OSS analytics alternative to Cypress Cloud.

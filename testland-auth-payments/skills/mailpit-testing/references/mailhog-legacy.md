@@ -38,7 +38,7 @@ Per [mh-gh][mh-gh]:
 
 ```bash
 # Go install
-go install github.com/mailhog/MailHog@latest
+go install github.com/mailhog/MailHog@v1.0.1
 ```
 
 Docker:
@@ -48,7 +48,7 @@ docker run -d \
   --name mailhog \
   -p 1025:1025 \
   -p 8025:8025 \
-  mailhog/mailhog
+  mailhog/mailhog:v1.0.1
 ```
 
 ## Default ports
@@ -136,7 +136,7 @@ For new test work needing chaos, prefer Mailpit's Chaos mode
 ```yaml
 services:
   mailhog:
-    image: mailhog/mailhog
+    image: mailhog/mailhog:v1.0.1
     ports: [1025:1025, 8025:8025]
 
 steps:

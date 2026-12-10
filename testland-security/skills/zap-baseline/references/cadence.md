@@ -2,8 +2,8 @@
 
 Companion reference for `zap-baseline`. Consult when a team adopts DAST from
 scratch, restructures scan cadence, or is drowning in findings with no triage
-discipline. Layers ZAP passive baseline and active scanning (ZAP full scan +
-nuclei templates) across PR / nightly windows, with a baseline ratchet so
+discipline. Layers ZAP passive baseline and active scanning (ZAP full scan)
+across PR / nightly windows, with a baseline ratchet so
 pre-existing findings do not block PRs.
 
 ## Step 1 - Layer the scans by intrusiveness
@@ -11,12 +11,10 @@ pre-existing findings do not block PRs.
 | Layer | Scan type | Cadence | Target | Risk |
 |---|---|---|---|---|
 | 1 | Passive baseline (ZAP baseline) | Per-PR (blocking) | Staging | Safe - passive only |
-| 2 | Active scan (ZAP full scan + nuclei templates) | Nightly | Staging | Active probes - pollute staging data |
+| 2 | Active scan (ZAP full scan) | Nightly | Staging | Active probes - pollute staging data |
 
 The PR-blocking layer is intentionally narrow - only fail on findings that
-didn't exist before. That requires the baseline ratchet (Step 2). Nuclei
-(`nuclei-dast` skill) complements the nightly ZAP full scan with
-template-driven checks; its JSONL output feeds the same aggregation layer.
+didn't exist before. That requires the baseline ratchet (Step 2).
 
 ## Step 2 - Baseline-finding ratchet
 
@@ -79,7 +77,7 @@ Two workflows implement the layering:
 | Workflow file | Trigger | Job |
 |---|---|---|
 | `.github/workflows/dast.yml` | `pull_request` | ZAP baseline + `dast-pr-gate.py` (Step 2) |
-| `.github/workflows/dast-nightly.yml` | `cron: 0 2 * * *` | ZAP full scan + nuclei template scan |
+| `.github/workflows/dast-nightly.yml` | `cron: 0 2 * * *` | ZAP full scan |
 
 ```yaml
 # .github/workflows/dast.yml - PR-blocking baseline
@@ -116,19 +114,7 @@ jobs:
           target: ${{ secrets.STAGING_URL }}
       - uses: actions/upload-artifact@v4
         with: { name: zap-full-report, path: report_html.html }
-
-  nuclei:
-    name: DAST template scan (nuclei)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - run: |
-          nuclei -u ${{ secrets.STAGING_URL }} -jsonl -o nuclei.jsonl
-      - uses: actions/upload-artifact@v4
-        with: { name: nuclei-report, path: nuclei.jsonl }
 ```
-
-Nuclei flag details are in the `nuclei-dast` skill.
 
 ## Step 5 - Per-finding triage workflow
 
@@ -162,13 +148,13 @@ flows ([auth.md](auth.md)), JS-heavy SPAs, route-discovery gaps.
 
 ## Step 7 - Aggregate cross-tool findings
 
-Once both tools run, aggregate each tool's output:
+Once ZAP runs alongside the other scanners (SAST, SCA, secrets), aggregate
+each tool's output:
 
 ```bash
 zap-baseline.py -t $URL -J zap.json
-nuclei -u $URL -jsonl -o nuclei.jsonl
 
-# Aggregate both + emit unified verdict
+# Aggregate with the other scanners' reports + emit unified verdict
 ```
 
 The aggregation layer (the `security-finding-triager` agent +
@@ -183,12 +169,12 @@ normalization, and waiver enforcement.
 | Skip baseline ratchet | Legacy findings block every PR | Baseline + diff (Step 2) |
 | Ignore coverage measurement | Missing endpoints unscanned silently | Step 6 weekly check |
 | One scan per app, never re-baseline | Baseline grows stale; misses regressions in old code | Quarterly re-baseline + waiver review |
-| Run ZAP + nuclei without dedup | Same finding shows twice | Aggregate via triager (Step 7) |
+| Run ZAP and other scanners without dedup | Same finding shows twice | Aggregate via triager (Step 7) |
 
 ## End-to-end cadence checklist
 
 1. ZAP baseline runs PR-blocking against staging (Step 4)
-2. ZAP full scan + nuclei run nightly against staging (Step 4)
+2. ZAP full scan runs nightly against staging (Step 4)
 3. Baseline ratchet active for legacy apps (Step 2)
 4. Per-tool dedup applied (Step 3)
 5. Cross-tool dedup via triager (Step 7)
@@ -208,4 +194,3 @@ normalization, and waiver enforcement.
 
 - OWASP WSTG - owasp.org/www-project-web-security-testing-guide
 - OWASP DSOMM (DevSecOps Maturity Model) for cadence guidance
-- `nuclei-dast` - nuclei flags + CI integration

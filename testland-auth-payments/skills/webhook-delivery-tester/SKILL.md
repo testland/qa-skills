@@ -366,7 +366,6 @@ For receiver:
 - stripe.com/docs/webhooks - Stripe webhooks reference (de-facto standard for many patterns)
 - docs.github.com/en/webhooks - GitHub webhooks reference
 - `idempotency-test-author` - companion: receivers must be idempotent (cross-plugin)
-- `mailpit-testing` (email flows in its references),
-  `sms-test-author` - sister channels
-  (bounce/complaint webhooks + STOP-keyword webhooks reuse these
+- `mailpit-testing` (email flows in its references) - sister channel
+  (bounce/complaint webhooks reuse these
   patterns)

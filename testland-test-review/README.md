@@ -2,7 +2,7 @@
 
 Reviewing test code and reporting on test runs: test conventions and test code review, test framework architecture audits, suite health, coverage analysis (JaCoCo, LCOV, coverage.py), JUnit XML and Allure reports, and test run summaries.
 
-17 skills and 6 agents, part of [Testland](https://testland.io).
+15 skills and 6 agents, part of [Testland](https://testland.io).
 
 ## Install
 
@@ -45,12 +45,10 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 | [allure-reports](skills/allure-reports/SKILL.md) | Use when a team wants richer test reports than JUnit XML: steps, attachments, per-test history, retries and severity or feature labels. |
 | [coverage-diff-reporter](skills/coverage-diff-reporter/SKILL.md) | Use when a pull request needs readable coverage feedback rather than one total. |
 | [coverage-py-analysis](skills/coverage-py-analysis/SKILL.md) | Use for any question or task about Python code coverage with pytest or unittest, including quick how-to questions, a CI gate on a minimum, and coverage that dr… |
-| [currents-integration](skills/currents-integration/SKILL.md) | Use for any question about seeing Playwright flakiness, slowest tests or pass-rate trends across CI runs, or which tool tracks them. |
 | [jacoco-analysis](skills/jacoco-analysis/SKILL.md) | Use for any question or task about Java, Kotlin, Scala or Groovy code coverage on Gradle or Maven, including a build that should fail below a minimum or a cove… |
 | [junit-xml-analysis](skills/junit-xml-analysis/SKILL.md) | Explains CI test numbers that disagree with what the suite actually did - a 'slowest tests' list dominated by the wrong suite, a release gate or dashboard read… |
 | [lcov-analysis](skills/lcov-analysis/SKILL.md) | Use for any question or task about LCOV .info or Cobertura XML coverage files, including reading one or finding which files fail a line gate. |
 | [test-coverage-targeter](skills/test-coverage-targeter/SKILL.md) | Use when a team can write only a handful of new tests and must pick which uncovered code matters most, or when some modules lose coverage while the total looks… |
-| [test-management-sync](skills/test-management-sync/SKILL.md) | Use when CI test results must flow into TestRail, Xray for Jira or Zephyr Scale without manual copying. |
 | [test-run-summary-author](skills/test-run-summary-author/SKILL.md) | Use whenever someone asks to write a test-run summary, release test status or Slack post from test results, even from a few numbers: pass, fail and skip counts… |
 
 ## Agents

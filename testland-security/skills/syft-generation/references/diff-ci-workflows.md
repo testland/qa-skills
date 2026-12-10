@@ -45,9 +45,8 @@ jobs:
       - name: Generate current SBOM
         run: syft myapp:production -o cyclonedx-json=sbom-current.json
 
-      - name: Download last known-good SBOM
-        run: |
-          aws s3 cp s3://sbom-store/sbom-last-good.json sbom-baseline.json
+      - name: Read last known-good SBOM
+        run: cp .sbom/last-good.json sbom-baseline.json   # committed baseline
 
       - name: Diff
         run: |
@@ -65,12 +64,8 @@ jobs:
             # Pipe to Slack/PagerDuty/JIRA as needed
             exit 1
           fi
-
-      - name: Rotate known-good on clean diff
-        if: success()
-        run: aws s3 cp sbom-current.json s3://sbom-store/sbom-last-good.json
 ```
 
-The "rotate known-good on clean diff" step ensures the baseline advances only
-when the image passes the gate, catching regressions introduced in a later
-build.
+When a change to the image is intended, update `.sbom/last-good.json` in a
+reviewed pull request, so the baseline advances only after a person accepts
+the new inventory.

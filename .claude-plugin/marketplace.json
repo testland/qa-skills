@@ -12,13 +12,13 @@
       "name": "testland-essentials",
       "source": "./testland-essentials",
       "description": "Core QA workflow for any team: test strategy and risk-based planning, test effort estimates, the test pyramid and smoke suites, definition of done, release readiness, post-mortems, and flaky-test triage.",
-      "version": "1.1.2"
+      "version": "1.1.3"
     },
     {
       "name": "testland-test-review",
       "source": "./testland-test-review",
       "description": "Reviewing test code and reporting on test runs: test conventions and test code review, test framework architecture audits, suite health, coverage analysis (JaCoCo, LCOV, coverage.py), JUnit XML and Allure reports, and test run summaries.",
-      "version": "1.0.4"
+      "version": "1.1.0"
     },
     {
       "name": "testland-test-data",
@@ -47,14 +47,14 @@
     {
       "name": "testland-auth-payments",
       "source": "./testland-auth-payments",
-      "description": "Testing sign-in, payments and notifications: OAuth and OIDC flows, Keycloak, Auth0 and Okta, MFA and sessions, payment gateway sandboxes, Stripe webhooks and billing, and email, SMS, push and webhook delivery.",
-      "version": "1.0.2"
+      "description": "Testing sign-in, payments and notifications: OAuth and OIDC flows, Keycloak, MFA and sessions, payment flows and webhook signatures, and email, push and webhook delivery.",
+      "version": "1.1.0"
     },
     {
       "name": "testland-security",
       "source": "./testland-security",
-      "description": "Security testing: SAST (CodeQL, Semgrep, SonarQube), DAST (ZAP, Nuclei), dependency, secret and container scanning, SBOMs and VEX, CVE reachability and triage, and coverage-guided fuzzing.",
-      "version": "1.1.2"
+      "description": "Security testing: SAST (CodeQL, Semgrep, SonarQube), DAST (ZAP), dependency, secret and container scanning, SBOMs and VEX, CVE reachability and triage, and coverage-guided fuzzing.",
+      "version": "1.2.0"
     },
     {
       "name": "testland-compliance",
@@ -66,13 +66,13 @@
       "name": "testland-web",
       "source": "./testland-web",
       "description": "Testing web front ends: browser end-to-end tests (Playwright, Cypress, Selenium, WebdriverIO), cloud browser grids, visual regression, PDF and print output, and browser extensions.",
-      "version": "1.3.1"
+      "version": "1.3.2"
     },
     {
       "name": "testland-accessibility",
       "source": "./testland-accessibility",
       "description": "Accessibility, localization and progressive web app tests: WCAG audits with axe, keyboard and screen-reader tests, color contrast, ARIA patterns, string coverage, pseudo-localization and right-to-left layouts, and service worker, offline and web push tests.",
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "name": "testland-unit-testing",
@@ -102,13 +102,13 @@
       "name": "testland-performance",
       "source": "./testland-performance",
       "description": "Performance, resilience and production checks: load testing, chaos and resilience drills, synthetic monitors, canary validation, and release runbooks.",
-      "version": "1.0.10"
+      "version": "1.0.11"
     },
     {
       "name": "testland-manual-testing",
       "source": "./testland-manual-testing",
       "description": "Manual and exploratory testing: test design techniques, exploratory charters and sessions, bug reproduction and reports, defect tracking, and test case management.",
-      "version": "1.0.13"
+      "version": "1.0.14"
     },
     {
       "name": "testland-leadership",

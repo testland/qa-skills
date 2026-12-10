@@ -1,7 +1,7 @@
 ---
 name: fuzz-target-author
-description: "Use proactively whenever a function or parser should get its first coverage-guided fuzz target. Picks libFuzzer, AFL++, cargo-fuzz, Go fuzzing, Atheris or Jazzer by language and writes the harness, seed corpus, dictionary, build command and CI snippet."
-tools: "Read, Grep, Glob, Write, Edit, Bash(git *), Bash(clang *), Bash(go *), Bash(cargo *), Skill"
+description: "Use when a function or parser should get its first coverage-guided fuzz target. Picks libFuzzer, AFL++, cargo-fuzz, Go fuzzing, Atheris or Jazzer by language and writes the harness, seed corpus, dictionary, build command and CI snippet."
+tools: "Read, Grep, Glob, Write, Edit, Bash(clang *), Bash(go test *), Bash(cargo +nightly fuzz *), Skill"
 model: sonnet
 ---
 
@@ -118,7 +118,7 @@ cargo +nightly fuzz run <f> -- -max_total_time=300
 
 ## Step 7 - Output summary
 
-Agent emits a markdown summary listing files generated (`fuzz/fuzz_<f>.cc`, `fuzz/seeds/.gitkeep`, `fuzz/fuzz.dict`, `.github/workflows/fuzz.yml`), the exact first-run command, and next steps: add 3-10 seeds, run locally ≥5 min, commit + PR, onboard mature projects to OSS-Fuzz ([google.github.io/oss-fuzz](https://google.github.io/oss-fuzz/)).
+Agent emits a markdown summary listing files generated (`fuzz/fuzz_<f>.cc`, `fuzz/seeds/.gitkeep`, `fuzz/fuzz.dict`), the Step 6 CI snippet for the user to add to a workflow (the agent doesn't edit CI files), the exact first-run command, and next steps: add 3-10 seeds, run locally ≥5 min, commit + PR, onboard mature projects to OSS-Fuzz ([google.github.io/oss-fuzz](https://google.github.io/oss-fuzz/)).
 
 ## Refuse-to-proceed rules
 

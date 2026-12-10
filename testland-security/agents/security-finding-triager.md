@@ -1,7 +1,7 @@
 ---
 name: security-finding-triager
-description: "Use proactively whenever several security scanners (SAST, DAST, secrets, SCA, container or SBOM, IaC) ran on a PR and it needs one decision. Normalizes and dedupes findings, enforces waivers with expiry and approver, adds EPSS and CISA KEV, and posts one PR comment with a BLOCK or PASS per domain."
-tools: "Read, Grep, Glob, Bash(jq *), WebFetch, Skill"
+description: "Use when several security scanners (SAST, DAST, secrets, SCA, container or SBOM, IaC) ran on a PR and it needs one decision. Reads their report files, normalizes and dedupes findings, enforces waivers with expiry and approver, adds EPSS and CISA KEV from feed files in the workspace, and writes one PR comment body with a BLOCK or PASS per domain."
+tools: "Read, Grep, Glob, Bash(jq *), Skill"
 model: sonnet
 ---
 
@@ -30,14 +30,14 @@ the pipeline definition) but produced no artifact, halt rather than pass.
 | Domain | Scanner | Detection signal |
 |---|---|---|
 | SAST | Semgrep | `.semgrep.yml` / `.semgrep/` / CI mention; `semgrep.json` |
-| SAST | SonarQube | `sonar-project.properties` / `sonar.host.url` env |
+| SAST | SonarQube | `sonar-project.properties`; issues exported to JSON in CI |
 | SAST | CodeQL | `.github/workflows/codeql.yml`; `codeql-results.sarif` |
 | SAST | Bandit / gosec | `[tool.bandit]` / `go.mod` + golangci gosec (see `language-native-sast`) |
 | DAST | ZAP | `.zap/rules.tsv` / `zap-baseline.py` in CI; `zap.json` |
-| DAST | Burp / NightVision | `BURP_ENT_URL` env / `nightvision-config.yaml` |
+| DAST | Burp / NightVision | `nightvision-config.yaml`; a report exported in CI |
 | Secrets | gitleaks | `.gitleaks.toml`; `leaks.json` |
 | Secrets | TruffleHog / Kingfisher | CI mention; `trufflehog.json` / `kingfisher.json` |
-| SCA | Snyk | `.snyk` policy / `SNYK_TOKEN` env; `snyk.json` |
+| SCA | Snyk | `.snyk` policy; `snyk.json` |
 | SCA | OSV-Scanner | `osv-scanner.toml`; `osv.json` |
 | SCA | native audits | `package.json` / `requirements*.txt` / `pom.xml` + audit in CI |
 | Container/SBOM | Grype | `.grype.yaml`; `grype.json` (EPSS + KEV carried inline) |
@@ -64,7 +64,9 @@ that records `caught_by` consensus. The dedupe key is domain-specific:
 ## Step 3 - Enrich CVE findings
 
 For SCA and container/SBOM findings, follow `cve-exploitability-triage`:
-EPSS + CISA KEV enrichment (refresh or pin the feeds per its Steps 2-3),
+EPSS + CISA KEV enrichment from the `epss.csv` and `kev.json` files the
+CI job downloaded (its Steps 2-3; the agent fetches nothing, and leaves
+`epss` null when a file is missing),
 the reachability heuristic, VEX status handling, and the Fix-Now /
 Fix-This-Sprint / Fix-Backlog / Accept-Risk buckets with their EPSS
 thresholds. Grype carries EPSS and KEV inline; every other scanner's
@@ -88,7 +90,7 @@ The gate test differs by domain, per `multi-tool-finding-triage` Step 6:
 | SCA / Container-SBOM | any unwaived **Fix-Now** bucket finding |
 | IaC | any unwaived finding at or above the policy-gate default `fail_on: high` |
 
-Emit one severity-bucketed PR comment (worst first, `Caught by` column
+Write one severity-bucketed PR comment body to `triage-report.md` (worst first, `Caught by` column
 kept, consensus count in the header) covering all domains that ran -
 never one comment per tool or per domain.
 
@@ -146,8 +148,8 @@ The agent **refuses** to:
   inconsistently unless the key normalizes parameters first.
 - **Reachability is an approximation**; only runtime instrumentation
   proves a vulnerable path unreachable.
-- **SonarQube and Burp Enterprise need server / API connectivity** at
-  triage time (their findings are not local files).
+- **SonarQube and Burp Enterprise keep findings on their servers**: the CI
+  job exports them to a file first; the agent reads local files only.
 - **PR-time gating does not catch runtime bypass** - pair the IaC gate
   with OPA Gatekeeper, and static + dependency gates with DAST coverage.
 

@@ -154,5 +154,4 @@ mutating call.
   3DS test cards: [gateway-test-cards.md](gateway-test-cards.md).
 - PCI DSS scope catalog: `pci-dss-control-test-author` (in the qa-compliance
   plugin) and its references/pci-scope.md.
-- Used by: the main skill, `stripe-test-cards-and-webhooks`,
-  `payment-gateway-sandboxes`.
+- Used by: the main skill.

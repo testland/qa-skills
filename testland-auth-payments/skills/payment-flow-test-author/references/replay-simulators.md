@@ -48,9 +48,10 @@ test('rejects wrong-secret signature', async () => {
   expect(res.status).toBe(401);
 });
 
+// The app under test runs with STRIPE_WEBHOOK_SECRET=whsec_test_local.
 test('accepts valid signature', async () => {
   const sig = stripe.webhooks.generateTestHeaderString({
-    payload, secret: process.env.STRIPE_WEBHOOK_SECRET!,
+    payload, secret: 'whsec_test_local',
   });
   const res = await fetch('/webhooks/stripe', {
     method: 'POST', body: payload, headers: { 'stripe-signature': sig },
@@ -61,7 +62,7 @@ test('accepts valid signature', async () => {
 test('rejects expired timestamp', async () => {
   const oldSig = stripe.webhooks.generateTestHeaderString({
     payload,
-    secret: process.env.STRIPE_WEBHOOK_SECRET!,
+    secret: 'whsec_test_local',
     timestamp: Math.floor(Date.now()/1000) - 3600,  // 1 hour ago
   });
   const res = await fetch('/webhooks/stripe', {

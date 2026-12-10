@@ -189,7 +189,7 @@ The official `zaproxy/action-baseline` action wraps the Docker
 invocation. Auto-creates a GitHub Issue on failure.
 
 Designing the full team cadence around this job - PR-blocking passive
-baseline, nightly ZAP full + nuclei active layer, the baseline-finding
+baseline, nightly ZAP full active layer, the baseline-finding
 ratchet for legacy apps, dedup, and coverage measurement - is in
 [references/cadence.md](references/cadence.md).
 
@@ -224,4 +224,3 @@ ratchet for legacy apps, dedup, and coverage measurement - is in
   verification): [references/auth.md](references/auth.md)
 - Layered DAST cadence (PR baseline → nightly active, ratchet, dedup):
   [references/cadence.md](references/cadence.md)
-- `nuclei-dast` - sister DAST tool (template-driven scanning)

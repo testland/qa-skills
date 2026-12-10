@@ -158,9 +158,7 @@ Sign-off: ___________________ Date: __________
 
 For teams using TestRail / Xray / Zephyr - encode the flow as a
 manual test case with one step per row, expected result per row.
-The skill emits the matching format; per
-`test-management-sync`
-(when shipped) the test case can be uploaded automatically.
+The skill emits the matching format, ready to import into the tool.
 
 ## Running the session
 

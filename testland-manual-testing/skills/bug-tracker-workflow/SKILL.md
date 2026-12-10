@@ -313,6 +313,3 @@ wiring:
   terms: [references/tracker-vocabulary-map.md](references/tracker-vocabulary-map.md).
 - Fed by: the from-CI-failure spec workflow in `bug-report-template`
   (qa-bug-repro).
-- Sibling-plugin neighbour: `test-management-sync` (in the
-  qa-test-reporting plugin) - different scope (test-result posting; not bug
-  workflow).

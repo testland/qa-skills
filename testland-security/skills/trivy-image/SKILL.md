@@ -136,8 +136,7 @@ Per [tv-img][tv-img]:
 > variables."
 
 Secret findings appear alongside vuln findings in the same report.
-For deeper secret-scanning patterns, see `gitleaks-scanning`
-+ `gitleaks-scanning` (TruffleHog in its references).
+For deeper secret-scanning patterns, see `gitleaks-scanning`.
 
 ## Step 7 - Misconfiguration scanning
 

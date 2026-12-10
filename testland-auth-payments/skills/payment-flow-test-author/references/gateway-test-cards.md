@@ -1,9 +1,7 @@
 # Gateway 3DS test cards
 
 Per-PAN test cards that drive 3DS challenge, frictionless, and bypass flows in
-each gateway's test mode. Cross-referenced from [3ds-flows.md](3ds-flows.md). For
-single-gateway work, prefer the gateway skills (`stripe-test-cards-and-webhooks`,
-`payment-gateway-sandboxes`).
+each gateway's test mode. Cross-referenced from [3ds-flows.md](3ds-flows.md).
 
 ## Stripe
 

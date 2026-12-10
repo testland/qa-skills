@@ -1,6 +1,6 @@
 ---
 name: gitleaks-scanning
-description: "Use when a team needs open-source secret scanning on commits and in CI, or is adopting it on a repo with existing leaks: gitleaks git, dir and stdin scans, custom rules and allowlists in .gitleaks.toml, pre-commit and GitHub Action setup, baselines, and TruffleHog live verification."
+description: "Use when a team needs open-source secret scanning on commits and in CI, or is adopting it on a repo with existing leaks: gitleaks git, dir and stdin scans, custom rules and allowlists in .gitleaks.toml, pre-commit and GitHub Action setup, and baselines."
 ---
 
 # gitleaks-scanning
@@ -29,8 +29,6 @@ for non-git (e.g., extracted CI artifact); `stdin` for diff-piping.
   ever committed; not just current state).
 - Custom rule library for org-internal secret formats (internal
   API key prefixes, etc.).
-- Layered with TruffleHog ([references/trufflehog.md](references/trufflehog.md))
-  for live-validation cross-check.
 
 ## How to use
 
@@ -127,7 +125,7 @@ needs a `Re-review-date`; audit them quarterly. The suppression
 priority table and the justification template are in
 [references/custom-rules-and-triage.md](references/custom-rules-and-triage.md).
 Onboarding a repo that already has historical findings - baseline
-snapshots, cross-tool suppression consistency with TruffleHog, waiver
+snapshots, one governed allowlist, waiver
 pointers, and rot prevention - is in
 [references/baseline.md](references/baseline.md).
 
@@ -251,7 +249,9 @@ The secret IS exposed. Workflow:
    are detected
 5. **Optional: rewrite git history** (BFG Repo-Cleaner / git filter-repo) - but assume the secret IS exposed regardless
 
-For automated rotation workflow, see `secrets-rotation-runner`.
+Rotation and the audit-log check (items 1 and 2) happen at the provider,
+under the credential owner's account: the scan tells them which credential
+to rotate.
 
 ## Worked example
 
@@ -288,15 +288,14 @@ A team enables gitleaks on a 4-year-old private repo.
 
 ## Limitations
 
-- Regex + entropy can't catch all secret formats; pair with
-  TruffleHog live validation ([references/trufflehog.md](references/trufflehog.md)) for higher precision.
+- Regex + entropy can't catch all secret formats, and a hit doesn't prove
+  the secret is live: triage each finding before you rotate.
 - Rewriting git history is destructive + only effective if all
   copies are scrubbed (forks / clones / mirrors typically aren't).
 - Custom rules require regex skill; complex secret formats
   (multi-line, base64-encoded) need careful authoring.
-- `gitleaks` itself doesn't rotate secrets; that's the
-  `secrets-rotation-runner`
-  workflow.
+- `gitleaks` itself doesn't rotate secrets; the credential owner rotates
+  them at the provider (Step 8).
 
 ## References
 
@@ -307,6 +306,3 @@ A team enables gitleaks on a 4-year-old private repo.
 - gitleaks.io - landing page
 - Baseline management for legacy findings:
   [references/baseline.md](references/baseline.md)
-- [references/trufflehog.md](references/trufflehog.md) - TruffleHog, the live-verification layer
-- `secrets-rotation-runner` - 
-  build-an-X for rotation workflow after detection

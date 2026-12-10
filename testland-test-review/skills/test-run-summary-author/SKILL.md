@@ -26,7 +26,7 @@ Do **not** use this skill to:
 
 ## How to use
 
-1. Ingest one structured run artifact - JUnit XML, an Allure results directory, or a test-management API export (Ingest the run data).
+1. Ingest one structured run artifact - JUnit XML, an Allure results directory, or a run exported to a file from a test-management tool (Ingest the run data).
 2. Compute the six load-bearing numbers from the input; never invent a metric the input lacks (Compute the load-bearing numbers).
 3. Pick an output shape (defaults to `status-update`) and fill its template from the computed numbers (Output shapes).
 4. Verify every numeric claim against the source before emitting, and flag any claim you can't source rather than inventing it (Verify against the source).
@@ -39,7 +39,7 @@ Accept one of three input shapes:
 |---|---|---|
 | **JUnit XML** | One or more `*.xml` files conforming to the JUnit XML schema (testsuite + testcase + failure / error / skipped child elements) | CI runners, surefire, gradle, pytest --junitxml, jest-junit |
 | **Allure results** | Directory of `*-result.json` + `*-container.json` per https://allurereport.org/docs/ - Allure organises results by test status (passed / failed / broken / skipped / unknown), categories, and severity levels | allure-pytest, allure-jest, allure-junit5, allure-cucumber, etc. |
-| **Test-management API export** | TestRail run export, Xray run export, Zephyr cycle export | Test-management integration skills |
+| **Test-management export file** | TestRail run export, Xray run export, Zephyr cycle export | Saved from the tool by the user |
 
 If multiple inputs are supplied, merge by run-id (or by test-name + start-time if no id) before summarisation. Conflicts in pass/fail status (same test reported as passing in one source and failing in another) are flagged in the output, not silently resolved.
 

@@ -230,5 +230,4 @@ For each email flow in scope:
 - `webhook-delivery-tester` - 
   companion: bounce/complaint webhook handlers receive vendor
   webhooks; same patterns
-- `sms-test-author`,
-  `push-notification-test-author` - sister channels
+- `push-notification-test-author` - sister channel

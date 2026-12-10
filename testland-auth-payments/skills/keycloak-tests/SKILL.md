@@ -207,7 +207,7 @@ starts and owns its server, so two builds cannot see each other's data.
 - [Keycloak: migrating to the Quarkus distribution][kc-upg] - `/auth` removed from the default context path.
 - [RFC 9700][rfc9700] - OAuth 2.0 Security BCP; resource owner password credentials grant must not be used.
 - [references/endpoint-recipes.md](references/endpoint-recipes.md), [references/flow-recipes.md](references/flow-recipes.md).
-- Sibling skills: `oauth-flow-test-author` (RFC 6749 / 7636 flow design), `session-management-test-author`, `auth0-tests`, `okta-tests`.
+- Sibling skills: `oauth-flow-test-author` (RFC 6749 / 7636 flow design), `session-management-test-author`.
 
 [kc-admin]: https://www.keycloak.org/docs/latest/server_admin/index.html
 [kc-upg]: https://www.keycloak.org/migration/migrating-to-quarkus

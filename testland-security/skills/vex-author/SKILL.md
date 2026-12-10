@@ -29,7 +29,7 @@ unverified.
   is never passed, a library function that is never called).
 - A CVE is fixed in a newer patch but your vendor ships an older version with
   the fix backported - the package version string still triggers scanner hits.
-- You need to attach a machine-readable exploitability assertion to a container
+- You need a machine-readable exploitability assertion to ship with a container
   image for downstream consumers (SBOM attestation pipeline, compliance audit).
 - You are accumulating VEX statements from multiple sub-teams into a single
   document to pass to a vulnerability-prioritization step.
@@ -157,19 +157,12 @@ vexctl merge --product="pkg:oci/my-app@sha256:abc123" \
 
 `vexctl merge` re-timestamps the merged document and increments `version`.
 
-## Step 6 - Attach to a container image
+## Step 6 - Ship the document with the image
 
-Per [vexctl][vexctl], sign and attach the VEX document to the image manifest
-(requires `cosign` credentials):
-
-```bash
-vexctl attest --attach --sign sbom.openvex.json \
-  my-registry.io/my-app@sha256:abc123
-```
-
-Downstream consumers retrieve the attestation without a separate file transfer.
-The prioritization step can also read the VEX file directly from disk; image
-attachment is optional for local CI use.
+Keep `sbom.openvex.json` in the repository or as a build artifact next to
+the image it covers; the prioritization step reads it from disk. Signing it
+and attaching it to the image manifest needs the team's signing credentials,
+so it stays a step of their release pipeline, outside this skill.
 
 ## Step 7 - Validate the document before passing to prioritization
 
@@ -212,7 +205,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - run: go install github.com/openvex/vexctl@latest
       - name: Validate existing VEX document
         run: |
           jq '.statements[] |
@@ -220,10 +212,8 @@ jobs:
             select(.justification == null and .impact_statement == null) |
             .vulnerability.name' sbom.openvex.json \
           | grep -q . && echo "FAIL: not_affected without justification" && exit 1 || true
-      - name: Attach to image
-        run: |
-          vexctl attest --attach --sign sbom.openvex.json \
-            ${{ env.IMAGE_REF }}
+      - uses: actions/upload-artifact@v4
+        with: { name: vex, path: sbom.openvex.json }
 ```
 
 Pass `sbom.openvex.json` to the prioritization step via its `vex_file` input;

@@ -168,8 +168,7 @@ An e-commerce app sends a Web Push "order shipped" notification and must clean u
 - web.dev/explore/notifications - Push API + Notifications API
 - npmjs.com/package/web-push - Node.js web-push library
 - pypi.org/project/apns2 - Python APNs HTTP/2 library
-- `mailpit-testing` (email flows in its references),
-  `sms-test-author` - sister channels
+- `mailpit-testing` (email flows in its references) - sister channel
 - `appium-testing`,
   `xcuitest-suite`,
   `espresso-suite` - device-side click-action verification

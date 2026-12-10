@@ -6,7 +6,6 @@ ignoring the debt), or when per-scanner ignore configs have drifted out of
 sync and need consolidating into one governed allowlist.
 
 [gl]: https://github.com/gitleaks/gitleaks
-[th]: https://github.com/trufflesecurity/trufflehog
 
 ## Suppression models per scanner
 
@@ -30,23 +29,6 @@ From broadest to narrowest:
 `.gitleaksignore` is marked experimental and matches by exact `Fingerprint`
 value from the scan JSON output ([gl][gl]).
 
-### TruffleHog (per [th][th])
-
-TruffleHog's primary suppression lever is output filtering, not path
-exclusion:
-
-| Layer | Mechanism | How |
-|---|---|---|
-| Output filter | `--results=verified` | Show only API-confirmed secrets |
-| Detector skip | `--exclude-detectors=TYPE` | Drop noisy detector class |
-| Inline suppress | `trufflehog:ignore` comment on the finding line | Source file |
-
-`--results` accepts `verified`, `unverified`, `unknown`, and
-`filtered_unverified`; default is `verified,unverified,unknown` ([th][th]).
-TruffleHog ships no baseline-snapshot file and no path-exclusion flag: the
-practical baseline equivalent is gating CI on `--results=verified` and
-recording remaining unverified findings as waivers.
-
 ## Adopting a baseline (legacy-onboarding workflow)
 
 ### 1 - Generate snapshots
@@ -54,10 +36,6 @@ recording remaining unverified findings as waivers.
 ```bash
 # Gitleaks - full history snapshot
 gitleaks git --report-format json --report-path .secrets/gitleaks-baseline.json
-
-# TruffleHog - full snapshot for the triage record
-trufflehog git file://. --results=verified,unverified,unknown \
-  --json 2>/dev/null > .secrets/trufflehog-baseline.json
 ```
 
 Commit `.secrets/` so CI diffs against this state.
@@ -68,9 +46,6 @@ Commit `.secrets/` so CI diffs against this state.
 # Gitleaks: only NEW findings fail the build
 gitleaks git --baseline-path .secrets/gitleaks-baseline.json \
   --report-format json --report-path leaks.json
-
-# TruffleHog: verified-only gate; unverified tracked separately
-trufflehog git file://. --results=verified --json 2>/dev/null > trufflehog.json
 ```
 
 ### 3 - Record every baselined finding as a waiver
@@ -84,8 +59,8 @@ do not maintain a parallel waiver format here.
 
 ## Cross-tool consistency
 
-Suppress always-safe paths and known dummy values in both scanners together,
-or a finding fixed in one keeps firing in the other:
+Suppress always-safe paths and known dummy values in one global allowlist,
+so the pre-commit hook and the CI scan agree:
 
 ```toml
 # .gitleaks.toml - global allowlist
@@ -98,8 +73,6 @@ description = "known test-key patterns"
 stopwords = ['''EXAMPLEKEY''', '''DUMMYSECRET''', '''REPLACE_ME''']
 ```
 
-TruffleHog has no path-exclusion flag ([th][th]): use `trufflehog:ignore`
-inline comments where feasible, or rely on the `--results=verified` gate.
 One-off exceptions: append the `Fingerprint` value to `.gitleaksignore`
 (one per line).
 
@@ -119,7 +92,5 @@ gitleaks git --report-format json --report-path .secrets/gitleaks-baseline.json
 ## Sources
 
 - [gl][gl] - gitleaks: `--baseline-path`, `.gitleaksignore`, `[[allowlists]]`
-- [th][th] - TruffleHog: `--results` filter, `trufflehog:ignore`,
-  `--exclude-detectors`
 - `multi-tool-finding-triage` - waiver schema + verdict-time
   enforcement

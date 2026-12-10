@@ -59,12 +59,8 @@ docker pull semgrep/semgrep
 
 ## Step 2 - First scan
 
-```bash
-semgrep scan --config auto
-```
-
-Per [sg-cli][sg-cli], `--config auto` "Auto-fetch rules from
-registry based on project." Specific rulesets:
+Name the rulesets to run (the Anti-patterns table rejects `--config=auto`,
+which picks registry rules from the project):
 
 ```bash
 semgrep scan --config p/owasp-top-ten     # OWASP Top 10

@@ -55,8 +55,8 @@ docker run -d --name sonarqube \
 ```
 
 For production, consult [sq-docs][sq-docs] for Postgres + JVM
-sizing + reverse-proxy configuration. Default admin: `admin` /
-`admin` (change immediately).
+sizing + reverse-proxy configuration. Change the default admin
+password at first login.
 
 ## Step 2 - sonar-scanner CLI
 
@@ -67,9 +67,11 @@ Download from [docs.sonarsource.com/sonarqube-server][sq-docs] →
 sonar-scanner \
   -Dsonar.projectKey=my-project \
   -Dsonar.sources=. \
-  -Dsonar.host.url=http://localhost:9000 \
-  -Dsonar.token=$SONAR_TOKEN
+  -Dsonar.host.url=http://localhost:9000
 ```
+
+The scanner authenticates with a token from the `SONAR_TOKEN` CI secret
+(Step 7); keep it out of commands and committed files.
 
 For Maven / Gradle / .NET, use the language-native scanner plugin
 (`mvn sonar:sonar` / `./gradlew sonar` / `dotnet sonarscanner`).

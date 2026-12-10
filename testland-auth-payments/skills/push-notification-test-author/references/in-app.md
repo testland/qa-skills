@@ -362,5 +362,5 @@ For each in-app notification transport in the codebase:
   `server-sent-events-tests`
   in `qa-realtime-protocols` - transport-layer protocol tests
 - The host SKILL.md (push), `mailpit-testing` (email),
-  `sms-test-author`, `webhook-delivery-tester`
+  `webhook-delivery-tester`
   - sibling channels this reference does not cover

@@ -196,7 +196,7 @@ Report the matrix per release and document deliberate gaps.
 | Skip signature verification | Spoofed webhook payloads | Four-case gauntlet per gateway |
 | Trust HTTP 200 == processed | Server may have crashed mid-handler | Atomic commit + event-ID record |
 | Sync assertions on async flows | Adyen / PayPal finalize via webhook | Webhook-driven asserts per Phase 0 |
-| Test against live APIs | Real money | Sandbox-only, per `payment-gateway-sandboxes` |
+| Test against live APIs | Real money | The gateway's test mode only |
 
 ## Limitations
 
@@ -226,5 +226,4 @@ Report the matrix per release and document deliberate gaps.
 - Advanced recovery scenarios:
   [references/advanced-recovery-scenarios.md](references/advanced-recovery-scenarios.md).
 - State model: [references/payment-flow-states.md](references/payment-flow-states.md).
-- Sandboxes: `payment-gateway-sandboxes`, `stripe-test-cards-and-webhooks`.
 - Generic webhook receiver testing: `webhook-delivery-tester` (qa-notifications).

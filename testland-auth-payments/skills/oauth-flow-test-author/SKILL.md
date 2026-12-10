@@ -179,9 +179,7 @@ For each OAuth/OIDC client in scope:
   client + browser automation library; this skill is the per-flow
   checklist.
 - IdP-specific quirks (audience, custom auth servers, sign-in
-  policies) layer on top - see `keycloak-tests`,
-  `auth0-tests`,
-  `okta-tests` for IdP-specific patterns.
+  policies) layer on top - see `keycloak-tests` for IdP-specific patterns.
 - RFC 9700 supersedes earlier security BCPs; pin to the latest
   version when authoring tests.
 - OAuth 2.1 (in-progress) consolidates the deprecations from RFC
@@ -195,7 +193,5 @@ For each OAuth/OIDC client in scope:
 - IETF RFC 7009 - OAuth 2.0 Token Revocation
 - openid.net/specs/openid-connect-core-1_0.html - OIDC Core spec
 - [references/per-flow-test-recipes.md](references/per-flow-test-recipes.md) - state CSRF, client-credentials, refresh-token rotation, OIDC nonce, scope-downgrade, and redirect-URI recipes.
-- `keycloak-tests`,
-  `auth0-tests`,
-  `okta-tests` - IdP-specific patterns
+- `keycloak-tests` - IdP-specific patterns
 - `session-management-test-author` - companion: post-auth session lifecycle

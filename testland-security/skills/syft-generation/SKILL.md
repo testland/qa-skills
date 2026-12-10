@@ -90,24 +90,18 @@ Per [sf-gh][sf-gh], the common sources are a local Docker image
 The full source-type syntax table is in
 [references/formats.md](references/formats.md).
 
-## Step 5 - Attestation pattern (cosign)
+## Step 5 - Keep the SBOM with the build
 
-For supply-chain integrity, attach the SBOM to the container image
-via Sigstore cosign:
+Store the SBOM next to the image it describes, as a CI or release
+artifact named after the image digest, so consumers can match the two:
 
 ```bash
-# Generate SBOM
 syft my-image:1.0 -o cyclonedx-json=sbom.json
-
-# Sign + attach to image (Sigstore)
-cosign attest --predicate sbom.json --type cyclonedx my-image:1.0
-
-# Verify
-cosign verify-attestation --type cyclonedx my-image:1.0
 ```
 
-The attestation lives alongside the image in the registry; downstream
-consumers can verify provenance + retrieve the SBOM.
+Signing the SBOM and attaching it to the image in the registry needs
+the team's signing key or identity, so it stays a step of their release
+pipeline, outside this skill.
 
 ## Step 6 - False-positive triage analogue
 
@@ -150,7 +144,7 @@ Grype is the Anchore vuln scanner that pairs with Syft. Per
 | SBOM input | `grype sbom:./sbom.json` (no re-generation; faster + auditable) |
 
 The SBOM-input mode is the recommended production pattern: generate the
-SBOM once via Syft (Step 2), attest via cosign (Step 5), then scan the
+SBOM once via Syft (Step 2), keep it with the build (Step 5), then scan the
 SBOM. Decoupling gives an audit trail and allows re-scanning with a
 refreshed vuln DB without re-building. Per [gr-gh][gr-gh], coverage spans
 major OS package ecosystems (Alpine, Debian, Ubuntu, RHEL, Amazon Linux)
@@ -309,10 +303,10 @@ dependency-graph submission automatically when `format: github-json`.
 
 | Anti-pattern | Why it fails | Fix |
 |---|---|---|
-| Generate SBOM only at release time | Misses build-time inventory differences | Generate per CI build + attest |
+| Generate SBOM only at release time | Misses build-time inventory differences | Generate per CI build |
 | Use single format only | Different consumers need different formats | Generate both CycloneDX + SPDX (Step 2) |
 | Skip platform targeting on multi-arch images | Misses platform-specific deps | `--platform=linux/amd64` (Step 6) |
-| Generate SBOM but don't attest / sign | Provenance unverifiable downstream | Cosign attest pattern (Step 5) |
+| Generate an SBOM but don't keep it with the build | Consumers can't match it to the image | Store it as an artifact named after the image digest (Step 5) |
 | Trust Syft inventory without validation | Misses components → misses CVEs | Periodic accuracy check (Step 6) |
 | Re-generate SBOM via Grype on every scan | Slow + non-deterministic; SBOM lives outside scan | Use `sbom:` input mode (Step 7) |
 | `.grype.yaml` ignore without `expires:` | Permanent debt | Mandatory `expires:` (Step 7) |

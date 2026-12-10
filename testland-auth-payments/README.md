@@ -1,8 +1,8 @@
 # Testland Auth and Payments
 
-Testing sign-in, payments and notifications: OAuth and OIDC flows, Keycloak, Auth0 and Okta, MFA and sessions, payment gateway sandboxes, Stripe webhooks and billing, and email, SMS, push and webhook delivery.
+Testing sign-in, payments and notifications: OAuth and OIDC flows, Keycloak, MFA and sessions, payment flows and webhook signatures, and email, push and webhook delivery.
 
-14 skills and 3 agents, part of [Testland](https://testland.io).
+8 skills and 3 agents, part of [Testland](https://testland.io).
 
 ## Install
 
@@ -31,19 +31,13 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 
 | Skill | What it does |
 | --- | --- |
-| [auth0-tests](skills/auth0-tests/SKILL.md) | Use when an app uses Auth0 and needs tests for its tenant config, login flows or Action scripts: per-PR or namespaced tenants, Universal Login, PKCE, client cr… |
 | [keycloak-tests](skills/keycloak-tests/SKILL.md) | Use whenever an app uses self-hosted Keycloak and needs integration tests: a throwaway Keycloak per test class via Testcontainers, realm JSON imports, OIDC dis… |
 | [mfa-flow-test-author](skills/mfa-flow-test-author/SKILL.md) | Use when multi-factor login needs automated tests or a new second factor is being added: deterministic TOTP and HOTP codes, SMS or email OTP, WebAuthn passkeys… |
 | [oauth-flow-test-author](skills/oauth-flow-test-author/SKILL.md) | Use whenever an OAuth 2.0 or OpenID Connect client or resource server needs tests, whatever the identity provider: auth code with PKCE, client credentials, ref… |
-| [okta-tests](skills/okta-tests/SKILL.md) | Use when an app uses Okta as its identity provider and needs tests for org config, sign-in policies or Identity Engine flows: per-PR or shared orgs, MFA enforc… |
 | [session-management-test-author](skills/session-management-test-author/SKILL.md) | Use for any question or task about testing sessions, login or logout security in a web app, in any framework, including one login handler and old cookies that… |
 | [payment-flow-test-author](skills/payment-flow-test-author/SKILL.md) | Use when a payment integration needs refund, dispute or payment-webhook tests: a refund matrix (full, partial, over-refund) for Stripe, Adyen, PayPal and Brain… |
-| [payment-gateway-sandboxes](skills/payment-gateway-sandboxes/SKILL.md) | Use when code integrated with Adyen, PayPal or Braintree needs tests in sandbox mode: test credentials, sandbox URLs, deterministic test card numbers and each… |
-| [stripe-subscription-billing-test-author](skills/stripe-subscription-billing-test-author/SKILL.md) | Use when Stripe subscriptions or recurring billing need tests: trial to paid, proration on upgrade and downgrade, dunning on failed renewals, cancel and reacti… |
-| [stripe-test-cards-and-webhooks](skills/stripe-test-cards-and-webhooks/SKILL.md) | Use for any question or task about testing Stripe payments, including one webhook handler and checkout that fails for 3D Secure cards: test-mode keys, test car… |
 | [mailpit-testing](skills/mailpit-testing/SKILL.md) | Use for any question or task about testing email your code sends, including one password-reset or signup email and broken links in sent mail: capture messages… |
 | [push-notification-test-author](skills/push-notification-test-author/SKILL.md) | Use for any question or task about testing push notifications, including iOS and Android pushes and one FCM or APNs sender: Firebase FCM, Apple APNs and Web Pu… |
-| [sms-test-author](skills/sms-test-author/SKILL.md) | Use for any question or task about testing SMS sending, including one Twilio sender and runs that must not text real phones: Twilio magic numbers and test cred… |
 | [webhook-delivery-tester](skills/webhook-delivery-tester/SKILL.md) | Use whenever webhooks need tests, on the sending or receiving side: HMAC-SHA256 signatures, retries with backoff and jitter, timestamp replay windows, ordering… |
 
 ## Agents

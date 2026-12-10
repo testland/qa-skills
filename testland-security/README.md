@@ -1,8 +1,8 @@
 # Testland Security
 
-Security testing: SAST (CodeQL, Semgrep, SonarQube), DAST (ZAP, Nuclei), dependency, secret and container scanning, SBOMs and VEX, CVE reachability and triage, and coverage-guided fuzzing.
+Security testing: SAST (CodeQL, Semgrep, SonarQube), DAST (ZAP), dependency, secret and container scanning, SBOMs and VEX, CVE reachability and triage, and coverage-guided fuzzing.
 
-18 skills and 2 agents, part of [Testland](https://testland.io).
+16 skills and 2 agents, part of [Testland](https://testland.io).
 
 ## Install
 
@@ -38,10 +38,8 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 | [gitleaks-scanning](skills/gitleaks-scanning/SKILL.md) | Use when a team needs open-source secret scanning on commits and in CI, or is adopting it on a repo with existing leaks: gitleaks git, dir and stdin scans, cus… |
 | [language-native-sast](skills/language-native-sast/SKILL.md) | Use when a repo needs security linting inside its own toolchain: Bandit for Python, gosec for Go, eslint-plugin-security and no-unsanitized for JavaScript/Type… |
 | [multi-tool-finding-triage](skills/multi-tool-finding-triage/SKILL.md) | Use when several security scanners (SAST, DAST, secrets, SCA, container, IaC) produce separate reports and the team needs one BLOCK or PASS. |
-| [nuclei-dast](skills/nuclei-dast/SKILL.md) | Use when a team runs ProjectDiscovery Nuclei for template-based web scanning, alongside or beyond ZAP: choosing templates by path, tag or severity, rate limits… |
 | [reachability-analyzer](skills/reachability-analyzer/SKILL.md) | Use whenever npm audit, OSV-Scanner or Snyk reports too many vulnerabilities and only the ones that matter should count. |
 | [renovate-config](skills/renovate-config/SKILL.md) | Use when writing or reviewing renovate.json for Mend Renovate on GitHub, GitLab, Bitbucket, Azure DevOps or Gitea: preset extends, schedules, PR limits, vulner… |
-| [secrets-rotation-runner](skills/secrets-rotation-runner/SKILL.md) | Use for any question or task about a leaked secret, API key or token found in code or git history, including what to do next and whether scrubbing history is e… |
 | [semgrep-rules](skills/semgrep-rules/SKILL.md) | Use for any question or task about Semgrep, writing a rule that flags a code pattern, or a lighter static analysis (SAST) gate than CodeQL that needs no code d… |
 | [sonarqube-rules](skills/sonarqube-rules/SKILL.md) | Use when a team runs SonarQube or SonarCloud for multi-language static analysis and code quality: sonar-scanner and sonar-project.properties, Sonar Way profile… |
 | [syft-generation](skills/syft-generation/SKILL.md) | Use for any question or task about SBOMs, including generating one for a container image or folder, adding SBOM generation and vulnerability scanning to a rele… |
@@ -54,12 +52,14 @@ Claude apps: add the marketplace `testland/qa-skills` under Customize > Plugins,
 
 | Agent | What it does |
 | --- | --- |
-| [security-finding-triager](agents/security-finding-triager.md) | Use proactively whenever several security scanners (SAST, DAST, secrets, SCA, container or SBOM, IaC) ran on a PR and it needs one decision. |
-| [fuzz-target-author](agents/fuzz-target-author.md) | Use proactively whenever a function or parser should get its first coverage-guided fuzz target. |
+| [security-finding-triager](agents/security-finding-triager.md) | Use when several security scanners (SAST, DAST, secrets, SCA, container or SBOM, IaC) ran on a PR and it needs one decision. |
+| [fuzz-target-author](agents/fuzz-target-author.md) | Use when a function or parser should get its first coverage-guided fuzz target. |
 
 ## Data
 
 The pack is instructions only: Markdown skills and agents with example code. Installing it runs nothing and sends nothing anywhere; commands in the skills run only when you or Claude run them in your project.
+
+What the commands in these skills contact when you run them: dependency audits (npm audit, pip-audit, cargo audit, OSV-Scanner, Snyk) look up your package names and versions in their advisory databases; Trivy and Grype download their vulnerability databases; Semgrep downloads the rulesets you name from its registry; the EPSS and CISA KEV steps download public data files; sonar-scanner sends the code it analyzes to your SonarQube server; ZAP sends test requests only to the app URL you give it; the CI examples upload SARIF results to your own GitHub repository. No skill or agent reads a credential from your machine or signs anything with your keys: tokens for Snyk, SonarQube and logged-in ZAP scans come from CI secrets you set.
 
 ## Source
 
